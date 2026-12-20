@@ -1110,6 +1110,7 @@ R $97F0 A Value to copy
   $97F6,$01 Return.
 
 c $97F7
+E $97F7 Continue on to #R$97FB.
   $97F7,$04 Write *#R$F817 to *#REGhl.
 
 c $97FB Control Code #N$0A:
