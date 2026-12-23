@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -93,63 +93,76 @@ Next: <a href="44915.html">44915</a>
 </td>
 </tr>
 </table>
-<div class="description">44895: Game status buffer entry at AF5F</div>
+<div class="description">44895: Table: Chalk Strokes</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Pointers to the chalk strokes for each digit.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Table_ChalkStrokes</td>
 <td class="address-1"><span id="44895"></span>44895</td>
-<td class="instruction">DEFW <a href="36709.html">36709</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html">ChalkStrokes_Zero</a></td>
+<td class="comment-1" rowspan="1">0: <a href="36709.html">ChalkStrokes_Zero</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44897"></span>44897</td>
-<td class="instruction">DEFW <a href="36774.html">36774</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#36774">ChalkStrokes_One</a></td>
+<td class="comment-1" rowspan="1">1: <a href="36709.html#36774">ChalkStrokes_One</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44899"></span>44899</td>
-<td class="instruction">DEFW <a href="36805.html">36805</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#36805">ChalkStrokes_Two</a></td>
+<td class="comment-1" rowspan="1">2: <a href="36709.html#36805">ChalkStrokes_Two</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44901"></span>44901</td>
-<td class="instruction">DEFW <a href="36864.html">36864</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#36864">ChalkStrokes_Three</a></td>
+<td class="comment-1" rowspan="1">3: <a href="36709.html#36864">ChalkStrokes_Three</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44903"></span>44903</td>
-<td class="instruction">DEFW <a href="36923.html">36923</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#36923">ChalkStrokes_Four</a></td>
+<td class="comment-1" rowspan="1">4: <a href="36709.html#36923">ChalkStrokes_Four</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44905"></span>44905</td>
-<td class="instruction">DEFW <a href="36970.html">36970</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#36970">ChalkStrokes_Five</a></td>
+<td class="comment-1" rowspan="1">5: <a href="36709.html#36970">ChalkStrokes_Five</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44907"></span>44907</td>
-<td class="instruction">DEFW <a href="37031.html">37031</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#37031">ChalkStrokes_Six</a></td>
+<td class="comment-1" rowspan="1">6: <a href="36709.html#37031">ChalkStrokes_Six</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44909"></span>44909</td>
-<td class="instruction">DEFW <a href="37080.html">37080</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#37080">ChalkStrokes_Seven</a></td>
+<td class="comment-1" rowspan="1">7: <a href="36709.html#37080">ChalkStrokes_Seven</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44911"></span>44911</td>
-<td class="instruction">DEFW <a href="37121.html">37121</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#37121">ChalkStrokes_Eight</a></td>
+<td class="comment-1" rowspan="1">8: <a href="36709.html#37121">ChalkStrokes_Eight</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44913"></span>44913</td>
-<td class="instruction">DEFW <a href="37194.html">37194</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="36709.html#37194">ChalkStrokes_Nine</a></td>
+<td class="comment-1" rowspan="1">9: <a href="36709.html#37194">ChalkStrokes_Nine</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -164,8 +177,8 @@ Next: <a href="44915.html">44915</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/AF5F.html">Switch to hexadecimal</a>.</div>

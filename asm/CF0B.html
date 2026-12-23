@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Game status buffer entry at CF0B</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Game status buffer entry at CF0B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at CF0B" />
+<meta property="og:description" content="180: Game status buffer entry at CF0B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CF0B.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/CF0B.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Game status buffer entry at CF0B",
+"name": "180: Game status buffer entry at CF0B",
+"description": "180: Game status buffer entry at CF0B. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/CF0B.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at CF0B"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CF0B.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CEFD.html">CEFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf0b">Map</a></td>
+<td class="next">
+Next: <a href="CFCB.html">CFCB</a>
+</td>
+</tr>
+</table>
+<div class="description">CF0B: Table: Music Notes</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The pitch of each of the 60 notes, in rows of one octave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_MusicNotes</td>
+<td class="address-1"><span id="cf0b"></span>CF0B</td>
+<td class="instruction">DEFW $1DF0,$1C20,$1AC0,$1900,$17B0,$1650,$1510,$13E0,$12C0,$11C0,$10B0,$0FC0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf23"></span>CF23</td>
+<td class="instruction">DEFW $0EF8,$0E10,$0D60,$0C80,$0BD8,$0B28,$0A88,$09F0,$0960,$08E0,$0858,$07E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf3b"></span>CF3B</td>
+<td class="instruction">DEFW $077C,$0708,$06B0,$0640,$05EC,$0594,$0544,$04F8,$04B0,$0470,$042C,$03F0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf53"></span>CF53</td>
+<td class="instruction">DEFW $03BE,$0384,$0358,$0320,$02F6,$02CA,$02A2,$027C,$0258,$0238,$0216,$01F8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf6b"></span>CF6B</td>
+<td class="instruction">DEFW $01DF,$01C2,$01AC,$0190,$017B,$0165,$0151,$013E,$012C,$011C,$010B,$00FC</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf83"></span>CF83</td>
+<td class="instruction">DEFW $00EF,$00E1,$00D6,$00C8,$00BD,$00B2,$00A8,$009F,$0096,$008E,$0085,$007E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cf9b"></span>CF9B</td>
+<td class="instruction">DEFW $0077,$0070,$006B,$0064,$005E,$0059,$0054,$004F,$004B,$0047,$0042,$003F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfb3"></span>CFB3</td>
+<td class="instruction">DEFW $003B,$0038,$0035,$0032,$002F,$002C,$002A,$0027,$0025,$0023,$0021,$001F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CEFD.html">CEFD</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cf0b">Map</a></td>
+<td class="next">
+Next: <a href="CFCB.html">CFCB</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/53003.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

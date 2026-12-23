@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,164 +93,206 @@ Next: <a href="44347.html">44347</a>
 </td>
 </tr>
 </table>
-<div class="description">44283: Routine at ACFB</div>
+<div class="description">44283: Print Opponent Target</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="43822.html">Animation_OpponentThrowing</a>.
+Used by the routine at <a href="43822.html">OpponentTurn</a>.
+</div>
+<div class="paragraph">
+Shows which part of the board the opponent is aiming at.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Print_OpponentTarget</td>
 <td class="address-2"><span id="44283"></span>44283</td>
 <td class="instruction">LD HL,44302</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44283.html#44302">44302</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the type of target from the first character of <a href="44283.html#44302">Messaging_OpponentTarget</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44286"></span>44286</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44287"></span>44287</td>
 <td class="instruction">LD (HL),32</td>
-<td class="comment-1" rowspan="1">Write 32 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Replace it with a space, so that it isn't printed along with the number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44289"></span>44289</td>
 <td class="instruction">LD C,20</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=20.</td>
+<td class="comment-1" rowspan="2">Set the print co-ordinates for the type in <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44291"></span>44291</td>
 <td class="instruction">LD B,22</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=22.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44293"></span>44293</td>
 <td class="instruction">CALL <a href="44380.html#44418">ReportOpponentScore_Type</a></td>
 <td class="comment-1" rowspan="1">Call <a href="44380.html#44418">ReportOpponentScore_Type</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44296"></span>44296</td>
 <td class="instruction">CALL <a href="38476.html">PrintString_Loop</a></td>
 <td class="comment-1" rowspan="1">Call <a href="38476.html">PrintString_Loop</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44299"></span>44299</td>
 <td class="instruction">DEFB 22,22,26</td>
 <td class="comment-1" rowspan="1">PRINT AT: 22, 26.</td>
 </tr>
 <tr>
+<td class="asm-label">Messaging_OpponentTarget</td>
 <td class="address-1"><span id="44302"></span>44302</td>
 <td class="instruction">DEFM "   "</td>
 <td class="comment-1" rowspan="1">"&#160;&#160;&#160;".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44305"></span>44305</td>
 <td class="instruction">DEFB 255</td>
 <td class="comment-1" rowspan="1">Terminator.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44306"></span>44306</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="44307"></span>
+<div class="comments">
+<div class="paragraph">
+This extra return is never reached.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44307"></span>44307</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="44308"></span>
+<div class="comments">
+<div class="paragraph">
+Nothing calls the rest of this routine. It would have printed what the opponent scored, and it also writes over a byte in the middle of the portrait at <a href="49844.html">Graphics_TacticalTel</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Print_OpponentScore_Unused</td>
 <td class="address-1"><span id="44308"></span>44308</td>
 <td class="instruction">LD HL,44342</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44283.html#44342">44342</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the first character of <a href="44283.html#44342">Messaging_OpponentScore</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44311"></span>44311</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44312"></span>44312</td>
 <td class="instruction">LD (50000),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="49844.html#50000">50000</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="49844.html">50000</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44315"></span>44315</td>
 <td class="instruction">LD (HL),32</td>
-<td class="comment-1" rowspan="1">Write 32 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Replace the character with a space.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44317"></span>44317</td>
 <td class="instruction">LD C,20</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=20.</td>
+<td class="comment-1" rowspan="2">Set the print co-ordinates for the type in <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44319"></span>44319</td>
 <td class="instruction">LD B,23</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=23.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44321"></span>44321</td>
 <td class="instruction">CALL <a href="44380.html#44418">ReportOpponentScore_Type</a></td>
 <td class="comment-1" rowspan="1">Call <a href="44380.html#44418">ReportOpponentScore_Type</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44324"></span>44324</td>
 <td class="instruction">CALL <a href="38476.html">PrintString_Loop</a></td>
 <td class="comment-1" rowspan="1">Call <a href="38476.html">PrintString_Loop</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44327"></span>44327</td>
 <td class="instruction">DEFB 16,5</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-CYAN.</td>
+<td class="comment-1" rowspan="1">INK: CYAN.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44329"></span>44329</td>
 <td class="instruction">DEFB 17,0</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44331"></span>44331</td>
 <td class="instruction">DEFB 18,1</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44333"></span>44333</td>
 <td class="instruction">DEFB 22,23,16</td>
 <td class="comment-1" rowspan="1">PRINT AT: 23, 16.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44336"></span>44336</td>
 <td class="instruction">DEFM "GOT"</td>
 <td class="comment-1" rowspan="1"><img alt="got" src="../../images/font/got.png" /></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44339"></span>44339</td>
 <td class="instruction">DEFB 22,23,26</td>
 <td class="comment-1" rowspan="1">PRINT AT: 23, 26.</td>
 </tr>
 <tr>
+<td class="asm-label">Messaging_OpponentScore</td>
 <td class="address-1"><span id="44342"></span>44342</td>
 <td class="instruction">DEFM "   "</td>
 <td class="comment-1" rowspan="1">"&#160;&#160;&#160;".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44345"></span>44345</td>
 <td class="instruction">DEFB 255</td>
 <td class="comment-1" rowspan="1">Terminator.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44346"></span>44346</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -268,8 +310,8 @@ Next: <a href="44347.html">44347</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/ACFB.html">Switch to hexadecimal</a>.</div>

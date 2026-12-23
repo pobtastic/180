@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -162,25 +162,19 @@ Used by the routine at <a href="AA7B.html">Handler_SemiFinal</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6de"></span>B6DE</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6e0"></span>B6E0</td>
 <td class="instruction">DEFB $11,$04</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-GREEN.</td>
+<td class="comment-1" rowspan="1">PAPER: GREEN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6e2"></span>B6E2</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -204,10 +198,7 @@ GREEN.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b6f3"></span>B6F3</td>
 <td class="instruction">DEFB $10,$00</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">INK: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -225,10 +216,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b705"></span>B705</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label">TheFinal_OpponentName</td>
@@ -256,7 +244,7 @@ The finals are always with Jammy Jim.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b718"></span>B718</td>
 <td class="instruction">LD HL,$B46F</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B46F.html">Table_Opponent_JammyJim</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B46F.html">Table_Opponent_JammyJim</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -332,7 +320,7 @@ Draw the opponent portrait to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b72e"></span>B72E</td>
 <td class="instruction">LD BC,($9AAB)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9AAB.html">CurrentOpponent_Portrait</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AAB.html">CurrentOpponent_Portrait</a> into <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -350,7 +338,7 @@ Draw the opponent portrait to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b738"></span>B738</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="9AB4.html">9AB4</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9AB4.html">Tournament_Round</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -361,13 +349,13 @@ Draw the opponent portrait to the screen.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b73d"></span>B73D</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one, which leaves 02 for the final.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b73e"></span>B73E</td>
-<td class="instruction">CALL <a href="CAEB.html">$CAEB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CAEB.html">CAEB</a>.</td>
+<td class="instruction">CALL <a href="CAEB.html">SetOpponentSkill</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CAEB.html">SetOpponentSkill</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -388,8 +376,8 @@ Next: <a href="B742.html">B742</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/46786.html">Switch to decimal</a>.</div>

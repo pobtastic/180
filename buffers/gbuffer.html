@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="GameStatusBuffer">
 <table class="header">
@@ -90,11 +90,38 @@
 <th>Description</th>
 </tr>
 <tr>
+<td class="map-g"><span id="7800"></span><a href="../asm/7800.html">7800</a></td>
+<td class="map-length">640</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7800.html">Buffer: Background</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The part of the dart board behind the hand or the dart. The graphic is added here, and then the finished result is copied to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="7b00"></span><a href="../asm/7B00.html">7B00</a></td>
+<td class="map-length">448</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/7B00.html">Buffer: Moving Graphic</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of the hand or the dart (or its mask), while it's being moved into the right position.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="9965"></span><a href="../asm/9965.html">9965</a></td>
 <td class="map-length">32</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9965.html">Table: Control Codes</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9965.html">Table: Control Code Parameters</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many bytes of parameters follow each control code.
+</div>
 </div>
 </td>
 </tr>
@@ -104,6 +131,21 @@
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9985.html">Jump Table: Control Codes</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The address of the routine for each control code.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="99c5"></span><a href="../asm/99C5.html">99C5</a></td>
+<td class="map-length">48</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/99C5.html">Table: Screen Row Addresses</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen buffer address of the start of each character row.
+</div>
 </div>
 </td>
 </tr>
@@ -179,6 +221,9 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9A10.html">Jump Table: Control Methods</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The address of the routine for each joystick.
+</div>
 </div>
 </td>
 </tr>
@@ -188,6 +233,9 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9A2B.html">Key Map: Interface Two</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The port number, bit mask and ASCII code for each control.
+</div>
 </div>
 </td>
 </tr>
@@ -197,6 +245,21 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9A48.html">Key Map: Cursor Joystick</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The port number, bit mask and ASCII code for each control.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9a57"></span><a href="../asm/9A57.html">9A57</a></td>
+<td class="map-length">9</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9A57.html">Fixed Keys</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Three keys which are always read before the user-defined ones and can't be redefined.
+</div>
 </div>
 </td>
 </tr>
@@ -206,6 +269,9 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9A60.html">User-Defined Keys</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The port number, bit mask and ASCII code for each of the keys which the player can change.
+</div>
 </div>
 </td>
 </tr>
@@ -215,6 +281,9 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AA6.html">Player Leg Counts</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many legs each player has won. In a single player game the second count belongs to the computer opponent.
+</div>
 </div>
 </td>
 </tr>
@@ -222,17 +291,35 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g"><span id="9aa8"></span><a href="../asm/9AA8.html">9AA8</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AA8.html">Bust Counter</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AA8.html">Bust Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set when the player goes bust, which stops the "180" speech from being played.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="9aa9"></span><a href="../asm/9AA9.html">9AA9</a></td>
-<td class="map-length">2</td>
+<td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AA9.html">Game status buffer entry at 9AA9</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AA9.html">Darts Thrown Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many darts the player has thrown in this leg. It's used to work out the player's rating at the end of the game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9aaa"></span><a href="../asm/9AAA.html">9AAA</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AAA.html">Dog In Pub Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the dog appears in the pub scene, so that it leaves again once the opponent has finished throwing.
+</div>
 </div>
 </td>
 </tr>
@@ -242,6 +329,21 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AAB.html">Current Opponent Portrait</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the opponent's portrait graphic.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9aad"></span><a href="../asm/9AAD.html">9AAD</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AAD.html">Turn Total</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The player's score so far from this turn's three darts. The "180" speech is played when it reaches B4.
+</div>
 </div>
 </td>
 </tr>
@@ -251,6 +353,9 @@ Holds the number of the menu selection the dart points at in the main menu. <tab
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AAE.html">Current Opponent Pub Scene</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the graphic of the opponent in the pub.
+</div>
 </div>
 </td>
 </tr>
@@ -270,6 +375,110 @@ Player totals when playing a two player game.
 </td>
 </tr>
 <tr>
+<td class="map-g"><span id="9ab4"></span><a href="../asm/9AB4.html">9AB4</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AB4.html">Tournament Round</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Which round of the tournament is being played. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Round</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">The Final</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Semi Finals</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">04</td>
+<td class="centre" colspan="1" rowspan="1">Quarter Finals</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9ab5"></span><a href="../asm/9AB5.html">9AB5</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AB5.html">Timer Frame Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down the 32 frames which make up each second of the "Around The Clock" timer.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9ab6"></span><a href="../asm/9AB6.html">9AB6</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AB6.html">Hand Direction</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The hand never stops moving, and always travels diagonally. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Key</th>
+<th colspan="1" rowspan="1">Direction</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+<td class="centre" colspan="1" rowspan="1">Up and right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+<td class="centre" colspan="1" rowspan="1">Down and left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">02</td>
+<td class="centre" colspan="1" rowspan="1">Down</td>
+<td class="centre" colspan="1" rowspan="1">Down and right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">03</td>
+<td class="centre" colspan="1" rowspan="1">Up</td>
+<td class="centre" colspan="1" rowspan="1">Up and left</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9ab7"></span><a href="../asm/9AB7.html">9AB7</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AB7.html">Two Player Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Game</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">00</td>
+<td class="centre" colspan="1" rowspan="1">Single Player</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">01</td>
+<td class="centre" colspan="1" rowspan="1">Two Player</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="map-g"><span id="9ab8"></span><a href="../asm/9AB8.html">9AB8</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
@@ -283,11 +492,11 @@ Player totals when playing a two player game.
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">00</td>
-<td class="centre" colspan="1" rowspan="1">Player Two</td>
+<td class="centre" colspan="1" rowspan="1">Player One</td>
 </tr>
 <tr>
 <td class="centre" colspan="1" rowspan="1">01</td>
-<td class="centre" colspan="1" rowspan="1">Player One</td>
+<td class="centre" colspan="1" rowspan="1">Player Two</td>
 </tr>
 </table>
 </div>
@@ -310,17 +519,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9abd"></span><a href="../asm/9ABD.html">9ABD</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9ABD.html">Game status buffer entry at 9ABD</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9ABD.html">Board Quadrant Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the list of numbers for the quarter of the board which the dart landed in.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9abf"></span><a href="../asm/9ABF.html">9ABF</a></td>
-<td class="map-length">4</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9ABF.html">Game status buffer entry at 9ABF</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
@@ -330,6 +533,9 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AC3.html">Floating Hand Co-ordinates</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character column and row of the hand.
+</div>
 </div>
 </td>
 </tr>
@@ -337,8 +543,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9ac5"></span><a href="../asm/9AC5.html">9AC5</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AC5.html">Game status buffer entry at 9AC5</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AC5.html">Dart Co-ordinates</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character column and row of the dart which is being thrown.
+</div>
 </div>
 </td>
 </tr>
@@ -348,6 +557,9 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AC7.html">Floating Hand Frame Number</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Which of the six entries in <a href="../asm/9AC8.html">Table_FloatingHandGraphics</a> is being shown.
+</div>
 </div>
 </td>
 </tr>
@@ -357,6 +569,9 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AC8.html">Table: Floating Hand Graphics</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointers to the graphic and mask for each step of the hand animation.
+</div>
 </div>
 </td>
 </tr>
@@ -364,71 +579,95 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9ae0"></span><a href="../asm/9AE0.html">9AE0</a></td>
 <td class="map-length">12</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AE0.html">Game status buffer entry at 9AE0</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AE0.html">Table: Board Angles</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The slope (height divided by width, multiplied by 0100) at the edge of each number in a quarter of the dart board, from the steepest to the shallowest.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="9aec"></span><a href="../asm/9AEC.html">9AEC</a></td>
-<td class="map-length">6</td>
+<td class="map-length">24</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AEC.html">Game status buffer entry at 9AEC</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AEC.html">Table: Board Quadrants</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The numbers in each quarter of the dart board, starting from the vertical and moving towards the horizontal.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9af2"></span><a href="../asm/9AF2.html">9AF2</a></td>
-<td class="map-length">6</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AF2.html">Game status buffer entry at 9AF2</a></div>
-<div class="map-entry-desc">
-</div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9af8"></span><a href="../asm/9AF8.html">9AF8</a></td>
-<td class="map-length">6</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AF8.html">Game status buffer entry at 9AF8</a></div>
-<div class="map-entry-desc">
-</div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9afe"></span><a href="../asm/9AFE.html">9AFE</a></td>
-<td class="map-length">6</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9AFE.html">Game status buffer entry at 9AFE</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="9b04"></span><a href="../asm/9B04.html">9B04</a></td>
-<td class="map-length">12</td>
+<td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B04.html">Game status buffer entry at 9B04</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B04.html">Double Hit Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set when a dart lands in a double. A leg can only be won with a double or the bullseye.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b05"></span><a href="../asm/9B05.html">9B05</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B05.html">Bullseye Hit Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when a dart lands in the bullseye.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b06"></span><a href="../asm/9B06.html">9B06</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B06.html">Leg Won Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the player finishes the leg.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b07"></span><a href="../asm/9B07.html">9B07</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B07.html">Table: Hand Animation Delays</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How long to wait between animation frames, for each of the hand's eight fine horizontal positions. Moving the hand further to the right takes more time to draw, so the delay is shorter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b0f"></span><a href="../asm/9B0F.html">9B0F</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B0F.html">Dart Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many of the three darts have been thrown in this turn.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="9b10"></span><a href="../asm/9B10.html">9B10</a></td>
-<td class="map-length">1</td>
+<td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B10.html">Game status buffer entry at 9B10</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B10.html">Floating Hand Fine Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many pixels to move the hand right and down from its character position.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="9b11"></span><a href="../asm/9B11.html">9B11</a></td>
-<td class="map-length">1</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B11.html">Game status buffer entry at 9B11</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
@@ -436,8 +675,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9b12"></span><a href="../asm/9B12.html">9B12</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B12.html">Game status buffer entry at 9B12</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B12.html">Dart Fine Y Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many pixels to move the dart down from its character position.
+</div>
 </div>
 </td>
 </tr>
@@ -447,6 +689,9 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B13.html">Floating Hand Graphic Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the hand graphic which is being shown.
+</div>
 </div>
 </td>
 </tr>
@@ -456,6 +701,9 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B15.html">Floating Hand Mask Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the mask for the hand graphic.
+</div>
 </div>
 </td>
 </tr>
@@ -463,8 +711,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9b17"></span><a href="../asm/9B17.html">9B17</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B17.html">Game status buffer entry at 9B17</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B17.html">Dart Graphic Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the dart graphic which is being shown.
+</div>
 </div>
 </td>
 </tr>
@@ -472,8 +723,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9b19"></span><a href="../asm/9B19.html">9B19</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B19.html">Game status buffer entry at 9B19</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B19.html">Dart Mask Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the mask for the dart graphic.
+</div>
 </div>
 </td>
 </tr>
@@ -481,8 +735,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9b1b"></span><a href="../asm/9B1B.html">9B1B</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B1B.html">Game status buffer entry at 9B1B</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B1B.html">Dart Flight Delay</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How long to wait before the dart moves again. This changes during the flight, to slow the dart down on its way up and speed it up on its way down.
+</div>
 </div>
 </td>
 </tr>
@@ -490,8 +747,11 @@ Used by the routine at <a href="../asm/9253.html">RevealDartboard</a>.
 <td class="map-g"><span id="9b1d"></span><a href="../asm/9B1D.html">9B1D</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B1D.html">Game status buffer entry at 9B1D</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B1D.html">Dart Flight Delay Step</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How much <a href="../asm/9B1B.html">Dart_FlightDelay</a> changes by each time the dart moves.
+</div>
 </div>
 </td>
 </tr>
@@ -513,6 +773,9 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B21.html">Quarter Finals Opponent Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the opponent's entry in <a href="../asm/B46F.html">Table_Opponent_JammyJim</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -522,15 +785,141 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B23.html">Semi Finals Opponent Data</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the opponent's entry in <a href="../asm/B46F.html">Table_Opponent_JammyJim</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="9b25"></span><a href="../asm/9B25.html">9B25</a></td>
-<td class="map-length">304</td>
+<td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B25.html">Game status buffer entry at 9B25</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B25.html">Hand Animation Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Counts down to the next frame of the hand animation.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b26"></span><a href="../asm/9B26.html">9B26</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B26.html">Hand Speed</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many pixels the hand moves each time, horizontally and vertically.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b28"></span><a href="../asm/9B28.html">9B28</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B28.html">Dart Board Offset</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How far the dart landed from the centre of the board, in pixels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2a"></span><a href="../asm/9B2A.html">9B2A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2A.html">Time Up Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the "Around The Clock" timer runs out.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2b"></span><a href="../asm/9B2B.html">9B2B</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2B.html">Timer Running Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while the "Around The Clock" timer is counting down.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2c"></span><a href="../asm/9B2C.html">9B2C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2C.html">Around The Clock Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while the player is playing "Around The Clock".
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2d"></span><a href="../asm/9B2D.html">9B2D</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2D.html">Around The Clock Target</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number which the player has to hit next. This starts from twenty and works down to one.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2e"></span><a href="../asm/9B2E.html">9B2E</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2E.html">Number Hit</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number which the dart landed in, before it's doubled or trebled.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b2f"></span><a href="../asm/9B2F.html">9B2F</a></td>
+<td class="map-length">4</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B2F.html">Opponent Total Backup</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The digits of the opponent's total from the start of the turn, which are put back if the opponent goes bust.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b33"></span><a href="../asm/9B33.html">9B33</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B33.html">Player Total Backup</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The player's total from the start of the turn, which is put back if the player goes bust.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="9b35"></span><a href="../asm/9B35.html">9B35</a></td>
+<td class="map-length">288</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9B35.html">Dart Graphics Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+A copy of <a href="../asm/8C50.html">Graphics_ThrownDart</a> and its mask, which have been moved right to line up with the hand.
+</div>
 </div>
 </td>
 </tr>
@@ -538,8 +927,11 @@ Total (when playing a single player game).
 <td class="map-g"><span id="9c55"></span><a href="../asm/9C55.html">9C55</a></td>
 <td class="map-length">74</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9C55.html">Game status buffer entry at 9C55</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9C55.html">Dart One Board Backup</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The column and row where the first dart landed, followed by the part of the board which it covers up.
+</div>
 </div>
 </td>
 </tr>
@@ -547,8 +939,11 @@ Total (when playing a single player game).
 <td class="map-g"><span id="9c9f"></span><a href="../asm/9C9F.html">9C9F</a></td>
 <td class="map-length">74</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9C9F.html">Game status buffer entry at 9C9F</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9C9F.html">Dart Two Board Backup</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+As <a href="../asm/9C55.html">DartOne_BoardBackup</a>, but for the second dart.
+</div>
 </div>
 </td>
 </tr>
@@ -556,44 +951,35 @@ Total (when playing a single player game).
 <td class="map-g"><span id="9ce9"></span><a href="../asm/9CE9.html">9CE9</a></td>
 <td class="map-length">74</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9CE9.html">Game status buffer entry at 9CE9</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/9CE9.html">Dart Three Board Backup</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+As <a href="../asm/9C55.html">DartOne_BoardBackup</a>, but for the third dart.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="a871"></span><a href="../asm/A871.html">A871</a></td>
-<td class="map-length">2</td>
+<td class="map-length">4</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A871.html">Game status buffer entry at A871</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A871.html">Random Number Seed</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The seed starts off as the text "PETR", and changes each time a random number is picked.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="a873"></span><a href="../asm/A873.html">A873</a></td>
-<td class="map-length">2</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/A873.html">Game status buffer entry at A873</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="af49"></span><a href="../asm/AF49.html">AF49</a></td>
-<td class="map-length">6</td>
+<td class="map-length">8</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF49.html">Game status buffer entry at AF49</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF49.html">Chalk Score Numbers</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The number to write on the scoreboard, followed by three more which aren't used.
 </div>
-</td>
-</tr>
-<tr>
-<td class="map-g"><span id="af4f"></span><a href="../asm/AF4F.html">AF4F</a></td>
-<td class="map-length">2</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF4F.html">Game status buffer entry at AF4F</a></div>
-<div class="map-entry-desc">
 </div>
 </td>
 </tr>
@@ -601,8 +987,11 @@ Total (when playing a single player game).
 <td class="map-g"><span id="af51"></span><a href="../asm/AF51.html">AF51</a></td>
 <td class="map-length">12</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF51.html">Game status buffer entry at AF51</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF51.html">Chalk Score Digits</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The digits of the four numbers from <a href="../asm/AF49.html">ChalkScore_Number</a>.
+</div>
 </div>
 </td>
 </tr>
@@ -610,8 +999,11 @@ Total (when playing a single player game).
 <td class="map-g"><span id="af5d"></span><a href="../asm/AF5D.html">AF5D</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF5D.html">Game status buffer entry at AF5D</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF5D.html">Scoreboard Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character column and row where the next number is written.
+</div>
 </div>
 </td>
 </tr>
@@ -619,8 +1011,332 @@ Total (when playing a single player game).
 <td class="map-g"><span id="af5f"></span><a href="../asm/AF5F.html">AF5F</a></td>
 <td class="map-length">20</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF5F.html">Game status buffer entry at AF5F</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/AF5F.html">Table: Chalk Strokes</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointers to the chalk strokes for each digit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b40a"></span><a href="../asm/B40A.html">B40A</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B40A.html">Opponent Current Total</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many the opponent has left to score.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b40c"></span><a href="../asm/B40C.html">B40C</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B40C.html">Opponent Dart Score</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The score for the opponent's last dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b40e"></span><a href="../asm/B40E.html">B40E</a></td>
+<td class="map-length">2</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B40E.html">Opponent Saved Total</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The opponent's total after the last set of three darts, which is put back after going bust.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b410"></span><a href="../asm/B410.html">B410</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B410.html">Opponent Aimed Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number which the opponent is aiming at.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b411"></span><a href="../asm/B411.html">B411</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B411.html">Opponent Hit Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The number which the opponent's dart landed in.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b412"></span><a href="../asm/B412.html">B412</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B412.html">Opponent Won Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the opponent finishes the leg.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b415"></span><a href="../asm/B415.html">B415</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B415.html">Opponent Dart Number</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How many of the opponent's three darts have been thrown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b416"></span><a href="../asm/B416.html">B416</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B416.html">Opponent Finishing Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set once the opponent's total is low enough for going bust to be possible.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b417"></span><a href="../asm/B417.html">B417</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B417.html">Opponent Bust Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set when the opponent goes bust.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b418"></span><a href="../asm/B418.html">B418</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B418.html">Opponent Aimed Type</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+<table class="default">
+<tr>
+<th colspan="1" rowspan="1">Byte</th>
+<th colspan="1" rowspan="1">Meaning</th>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"&#66;"</td>
+<td class="centre" colspan="1" rowspan="1">Bull</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"&#68;"</td>
+<td class="centre" colspan="1" rowspan="1">Double</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"&#83;"</td>
+<td class="centre" colspan="1" rowspan="1">Single</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">"&#84;"</td>
+<td class="centre" colspan="1" rowspan="1">Treble</td>
+</tr>
+</table>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b419"></span><a href="../asm/B419.html">B419</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B419.html">Opponent Hit Type</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+As <a href="../asm/B418.html">Opponent_AimedType</a>, with "&#77;" as well for missing the board.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b41a"></span><a href="../asm/B41A.html">B41A</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B41A.html">Bullseye Value</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The score for hitting the bullseye.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b41b"></span><a href="../asm/B41B.html">B41B</a></td>
+<td class="map-length">22</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B41B.html">Table: Dart Board Numbers</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The numbers in clockwise order around the dart board. There's an extra number at each end, so that the numbers on either side of a target can always be found.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="b431"></span><a href="../asm/B431.html">B431</a></td>
+<td class="map-length">10</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/B431.html">Skill Data Pointers</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Pointers to the current opponent's skill data in <a href="../asm/CAA3.html">Table_SkillData_QuarterFinals</a>. These are set by <a href="../asm/CAEB.html">SetOpponentSkill</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="caa3"></span><a href="../asm/CAA3.html">CAA3</a></td>
+<td class="map-length">72</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CAA3.html">Table: Skill Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+How good the opponent is in each round of the tournament. A random number from 00 to C7 is checked against each value in turn, and the first one which is higher decides where the dart lands.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cb6b"></span><a href="../asm/CB6B.html">CB6B</a></td>
+<td class="map-length">93</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CB6B.html">Music Channel Data</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The state of each of the three music channels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cc84"></span><a href="../asm/CC84.html">CC84</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CC84.html">Music Step Counter</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to the next step of the music.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cc85"></span><a href="../asm/CC85.html">CC85</a></td>
+<td class="map-length">15</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CC85.html">Table: Music Commands</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance from each byte to the routine for that command, for commands 80 to 8E.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cefd"></span><a href="../asm/CEFD.html">CEFD</a></td>
+<td class="map-length">14</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CEFD.html">AY Register Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The values which are sent to the AY sound chip on each frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cf0b"></span><a href="../asm/CF0B.html">CF0B</a></td>
+<td class="map-length">192</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CF0B.html">Table: Music Notes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The pitch of each of the 60 notes, in rows of one octave.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="cfcb"></span><a href="../asm/CFCB.html">CFCB</a></td>
+<td class="map-length">62</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/CFCB.html">Table: Arpeggios</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The distance from each byte to the start of its arpeggio.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d009"></span><a href="../asm/D009.html">D009</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D009.html">Music Playing Flag</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Set while there's music playing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d00a"></span><a href="../asm/D00A.html">D00A</a></td>
+<td class="map-length">12</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D00A.html">Table: Tunes</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The address of the pattern list for each of the three channels.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="d016"></span><a href="../asm/D016.html">D016</a></td>
+<td class="map-length">90</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/D016.html">Music Pattern Lists</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The order in which the patterns are played. Each list ends with 0000, and then starts again from the beginning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f800"></span><a href="../asm/F800.html">F800</a></td>
+<td class="map-length">8</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F800.html">Keyboard Buffer</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+One byte for each row of the keyboard, where a set bit means that the key is being pressed.
+</div>
 </div>
 </td>
 </tr>
@@ -630,6 +1346,9 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F80A.html">Buffer Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Where to store the next parameter for a control code.
+</div>
 </div>
 </td>
 </tr>
@@ -639,6 +1358,9 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F80C.html">Print Variables</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The parameters which followed the last control code.
+</div>
 </div>
 </td>
 </tr>
@@ -648,6 +1370,9 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F814.html">Buffer Control Code</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The control code which is waiting for its parameters.
+</div>
 </div>
 </td>
 </tr>
@@ -657,15 +1382,33 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F815.html">Buffer Counter</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+How many parameters the control code is still waiting for.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="map-g"><span id="f816"></span><a href="../asm/F816.html">F816</a></td>
-<td class="map-length">2</td>
+<td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F816.html">Game status buffer entry at F816</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F816.html">Print Flag</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Set by control code 18, but nothing checks it.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f817"></span><a href="../asm/F817.html">F817</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F817.html">Print Left Margin</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The column which each new line starts from.
+</div>
 </div>
 </td>
 </tr>
@@ -673,8 +1416,11 @@ Total (when playing a single player game).
 <td class="map-g"><span id="f818"></span><a href="../asm/F818.html">F818</a></td>
 <td class="map-length">2</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F818.html">Game status buffer entry at F818</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F818.html">Print Position</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+The character column and row where the next character is printed.
+</div>
 </div>
 </td>
 </tr>
@@ -684,6 +1430,9 @@ Total (when playing a single player game).
 <td class="map-g-desc">
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F81A.html">Font Pointer</a></div>
 <div class="map-entry-desc">
+<div class="paragraph">
+Pointer to the font. The first character in it is the ASCII space (20).
+</div>
 </div>
 </td>
 </tr>
@@ -718,17 +1467,36 @@ Holds an attribute value to copy for <a href="../asm/97D5.html">ControlCode_Clea
 <td class="map-g"><span id="f821"></span><a href="../asm/F821.html">F821</a></td>
 <td class="map-length">1</td>
 <td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F821.html">Control Byte?</a></div>
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F821.html">Control Byte</a></div>
 <div class="map-entry-desc">
-</div>
-</td>
+<div class="paragraph">
+Which controls the player is pressing. <table class="default">
+<tr>
+<th colspan="1" rowspan="1">Bit</th>
+<th colspan="1" rowspan="1">Control</th>
 </tr>
 <tr>
-<td class="map-g"><span id="f822"></span><a href="../asm/F822.html">F822</a></td>
-<td class="map-length">5</td>
-<td class="map-g-desc">
-<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F822.html">Game status buffer entry at F822</a></div>
-<div class="map-entry-desc">
+<td class="centre" colspan="1" rowspan="1">0</td>
+<td class="centre" colspan="1" rowspan="1">Right</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">1</td>
+<td class="centre" colspan="1" rowspan="1">Left</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">2</td>
+<td class="centre" colspan="1" rowspan="1">Down</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">3</td>
+<td class="centre" colspan="1" rowspan="1">Up</td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1">4</td>
+<td class="centre" colspan="1" rowspan="1">Fire</td>
+</tr>
+</table>
+</div>
 </div>
 </td>
 </tr>
@@ -739,7 +1507,7 @@ Holds an attribute value to copy for <a href="../asm/97D5.html">ControlCode_Clea
 <div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F827.html">Initial Stack Pointer</a></div>
 <div class="map-entry-desc">
 <div class="paragraph">
-Holds the initial value of the stack pointer. This is set in <a href="../asm/9183.html">GameEntryPoint</a> and restored only at <a href="../asm/95BE.html">95BE</a>.
+Holds the initial value of the stack pointer. This is set in <a href="../asm/9183.html">GameEntryPoint</a> and restored only at <a href="../asm/95BE.html">ReturnToBasic</a>.
 </div>
 </div>
 </td>
@@ -756,10 +1524,58 @@ Pointer to the screen buffer location of where the characters will be printed.
 </div>
 </td>
 </tr>
+<tr>
+<td class="map-g"><span id="f864"></span><a href="../asm/F864.html">F864</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F864.html">Shift Key State</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Bit 0 is set when CAPS SHIFT is being pressed, and bit 1 for SYMBOL SHIFT.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f865"></span><a href="../asm/F865.html">F865</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F865.html">Last Key</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The ASCII code of the last key to be pressed.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f866"></span><a href="../asm/F866.html">F866</a></td>
+<td class="map-length">1</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F866.html">Key Repeat Delay</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+Counts down to when a key which is being held down repeats.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="map-g"><span id="f900"></span><a href="../asm/F900.html">F900</a></td>
+<td class="map-length">256</td>
+<td class="map-g-desc">
+<div class="map-entry-title-11"><a class="map-entry-title" href="../asm/F900.html">Table: Screen Addresses</a></div>
+<div class="map-entry-desc">
+<div class="paragraph">
+The screen buffer address of every other pixel line, created by <a href="../asm/9635.html">CreateScreenAddressTable</a>. Nothing reads this table.
+</div>
+</div>
+</td>
+</tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/buffers/gbuffer.html">Switch to decimal</a>.</div>

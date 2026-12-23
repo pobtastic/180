@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
@@ -89,25 +89,24 @@ Prev: <a href="9AA8.html">9AA8</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9aa9">Map</a></td>
 <td class="next">
-Next: <a href="9AAB.html">9AAB</a>
+Next: <a href="9AAA.html">9AAA</a>
 </td>
 </tr>
 </table>
-<div class="description">9AA9: Game status buffer entry at 9AA9</div>
+<div class="description">9AA9: Darts Thrown Counter</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+How many darts the player has thrown in this leg. It's used to work out the player's rating at the end of the game.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">DartsThrown_Counter</td>
 <td class="address-1"><span id="9aa9"></span>9AA9</td>
-<td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="9aaa"></span>9AAA</td>
 <td class="instruction">DEFB $00</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
@@ -119,13 +118,13 @@ Prev: <a href="9AA8.html">9AA8</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#9aa9">Map</a></td>
 <td class="next">
-Next: <a href="9AAB.html">9AAB</a>
+Next: <a href="9AAA.html">9AAA</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/39593.html">Switch to decimal</a>.</div>

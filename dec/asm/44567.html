@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,135 +93,158 @@ Next: <a href="44604.html">44604</a>
 </td>
 </tr>
 </table>
-<div class="description">44567: Routine at AE17</div>
+<div class="description">44567: Print Chalk Score</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="40258.html">40258</a>, <a href="41174.html">Handler_Bust</a>, <a href="41586.html">41586</a>, <a href="42014.html">42014</a> and <a href="43740.html">43740</a>.
+Used by the routines at <a href="40258.html">PlayTurn</a>, <a href="41174.html">Handler_Bust</a>, <a href="41586.html">NextTurn</a>, <a href="42014.html">Print_AroundTheClock_Target</a> and <a href="43740.html">StartLeg</a>.
+</div>
+<div class="paragraph">
+Converts four numbers to digits, then writes the first of them on the scoreboard. The other three are always zero and never shown.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Print_ChalkScore</td>
 <td class="address-2"><span id="44567"></span>44567</td>
 <td class="instruction">LD DE,44881</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="44881.html">44881</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="44881.html">ChalkScore_Digits</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44570"></span>44570</td>
 <td class="instruction">LD HL,44873</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44873.html">44873</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="44873.html">ChalkScore_Number</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44573"></span>44573</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=4.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the four numbers.</td>
 </tr>
 <tr>
+<td class="asm-label">Print_ChalkScore_Loop</td>
 <td class="address-2"><span id="44575"></span>44575</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the number counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44576"></span>44576</td>
 <td class="instruction">LD B,H</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="2">Keep the number pointer in <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44577"></span>44577</td>
 <td class="instruction">LD C,L</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">L</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44578"></span>44578</td>
 <td class="instruction">PUSH DE</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the digits pointer on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44579"></span>44579</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Fetch the number into <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44580"></span>44580</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44581"></span>44581</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44582"></span>44582</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44583"></span>44583</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the digits pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44584"></span>44584</td>
-<td class="instruction">CALL <a href="44784.html">44784</a></td>
-<td class="comment-1" rowspan="1">Call <a href="44784.html">44784</a>.</td>
+<td class="instruction">CALL <a href="44784.html">ConvertNumberToDigits</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44784.html">ConvertNumberToDigits</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44587"></span>44587</td>
 <td class="instruction">LD H,B</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Get the number pointer back from <span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44588"></span>44588</td>
 <td class="instruction">LD L,C</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44589"></span>44589</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="3">Increment <span class="register">DE</span> by three.</td>
+<td class="comment-1" rowspan="3">Move on to the digits for the next number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44590"></span>44590</td>
 <td class="instruction">INC DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44591"></span>44591</td>
 <td class="instruction">INC DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44592"></span>44592</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">HL</span> by two.</td>
+<td class="comment-1" rowspan="2">Move on to the next number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44593"></span>44593</td>
 <td class="instruction">INC HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44594"></span>44594</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the number counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44595"></span>44595</td>
-<td class="instruction">DJNZ <a href="44567.html#44575">44575</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="44567.html#44575">44575</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="44567.html#44575">Print_ChalkScore_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the number counter by one and loop back to <a href="44567.html#44575">Print_ChalkScore_Loop</a> until all four numbers have been converted.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44597"></span>44597</td>
 <td class="instruction">LD DE,44881</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="44881.html">44881</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the digits for the first number.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44600"></span>44600</td>
-<td class="instruction">CALL <a href="44604.html">44604</a></td>
-<td class="comment-1" rowspan="1">Call <a href="44604.html">44604</a>.</td>
+<td class="instruction">CALL <a href="44604.html">Draw_ChalkDigits</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44604.html">Draw_ChalkDigits</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44603"></span>44603</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -239,8 +262,8 @@ Next: <a href="44604.html">44604</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/AE17.html">Switch to hexadecimal</a>.</div>

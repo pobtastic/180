@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="A639.html">A639</a>
 </td>
 </tr>
 </table>
-<div class="description">A613: Routine at A613</div>
+<div class="description">A613: Move Hand Right</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,124 +101,147 @@ Next: <a href="A639.html">A639</a>
 <div class="paragraph">
 Used by the routine at <a href="A461.html">Handler_FloatingHand</a>.
 </div>
+<div class="paragraph">
+Moves the hand right within its buffer by the number of pixels in <a href="9B10.html">FloatingHand_FineX</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MoveHandRight</td>
 <td class="address-2"><span id="a613"></span>A613</td>
 <td class="instruction">LD A,($9B10)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B10.html">9B10</a>.</td>
+<td class="comment-1" rowspan="3">Return if the hand doesn't need to be moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a616"></span>A616</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if *<a href="9B10.html">9B10</a> is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a617"></span>A617</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label">MoveHandRight_PixelLoop</td>
 <td class="address-2"><span id="a618"></span>A618</td>
 <td class="instruction">LD HL,$7B00</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7B00.html">7B00</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7B00.html">Buffer_MovingGraphic</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a61b"></span>A61B</td>
 <td class="instruction">LD B,$40</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=40.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 40 pixel lines.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a61d"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code. <a href="A461.html">Handler_FloatingHand</a> changes this to set the carry flag when it's moving a mask.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MoveHandRight_LineLoop</td>
 <td class="address-2"><span id="a61d"></span>A61D</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="1">Reset the carry flag, so that a blank pixel is moved in at the left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a61e"></span>A61E</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
+<td class="comment-1" rowspan="14">Rotate the seven bytes of this line right by one pixel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a620"></span>A620</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a621"></span>A621</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a623"></span>A623</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a624"></span>A624</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a626"></span>A626</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a627"></span>A627</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a629"></span>A629</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a62a"></span>A62A</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a62c"></span>A62C</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a62d"></span>A62D</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a62f"></span>A62F</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a630"></span>A630</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a632"></span>A632</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a633"></span>A633</td>
-<td class="instruction">DJNZ <a href="A613.html#a61d">$A61D</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A613.html#a61d">A61D</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="A613.html#a61d">MoveHandRight_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="A613.html#a61d">MoveHandRight_LineLoop</a> until every line has been moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a635"></span>A635</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a636"></span>A636</td>
-<td class="instruction">JR NZ,<a href="A613.html#a618">$A618</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A613.html#a618">A618</a> if <span class="register">A</span> is not equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NZ,<a href="A613.html#a618">MoveHandRight_PixelLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="A613.html#a618">MoveHandRight_PixelLoop</a> until the hand has been moved all of the way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a638"></span>A638</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -236,8 +259,8 @@ Next: <a href="A639.html">A639</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/42515.html">Switch to decimal</a>.</div>

@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="37966.html">37966</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="37251.html">GameEntryPoint</a>, <a href="41308.html">Messaging_YouWin</a>, <a href="41586.html">41586</a>, <a href="43256.html">StartMenu</a> and <a href="45419.html">Handler_OpponentWins</a>.
+Used by the routines at <a href="37251.html">GameEntryPoint</a>, <a href="41308.html">Messaging_YouWin</a>, <a href="41586.html">NextTurn</a>, <a href="43256.html">StartMenu</a> and <a href="45419.html">Handler_OpponentWins</a>.
 </div>
 </div>
 </td>
@@ -123,8 +123,8 @@ Used by the routines at <a href="37251.html">GameEntryPoint</a>, <a href="41308.
 <td class="address-2"><span id="37695"></span>37695</td>
 <td class="instruction">XOR A</td>
 <td class="comment-1" rowspan="3">Write 0 to; <ul class="">
-<li>*<a href="39717.html#39723">39723</a></li>
-<li>*<a href="39604.html#39607">39607</a></li>
+<li>*<a href="39723.html">TimerRunning_Flag</a></li>
+<li>*<a href="39607.html">TwoPlayer_Flag</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -138,10 +138,25 @@ Used by the routines at <a href="37251.html">GameEntryPoint</a>, <a href="41308.
 <td class="instruction">LD (39607),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37702"></span>
+<div class="comments">
+<div class="paragraph">
+Play the main tune. This needs the AY sound chip from the 128K Spectrum, so nothing is heard on a 48K Spectrum.
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/main-tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/main-tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37702"></span>37702</td>
-<td class="instruction">CALL <a href="51998.html">51998</a></td>
-<td class="comment-1" rowspan="1">Call <a href="51998.html">51998</a>.</td>
+<td class="instruction">CALL <a href="51998.html">StartMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="51998.html">StartMusic</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -157,19 +172,19 @@ Zero the displayed score.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37705"></span>37705</td>
 <td class="instruction">LD HL,37294</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="37281.html#37291">37294</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="37281.html#37291">37294</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37708"></span>37708</td>
 <td class="instruction">LD DE,37295</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="37281.html#37291">37295</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="37281.html#37291">37295</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37711"></span>37711</td>
 <td class="instruction">LD BC,5</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0005.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 0005.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -216,19 +231,13 @@ Print the menu options.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37722"></span>37722</td>
 <td class="instruction">DEFB 16,0</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">INK: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37724"></span>37724</td>
 <td class="instruction">DEFB 17,0</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -252,7 +261,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37742"></span>37742</td>
 <td class="instruction">DEFM "2 KEMPSTON JOYSTICK"</td>
-<td class="comment-1" rowspan="1"><img alt="2-kempston-joystick" src="../../images/font/2-kempston-joystick.png" /></td>
+<td class="comment-1" rowspan="1"><img alt="2-kempston" src="../../images/font/2-kempston.png" /></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -486,7 +495,7 @@ Initialise the dart pointer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37869"></span>37869</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">D</span> by two.</td>
+<td class="comment-1" rowspan="2">Move down two rows (the height of the dart pointer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -508,20 +517,20 @@ Initialise the dart pointer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37876"></span>37876</td>
-<td class="instruction">CALL <a href="38495.html">38495</a></td>
-<td class="comment-1" rowspan="1">Call <a href="38495.html">38495</a>.</td>
+<td class="instruction">CALL <a href="38495.html">GetKey</a></td>
+<td class="comment-1" rowspan="1">Call <a href="38495.html">GetKey</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37879"></span>37879</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the key on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37880"></span>37880</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the key from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -556,6 +565,11 @@ Has the player hit "Start Game"?
 <div class="comments">
 <div class="paragraph">
 A game was started...
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/menu.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/menu.wav">link to the audio</a> instead.</p>
+</audio>
 </div>
 </div>
 </td>
@@ -788,10 +802,20 @@ The reveal animation is now complete!
 <td class="comment-1" rowspan="1">Jump to <a href="38118.html">Initialise_DartboardMenu</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="37929"></span>
+<div class="comments">
+<div class="paragraph">
+It wasn't "Start Game", so check for one of the other options.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">MainMenu_Next</td>
 <td class="address-2"><span id="37929"></span>37929</td>
 <td class="instruction">CP 54</td>
-<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> if <span class="register">A</span> is greater than (ASCII 54 is "6").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> if the key is "&#54;" or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -802,7 +826,7 @@ The reveal animation is now complete!
 <td class="asm-label"></td>
 <td class="address-1"><span id="37934"></span>37934</td>
 <td class="instruction">CP 48</td>
-<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> if <span class="register">A</span> is less than (ASCII 48 is "0").</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> if the key is lower than "&#48;".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -813,19 +837,31 @@ The reveal animation is now complete!
 <td class="asm-label"></td>
 <td class="address-1"><span id="37939"></span>37939</td>
 <td class="instruction">SUB 49</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=49.</td>
+<td class="comment-1" rowspan="1">Convert the key to a menu option, starting from 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37941"></span>37941</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the menu option on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37942"></span>37942</td>
 <td class="instruction">CALL <a href="38063.html">ClearCurrentDartPointerAttributes</a></td>
 <td class="comment-1" rowspan="1">Call <a href="38063.html">ClearCurrentDartPointerAttributes</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="37945"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../../audio/menu.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/menu.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -837,19 +873,19 @@ The reveal animation is now complete!
 <td class="asm-label"></td>
 <td class="address-1"><span id="37948"></span>37948</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the menu option from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37949"></span>37949</td>
 <td class="instruction">LD (39414),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="39414.html">DartPointer_Position</a>.</td>
+<td class="comment-1" rowspan="1">Write the menu option to *<a href="39414.html">DartPointer_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="37952"></span>37952</td>
 <td class="instruction">CP 4</td>
-<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> if <span class="register">A</span> is not equal to 4.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="37695.html#37873">ColourDartPointerAttributes_Loop</a> unless the option is 4, which is for redefining the keys.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -887,8 +923,8 @@ Next: <a href="37966.html">37966</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/933F.html">Switch to hexadecimal</a>.</div>

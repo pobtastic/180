@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="41308.html">41308</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="40258.html">40258</a>.
+Used by the routine at <a href="40258.html">PlayTurn</a>.
+</div>
+<div class="paragraph">
+The player has scored more than was left, left a total of one, or hasn't finished on a double. The total goes back to what it was at the start of the turn.
 </div>
 </div>
 </td>
@@ -132,25 +135,24 @@ Used by the routine at <a href="40258.html">40258</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41187"></span>41187</td>
 <td class="instruction">LD HL,39592</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="39592.html">BustCounter</a>.</td>
+<td class="comment-1" rowspan="2">Increment *<a href="39592.html">BustFlag</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41190"></span>41190</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41191"></span>41191</td>
 <td class="instruction">LD HL,(39731)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39717.html#39731">39731</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the total from the start of the turn (*<a href="39731.html">PlayerTotal_Backup</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41194"></span>41194</td>
 <td class="instruction">LD A,(39607)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41216">Bust_UpdateSingleUp_Total</a> if *<a href="39604.html#39607">39607</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41216">Bust_UpdateSingleUp_Total</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,7 +168,7 @@ Used by the routine at <a href="40258.html">40258</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41200"></span>41200</td>
 <td class="instruction">LD A,(39608)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41211">Bust_Update1Up_Total</a> if *<a href="39608.html">ActivePlayer</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41211">Bust_Update1Up_Total</a> if player one is throwing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,7 +185,7 @@ Used by the routine at <a href="40258.html">40258</a>.
 <span id="41206"></span>
 <div class="comments">
 <div class="paragraph">
-Update 2UP total.
+Put back player two's total.
 </div>
 </div>
 </td>
@@ -192,20 +194,20 @@ Update 2UP total.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41206"></span>41206</td>
 <td class="instruction">LD (39600),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39600.html">2UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the total to *<a href="39600.html">2UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41209"></span>41209</td>
-<td class="instruction">JR <a href="41174.html#41219">Handler_Bust_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41219">Handler_Bust_0</a>.</td>
+<td class="instruction">JR <a href="41174.html#41219">TurnOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41219">TurnOver</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="41211"></span>
 <div class="comments">
 <div class="paragraph">
-Update 1UP total.
+Put back player one's total.
 </div>
 </div>
 </td>
@@ -214,20 +216,20 @@ Update 1UP total.
 <td class="asm-label">Bust_Update1Up_Total</td>
 <td class="address-2"><span id="41211"></span>41211</td>
 <td class="instruction">LD (39602),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39600.html#39602">1UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the total to *<a href="39600.html#39602">1UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41214"></span>41214</td>
-<td class="instruction">JR <a href="41174.html#41219">Handler_Bust_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41219">Handler_Bust_0</a>.</td>
+<td class="instruction">JR <a href="41174.html#41219">TurnOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41219">TurnOver</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="41216"></span>
 <div class="comments">
 <div class="paragraph">
-Update the total for single player games.
+Put back the total for a single player game.
 </div>
 </div>
 </td>
@@ -236,23 +238,26 @@ Update the total for single player games.
 <td class="asm-label">Bust_UpdateSingleUp_Total</td>
 <td class="address-2"><span id="41216"></span>41216</td>
 <td class="instruction">LD (39711),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="39711.html">Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the total to *<a href="39711.html">Total</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="41219"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="40258.html">40258</a>.
+This entry point is used by the routine at <a href="40258.html">PlayTurn</a>.
+</div>
+<div class="paragraph">
+The turn is over, whether or not the player went bust.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bust_0</td>
+<td class="asm-label">TurnOver</td>
 <td class="address-2"><span id="41219"></span>41219</td>
 <td class="instruction">LD HL,2064</td>
-<td class="comment-1" rowspan="2">Write 2064 to *<a href="39619.html">FloatingHandCoordinates</a>.</td>
+<td class="comment-1" rowspan="2">Write 2064 to *<a href="39619.html">FloatingHand_Column</a> to put the hand back at its starting position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +268,7 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41225"></span>41225</td>
 <td class="instruction">LD A,(39607)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41247">Handler_Bust_2</a> if *<a href="39604.html#39607">39607</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41247">TurnOver_SinglePlayer</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -273,13 +278,13 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41229"></span>41229</td>
-<td class="instruction">JR Z,<a href="41174.html#41247">Handler_Bust_2</a></td>
+<td class="instruction">JR Z,<a href="41174.html#41247">TurnOver_SinglePlayer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41231"></span>41231</td>
 <td class="instruction">LD A,(39608)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41242">Handler_Bust_1</a> if *<a href="39608.html">ActivePlayer</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41242">TurnOver_PlayerOne</a> if player one was throwing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -289,48 +294,79 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41235"></span>41235</td>
-<td class="instruction">JR Z,<a href="41174.html#41242">Handler_Bust_1</a></td>
+<td class="instruction">JR Z,<a href="41174.html#41242">TurnOver_PlayerOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41237"></span>41237</td>
 <td class="instruction">LD HL,(39600)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39600.html">2UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="39600.html">2UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41240"></span>41240</td>
-<td class="instruction">JR <a href="41174.html#41250">Handler_Bust_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41250">Handler_Bust_3</a>.</td>
+<td class="instruction">JR <a href="41174.html#41250">TurnOver_PrintTotal</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41250">TurnOver_PrintTotal</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bust_1</td>
+<td class="routine-comment" colspan="5">
+<span id="41242"></span>
+<div class="comments">
+<div class="paragraph">
+Player one was throwing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TurnOver_PlayerOne</td>
 <td class="address-2"><span id="41242"></span>41242</td>
 <td class="instruction">LD HL,(39602)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="39600.html#39602">1UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="39600.html#39602">1UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41245"></span>41245</td>
-<td class="instruction">JR <a href="41174.html#41250">Handler_Bust_3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41250">Handler_Bust_3</a>.</td>
+<td class="instruction">JR <a href="41174.html#41250">TurnOver_PrintTotal</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41174.html#41250">TurnOver_PrintTotal</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bust_2</td>
+<td class="routine-comment" colspan="5">
+<span id="41247"></span>
+<div class="comments">
+<div class="paragraph">
+This is a single player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TurnOver_SinglePlayer</td>
 <td class="address-2"><span id="41247"></span>41247</td>
 <td class="instruction">LD HL,(39711)</td>
-<td class="comment-1" rowspan="2">Write *<a href="39711.html">Total</a> to *<a href="44873.html">44873</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="39711.html">Total</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bust_3</td>
+<td class="routine-comment" colspan="5">
+<span id="41250"></span>
+<div class="comments">
+<div class="paragraph">
+Write the remaining total at the bottom of the scoreboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">TurnOver_PrintTotal</td>
 <td class="address-2"><span id="41250"></span>41250</td>
 <td class="instruction">LD (44873),HL</td>
+<td class="comment-1" rowspan="1">Write the total to *<a href="44873.html">ChalkScore_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41253"></span>41253</td>
 <td class="instruction">LD HL,3073</td>
-<td class="comment-1" rowspan="2">Write 3073 to *<a href="44893.html">44893</a>.</td>
+<td class="comment-1" rowspan="2">Write 3073 to *<a href="44893.html">Scoreboard_Position</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -340,14 +376,24 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41259"></span>41259</td>
-<td class="instruction">CALL <a href="44567.html">44567</a></td>
-<td class="comment-1" rowspan="1">Call <a href="44567.html">44567</a>.</td>
+<td class="instruction">CALL <a href="44567.html">Print_ChalkScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="44567.html">Print_ChalkScore</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41262"></span>
+<div class="comments">
+<div class="paragraph">
+Did the player score the maximum?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41262"></span>41262</td>
 <td class="instruction">LD A,(39597)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41278">Handler_Bust_4</a> if *<a href="39597.html">39597</a> is not equal to 180.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41278">TurnOver_Next</a> if *<a href="39597.html">Turn_Total</a> isn't 180.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -357,13 +403,13 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41267"></span>41267</td>
-<td class="instruction">JR NZ,<a href="41174.html#41278">Handler_Bust_4</a></td>
+<td class="instruction">JR NZ,<a href="41174.html#41278">TurnOver_Next</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41269"></span>41269</td>
 <td class="instruction">LD A,(39592)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41278">Handler_Bust_4</a> if *<a href="39592.html">BustCounter</a> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41174.html#41278">TurnOver_Next</a> if the player went bust.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -373,7 +419,22 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41273"></span>41273</td>
-<td class="instruction">JR NZ,<a href="41174.html#41278">Handler_Bust_4</a></td>
+<td class="instruction">JR NZ,<a href="41174.html#41278">TurnOver_Next</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="41275"></span>
+<div class="comments">
+<div class="paragraph">
+ONE HUNDRED AND EIGHTY!
+</div>
+<div class="paragraph">
+<audio controls="" src="../../audio/speech.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../../audio/speech.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -382,12 +443,12 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <td class="comment-1" rowspan="1">Call <a href="51836.html">Sound_180Speech</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Handler_Bust_4</td>
+<td class="asm-label">TurnOver_Next</td>
 <td class="address-2"><span id="41278"></span>41278</td>
 <td class="instruction">XOR A</td>
 <td class="comment-1" rowspan="3">Write 0 to; <ul class="">
-<li>*<a href="39597.html">39597</a></li>
-<li>*<a href="39592.html">BustCounter</a></li>
+<li>*<a href="39597.html">Turn_Total</a></li>
+<li>*<a href="39592.html">BustFlag</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -404,7 +465,7 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41285"></span>41285</td>
 <td class="instruction">LD A,(39686)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41308.html#41317">Messaging_YouWin_0</a> if *<a href="39684.html#39686">39686</a> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41308.html#41317">StartNextTurn</a> if the player has won the leg.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -414,7 +475,7 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41289"></span>41289</td>
-<td class="instruction">JR NZ,<a href="41308.html#41317">Messaging_YouWin_0</a></td>
+<td class="instruction">JR NZ,<a href="41308.html#41317">StartNextTurn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -426,7 +487,7 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="41294"></span>41294</td>
 <td class="instruction">LD A,(39607)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="41308.html">Messaging_YouWin</a> if *<a href="39604.html#39607">39607</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="41308.html">Messaging_YouWin</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -447,14 +508,14 @@ This entry point is used by the routine at <a href="40258.html">40258</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41303"></span>41303</td>
-<td class="instruction">CALL <a href="43000.html">43000</a></td>
-<td class="comment-1" rowspan="1">Call <a href="43000.html">43000</a>.</td>
+<td class="instruction">CALL <a href="43000.html">RemoveAllDarts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="43000.html">RemoveAllDarts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="41306"></span>41306</td>
-<td class="instruction">JR <a href="41308.html#41317">Messaging_YouWin_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="41308.html#41317">Messaging_YouWin_0</a>.</td>
+<td class="instruction">JR <a href="41308.html#41317">StartNextTurn</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="41308.html#41317">StartNextTurn</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -469,8 +530,8 @@ Next: <a href="41308.html">41308</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A0D6.html">Switch to hexadecimal</a>.</div>

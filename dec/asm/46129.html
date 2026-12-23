@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Data at 46129</title>
+<title>180: Game status buffer entry at 46129</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Data at 46129. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Data at 46129" />
-<meta property="og:description" content="180: Data at 46129. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Game status buffer entry at 46129. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at 46129" />
+<meta property="og:description" content="180: Game status buffer entry at 46129. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/46129.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Data at 46129",
-"name": "180: Data at 46129",
-"description": "180: Data at 46129. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Game status buffer entry at 46129",
+"name": "180: Game status buffer entry at 46129",
+"description": "180: Game status buffer entry at 46129. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at 46129"
+"name": "Game status buffer entry at 46129"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/46129.html"
 }
 ]
@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-w">
+<body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="46108.html">46108</a>
+Prev: <a href="46107.html">46107</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#46129">Map</a></td>
 <td class="next">
@@ -93,44 +93,52 @@ Next: <a href="46139.html">46139</a>
 </td>
 </tr>
 </table>
-<div class="description">46129: Data block at B431</div>
+<div class="description">46129: Skill Data Pointers</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Pointers to the current opponent's skill data in <a href="51875.html">Table_SkillData_QuarterFinals</a>. These are set by <a href="51947.html">SetOpponentSkill</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">SkillData_Trebles</td>
 <td class="address-1"><span id="46129"></span>46129</td>
 <td class="instruction">DEFW <a href="46139.html">46139</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Aiming for a treble.</td>
 </tr>
 <tr>
+<td class="asm-label">SkillData_Singles</td>
 <td class="address-1"><span id="46131"></span>46131</td>
-<td class="instruction">DEFW <a href="46145.html">46145</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="46139.html#46145">46145</a></td>
+<td class="comment-1" rowspan="1">Aiming for a single.</td>
 </tr>
 <tr>
+<td class="asm-label">SkillData_Unused</td>
 <td class="address-1"><span id="46133"></span>46133</td>
-<td class="instruction">DEFW <a href="46151.html">46151</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="46139.html#46151">46151</a></td>
+<td class="comment-1" rowspan="1">This is set, but never used.</td>
 </tr>
 <tr>
+<td class="asm-label">SkillData_Doubles</td>
 <td class="address-1"><span id="46135"></span>46135</td>
-<td class="instruction">DEFW <a href="46157.html">46157</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="46139.html#46157">46157</a></td>
+<td class="comment-1" rowspan="1">Aiming for a double.</td>
 </tr>
 <tr>
+<td class="asm-label">SkillData_Bullseye</td>
 <td class="address-1"><span id="46137"></span>46137</td>
-<td class="instruction">DEFW <a href="46157.html#46161">46161</a></td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFW <a href="46139.html#46161">46161</a></td>
+<td class="comment-1" rowspan="1">Aiming for the bullseye.</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="46108.html">46108</a>
+Prev: <a href="46107.html">46107</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#46129">Map</a></td>
 <td class="next">
@@ -139,8 +147,8 @@ Next: <a href="46139.html">46139</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/B431.html">Switch to hexadecimal</a>.</div>

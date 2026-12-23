@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -105,22 +105,47 @@ Used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 </td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a15c"></span>
+<div class="comments">
+<div class="paragraph">
+The computer opponent takes a turn.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label">Messaging_YouWin</td>
 <td class="address-2"><span id="a15c"></span>A15C</td>
-<td class="instruction">CALL <a href="A7F8.html">$A7F8</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F8.html">A7F8</a>.</td>
+<td class="instruction">CALL <a href="A7F8.html">RemoveAllDarts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F8.html">RemoveAllDarts</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a15f"></span>
+<div class="comments">
+<div class="paragraph">
+Play the main tune while the opponent is throwing (128K Spectrum only).
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/main-tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/main-tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a15f"></span>A15F</td>
-<td class="instruction">CALL <a href="CBC8.html">$CBC8</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CBC8.html">CBC8</a>.</td>
+<td class="instruction">CALL <a href="CBC8.html">ResumeMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CBC8.html">ResumeMusic</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a162"></span>A162</td>
-<td class="instruction">CALL <a href="AB2E.html">Animation_OpponentThrowing</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AB2E.html">Animation_OpponentThrowing</a>.</td>
+<td class="instruction">CALL <a href="AB2E.html">OpponentTurn</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AB2E.html">OpponentTurn</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -129,14 +154,17 @@ Used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 <div class="paragraph">
 This entry point is used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 </div>
+<div class="paragraph">
+Start again from the first dart.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Messaging_YouWin_0</td>
+<td class="asm-label">StartNextTurn</td>
 <td class="address-2"><span id="a165"></span>A165</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="9B04.html#9b0f">9B0F</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="9B0F.html">Dart_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -147,7 +175,7 @@ This entry point is used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a169"></span>A169</td>
 <td class="instruction">LD A,($9B06)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A272.html">A272</a> if *<a href="9B04.html#9b06">9B06</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A272.html">NextTurn</a> if the leg hasn't been won yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,13 +185,13 @@ This entry point is used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a16d"></span>A16D</td>
-<td class="instruction">JP Z,<a href="A272.html">$A272</a></td>
+<td class="instruction">JP Z,<a href="A272.html">NextTurn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a170"></span>A170</td>
-<td class="instruction">CALL <a href="A7F8.html">$A7F8</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A7F8.html">A7F8</a>.</td>
+<td class="instruction">CALL <a href="A7F8.html">RemoveAllDarts</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A7F8.html">RemoveAllDarts</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,12 +209,7 @@ This entry point is used by the routine at <a href="A0D6.html">Handler_Bust</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a179"></span>A179</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="2">Call <a href="B5A6.html">FillAttributeBlock</a>. with INK:
-BLACK,
-PAPER:
-BLACK
-
-</td>
+<td class="comment-1" rowspan="2">Call <a href="B5A6.html">FillAttributeBlock</a> with INK: BLACK, PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -266,22 +289,36 @@ BLACK
 <td class="comment-1" rowspan="1">Terminator.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a1af"></span>
+<div class="comments">
+<div class="paragraph">
+Play the winning tune (128K Spectrum only).
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/winning-tune.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/winning-tune.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1af"></span>A1AF</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=01.</td>
+<td class="comment-1" rowspan="2">Call <a href="CB1E.html">StartMusic</a> with <span class="register">A</span>=01.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1b1"></span>A1B1</td>
-<td class="instruction">CALL <a href="CB1E.html">$CB1E</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CB1E.html">CB1E</a>.</td>
+<td class="instruction">CALL <a href="CB1E.html">StartMusic</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1b4"></span>A1B4</td>
 <td class="instruction">LD A,($9AB7)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A15C.html#a1f5">Messaging_YouWin_3</a> if *<a href="9AB4.html#9ab7">9AB7</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A15C.html#a1f5">YouWin_SinglePlayer</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -291,7 +328,17 @@ BLACK
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1b8"></span>A1B8</td>
-<td class="instruction">JR Z,<a href="A15C.html#a1f5">Messaging_YouWin_3</a></td>
+<td class="instruction">JR Z,<a href="A15C.html#a1f5">YouWin_SinglePlayer</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a1ba"></span>
+<div class="comments">
+<div class="paragraph">
+Show which player has won.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -333,7 +380,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1cb"></span>A1CB</td>
 <td class="instruction">LD A,($9AB8)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A15C.html#a1de">Messaging_YouWin_1</a> if *<a href="9AB8.html">ActivePlayer</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A15C.html#a1de">YouWin_PlayerOne</a> if player one was throwing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -343,7 +390,7 @@ BLACK
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1cf"></span>A1CF</td>
-<td class="instruction">JR Z,<a href="A15C.html#a1de">Messaging_YouWin_1</a></td>
+<td class="instruction">JR Z,<a href="A15C.html#a1de">YouWin_PlayerOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -372,11 +419,21 @@ BLACK
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1dc"></span>A1DC</td>
-<td class="instruction">JR <a href="A15C.html#a1e9">Messaging_YouWin_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A15C.html#a1e9">Messaging_YouWin_2</a>.</td>
+<td class="instruction">JR <a href="A15C.html#a1e9">YouWin_ReturnToMenu</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A15C.html#a1e9">YouWin_ReturnToMenu</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Messaging_YouWin_1</td>
+<td class="routine-comment" colspan="5">
+<span id="a1de"></span>
+<div class="comments">
+<div class="paragraph">
+Player one has won.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">YouWin_PlayerOne</td>
 <td class="address-2"><span id="a1de"></span>A1DE</td>
 <td class="instruction">CALL <a href="964C.html">PrintString_Loop</a></td>
 <td class="comment-1" rowspan="1">Call <a href="964C.html">PrintString_Loop</a>.</td>
@@ -400,22 +457,30 @@ BLACK
 <td class="comment-1" rowspan="1">Terminator.</td>
 </tr>
 <tr>
-<td class="asm-label">Messaging_YouWin_2</td>
+<td class="routine-comment" colspan="5">
+<span id="a1e9"></span>
+<div class="comments">
+<div class="paragraph">
+Leave the message on the screen for a while, then go back to the main menu.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">YouWin_ReturnToMenu</td>
 <td class="address-2"><span id="a1e9"></span>A1E9</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
+<td class="comment-1" rowspan="3">Call <a href="AE04.html">LongPause</a> three times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1ec"></span>A1EC</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1ef"></span>A1EF</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -424,7 +489,17 @@ BLACK
 <td class="comment-1" rowspan="1">Jump to <a href="933F.html">MainMenu</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Messaging_YouWin_3</td>
+<td class="routine-comment" colspan="5">
+<span id="a1f5"></span>
+<div class="comments">
+<div class="paragraph">
+In a single player game, move on to the next round of the tournament.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">YouWin_SinglePlayer</td>
 <td class="address-2"><span id="a1f5"></span>A1F5</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
 <td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
@@ -433,29 +508,39 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1f8"></span>A1F8</td>
 <td class="instruction">LD A,($9AB4)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AB4.html">9AB4</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the round from *<a href="9AB4.html">Tournament_Round</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1fb"></span>A1FB</td>
 <td class="instruction">CP $04</td>
-<td class="comment-1" rowspan="2">Jump to <a href="AA5A.html">Handler_Match</a> if <span class="register">A</span> is equal to 04.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AA5A.html">Handler_QuarterFinal</a> if this was the quarter finals.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a1fd"></span>A1FD</td>
-<td class="instruction">JP Z,<a href="AA5A.html">Handler_Match</a></td>
+<td class="instruction">JP Z,<a href="AA5A.html">Handler_QuarterFinal</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a200"></span>A200</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Jump to <a href="AA7B.html">Handler_SemiFinal</a> if <span class="register">A</span> is equal to 02.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AA7B.html">Handler_SemiFinal</a> if this was the semi finals.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a202"></span>A202</td>
 <td class="instruction">JP Z,<a href="AA7B.html">Handler_SemiFinal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a205"></span>
+<div class="comments">
+<div class="paragraph">
+The player has won the final, and with it the whole tournament!
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -467,31 +552,25 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="a208"></span>A208</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a20a"></span>A20A</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a20c"></span>A20C</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a20e"></span>A20E</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><a href="97D5.html">CLEAR SCREEN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -551,19 +630,17 @@ WHITE.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a266"></span>A266</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
+<td class="comment-1" rowspan="3">Call <a href="AE04.html">LongPause</a> three times.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a269"></span>A269</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a26c"></span>A26C</td>
 <td class="instruction">CALL <a href="AE04.html">LongPause</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE04.html">LongPause</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -584,8 +661,8 @@ Next: <a href="A272.html">A272</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/41308.html">Switch to decimal</a>.</div>

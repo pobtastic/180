@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="A613.html">A613</a>
 </td>
 </tr>
 </table>
-<div class="description">A5E1: Routine at A5E1</div>
+<div class="description">A5E1: Move Hand Down</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,169 +101,203 @@ Next: <a href="A613.html">A613</a>
 <div class="paragraph">
 Used by the routine at <a href="A461.html">Handler_FloatingHand</a>.
 </div>
+<div class="paragraph">
+Moves the hand down within its buffer by the number of pixels in <a href="9B10.html#9b11">FloatingHand_FineY</a>.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MoveHandDown</td>
 <td class="address-2"><span id="a5e1"></span>A5E1</td>
 <td class="instruction">LD A,($9B11)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B11.html">9B11</a>.</td>
+<td class="comment-1" rowspan="3">Return if the hand doesn't need to be moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5e4"></span>A5E4</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if *<a href="9B11.html">9B11</a> is zero.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5e5"></span>A5E5</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5e6"></span>A5E6</td>
 <td class="instruction">LD HL,$7B00</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7B00.html">7B00</a>.</td>
+<td class="comment-1" rowspan="3">Keep the first byte of the buffer in the shadow <span class="register">AF</span> register, to fill the gap at the top with.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5e9"></span>A5E9</td>
 <td class="instruction">EX AF,AF'</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">AF</span> register with the shadow <span class="register">AF</span> register.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5ea"></span>A5EA</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5eb"></span>A5EB</td>
 <td class="instruction">LD DE,$7C87</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="7C87.html">7C87</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at the last byte of the hand (<a href="7B00.html#7c87">Buffer_MovingGraphic_LastHandByte</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5ee"></span>A5EE</td>
 <td class="instruction">EX AF,AF'</td>
-<td class="comment-1" rowspan="1">Exchange the shadow <span class="register">AF</span> register with the <span class="register">AF</span> register.</td>
+<td class="comment-1" rowspan="1">Get the number of pixels back again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5ef"></span>A5EF</td>
 <td class="instruction">LD H,D</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="2">Copy the pointer into <span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f0"></span>A5F0</td>
 <td class="instruction">LD L,E</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">E</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f1"></span>A5F1</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="6">Multiply the number of pixels by seven, as each line is seven bytes wide.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f2"></span>A5F2</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f3"></span>A5F3</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f4"></span>A5F4</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f5"></span>A5F5</td>
 <td class="instruction">SUB C</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f6"></span>A5F6</td>
 <td class="instruction">LD C,A</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f7"></span>A5F7</td>
 <td class="instruction">LD B,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=00.</td>
+<td class="comment-1" rowspan="2">Add it to the pointer to find where the last byte needs to go.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5f9"></span>A5F9</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5fa"></span>A5FA</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the pointers, ready for the copy.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5fb"></span>A5FB</td>
 <td class="instruction">LD BC,$0188</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0188.</td>
+<td class="comment-1" rowspan="2">Move the hand down, starting from the last byte so that it doesn't overwrite itself.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a5fe"></span>A5FE</td>
 <td class="instruction">LDDR</td>
-<td class="comment-1" rowspan="1">LDDR.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a600"></span>
+<div class="comments">
+<div class="paragraph">
+Fill in the gap which is left at the top.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a600"></span>A600</td>
 <td class="instruction">LD A,($9B11)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B11.html">9B11</a>.</td>
+<td class="comment-1" rowspan="2">Set a counter in <span class="register">B</span> for the number of lines in the gap.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a603"></span>A603</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a604"></span>A604</td>
 <td class="instruction">EX AF,AF'</td>
-<td class="comment-1" rowspan="1">Exchange the shadow <span class="register">AF</span> register with the <span class="register">AF</span> register.</td>
+<td class="comment-1" rowspan="1">Get the fill byte back again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a605"></span>A605</td>
 <td class="instruction">LD HL,$7B00</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7B00.html">7B00</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7B00.html">Buffer_MovingGraphic</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">MoveHandDown_LineLoop</td>
 <td class="address-2"><span id="a608"></span>A608</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the line counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a609"></span>A609</td>
 <td class="instruction">LD B,$07</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=07.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the seven bytes of this line.</td>
 </tr>
 <tr>
+<td class="asm-label">MoveHandDown_ByteLoop</td>
 <td class="address-2"><span id="a60b"></span>A60B</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the fill byte to the buffer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a60c"></span>A60C</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next byte.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a60d"></span>A60D</td>
-<td class="instruction">DJNZ <a href="A5E1.html#a60b">$A60B</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A5E1.html#a60b">A60B</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="A5E1.html#a60b">MoveHandDown_ByteLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the byte counter by one and loop back to <a href="A5E1.html#a60b">MoveHandDown_ByteLoop</a> until the line has been filled.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a60f"></span>A60F</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the line counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a610"></span>A610</td>
-<td class="instruction">DJNZ <a href="A5E1.html#a608">$A608</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A5E1.html#a608">A608</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="A5E1.html#a608">MoveHandDown_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="A5E1.html#a608">MoveHandDown_LineLoop</a> until the gap has been filled.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a612"></span>A612</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -281,8 +315,8 @@ Next: <a href="A613.html">A613</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/42465.html">Switch to decimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -124,7 +124,7 @@ Used by the routine at <a href="92A7.html">ProcessRevealLine</a>.
 <span id="92e3"></span>
 <div class="comments">
 <div class="paragraph">
-On return from <a href="A8BD.html">CalculateDartBoardAddress</a> <span class="register">HL</span> will contain the dart board graphic destination (i.e. <a href="6000.html">DartBoard</a> onwards).
+On return from <a href="A8BD.html">CalculateDartBoardAddress</a> <span class="register">HL</span> will contain the dart board graphic destination (i.e. <a href="6000.html">Graphics_DartBoard</a> onwards).
 </div>
 </div>
 </td>
@@ -160,7 +160,7 @@ Set up the source and destination addresses.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92e8"></span>92E8</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>-=20.</td>
+<td class="comment-1" rowspan="3">Move the pointer from the copy of the dart board to the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -258,12 +258,7 @@ Default with the dartboard attribute value.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92f8"></span>92F8</td>
 <td class="instruction">LD A,$70</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=INK:
-BLACK,
-PAPER:
-YELLOW
-(BRIGHT)
-.</td>
+<td class="comment-1" rowspan="1">Set the attribute in <span class="register">A</span> to INK: BLACK, PAPER: YELLOW (BRIGHT).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -285,12 +280,7 @@ The X co-ordinate was less than 08 so use the menu attribute value.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92fc"></span>92FC</td>
 <td class="instruction">LD A,$47</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=INK:
-WHITE,
-PAPER:
-BLACK
-(BRIGHT)
-.</td>
+<td class="comment-1" rowspan="1">Set the attribute in <span class="register">A</span> to INK: WHITE, PAPER: BLACK (BRIGHT).</td>
 </tr>
 <tr>
 <td class="asm-label">RevealLine_SetAttribute</td>
@@ -345,8 +335,8 @@ Next: <a href="9305.html">9305</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/37602.html">Switch to decimal</a>.</div>

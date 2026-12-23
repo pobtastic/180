@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,77 +93,96 @@ Next: <a href="44739.html">44739</a>
 </td>
 </tr>
 </table>
-<div class="description">44719: Routine at AEAF</div>
+<div class="description">44719: Move Chalk Dot Right</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="44654.html">44654</a>.
+Used by the routine at <a href="44654.html">Draw_ChalkDigit</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number of pixels to move the dot by</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight</td>
 <td class="address-2"><span id="44719"></span>44719</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Return if the dot doesn't need to be moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44720"></span>44720</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight_PixelLoop</td>
 <td class="address-2"><span id="44721"></span>44721</td>
 <td class="instruction">LD HL,36701</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="36213.html#36701">36701</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="36693.html#36701">ChalkDot_Moved</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44724"></span>44724</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=4.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the four pixel lines.</td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight_LineLoop</td>
 <td class="address-2"><span id="44726"></span>44726</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="1">Reset the carry flag, so that a blank pixel is moved in at the left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44727"></span>44727</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
+<td class="comment-1" rowspan="4">Rotate both bytes of this line right by one pixel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44729"></span>44729</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44730"></span>44730</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44732"></span>44732</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44733"></span>44733</td>
-<td class="instruction">DJNZ <a href="44719.html#44726">44726</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="44719.html#44726">44726</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="44719.html#44726">MoveChalkDotRight_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="44719.html#44726">MoveChalkDotRight_LineLoop</a> until every line has been moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44735"></span>44735</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44736"></span>44736</td>
-<td class="instruction">JR NZ,<a href="44719.html#44721">44721</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="44719.html#44721">44721</a> until <span class="register">A</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="44719.html#44721">MoveChalkDotRight_PixelLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="44719.html#44721">MoveChalkDotRight_PixelLoop</a> until the dot has been moved all of the way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="44738"></span>44738</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -181,8 +200,8 @@ Next: <a href="44739.html">44739</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/AEAF.html">Switch to hexadecimal</a>.</div>

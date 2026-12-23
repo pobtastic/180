@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -111,6 +111,18 @@ Used by the routine at <a href="9569.html">RedefineKey</a>.
 <td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="91c6"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/tick.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/tick.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="91c6"></span>91C6</td>
 <td class="instruction">CALL <a href="964C.html">PrintString_Loop</a></td>
@@ -119,8 +131,8 @@ Used by the routine at <a href="9569.html">RedefineKey</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="91c9"></span>91C9</td>
-<td class="instruction">DEFM $07</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="instruction">DEFB $07</td>
+<td class="comment-1" rowspan="1"><a href="992A.html">TICK</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,7 +172,7 @@ Used by the routine at <a href="9569.html">RedefineKey</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="91d4"></span>91D4</td>
 <td class="instruction">CP $04</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9209.html">Print_ASCII_Space</a> if <span class="register">A</span> is greater than 04.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9209.html">Print_ASCII_Space</a> if <span class="register">A</span> is 04 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -200,8 +212,8 @@ Next: <a href="91DD.html">91DD</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/37317.html">Switch to decimal</a>.</div>

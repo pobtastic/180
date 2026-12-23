@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="AC3D.html">AC3D</a>
 </td>
 </tr>
 </table>
-<div class="description">AB2E: Animation: Opponent Throwing</div>
+<div class="description">AB2E: Opponent's Turn</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,14 +101,17 @@ Next: <a href="AC3D.html">AC3D</a>
 <div class="paragraph">
 Used by the routine at <a href="A15C.html">Messaging_YouWin</a>.
 </div>
+<div class="paragraph">
+Plays the opponent's whole turn in the pub scene. The opponent throws up to three darts, and <a href="B7E1.html">Animation_ThrowingDart</a> shows each one being thrown. The turn ends early if the opponent wins or goes bust.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Animation_OpponentThrowing</td>
+<td class="asm-label">OpponentTurn</td>
 <td class="address-2"><span id="ab2e"></span>AB2E</td>
 <td class="instruction">LD HL,$DD00</td>
-<td class="comment-1" rowspan="4">Copy 1B00 bytes of data from *<a href="DD00.html">PubScene</a> to <a href="4000.html">Loading</a>.</td>
+<td class="comment-1" rowspan="4">Copy 1B00 bytes of data from <a href="DD00.html">Graphics_PubScene</a> to 4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -126,22 +129,31 @@ Used by the routine at <a href="A15C.html">Messaging_YouWin</a>.
 <td class="instruction">LDIR</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ab39"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the opponent standing in the pub.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab39"></span>AB39</td>
 <td class="instruction">LD BC,($9AAE)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9AAE.html">CurrentOpponent_PubScene</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the opponent graphic pointer from *<a href="9AAE.html">CurrentOpponent_PubScene</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab3d"></span>AB3D</td>
 <td class="instruction">LD D,$06</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=06.</td>
+<td class="comment-1" rowspan="2">Set the co-ordinates in <span class="register">DE</span> to 06/ 16.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab3f"></span>AB3F</td>
 <td class="instruction">LD E,$16</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=16.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -154,7 +166,7 @@ Used by the routine at <a href="A15C.html">Messaging_YouWin</a>.
 <span id="ab44"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code.
+Self-modifying code. The dog graphic used here is five bytes wide, so <a href="B8D6.html">Print_Dog_Frame</a> needs to copy one more byte than usual.
 </div>
 </div>
 </td>
@@ -163,7 +175,7 @@ Self-modifying code.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab44"></span>AB44</td>
 <td class="instruction">LD A,$ED</td>
-<td class="comment-1" rowspan="4">Writes an extra <code>LDI</code> to <a href="B8D6.html#b8ea">B8EA</a>.</td>
+<td class="comment-1" rowspan="4">Write <code>LDI</code> (ED, then A0) to *<a href="B8D6.html#b8ea">B8EA</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -181,51 +193,60 @@ Self-modifying code.
 <td class="instruction">LD ($B8EB),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="ab4e"></span>
+<div class="comments">
+<div class="paragraph">
+There's a one in ten chance of seeing the dog.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab4e"></span>AB4E</td>
 <td class="instruction">LD E,$0A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=0A.</td>
+<td class="comment-1" rowspan="2">Call <a href="A875.html">GetRandomNumber</a> with <span class="register">E</span>=0A.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab50"></span>AB50</td>
-<td class="instruction">CALL <a href="A875.html">$A875</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A875.html">A875</a>.</td>
+<td class="instruction">CALL <a href="A875.html">GetRandomNumber</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab53"></span>AB53</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="AB2E.html#ab64">Animation_OpponentThrowing_0</a> if <span class="register">A</span> is not equal to 0A.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="AB2E.html#ab64">OpponentTurn_FirstDart</a> unless the random number is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab54"></span>AB54</td>
-<td class="instruction">JR NZ,<a href="AB2E.html#ab64">Animation_OpponentThrowing_0</a></td>
+<td class="instruction">JR NZ,<a href="AB2E.html#ab64">OpponentTurn_FirstDart</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab56"></span>AB56</td>
 <td class="instruction">LD HL,$48B0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=48B0 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 48B0 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab59"></span>AB59</td>
 <td class="instruction">LD DE,$C8BC</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C844.html#c8bc">Graphics_Dog_02</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C844.html#c8bc">Graphics_Dog_WalkingTwo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab5c"></span>AB5C</td>
-<td class="instruction">CALL <a href="B8D6.html#b8d9">Print_Dog_Frame_0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B8D6.html#b8d9">Print_Dog_Frame_0</a>.</td>
+<td class="instruction">CALL <a href="B8D6.html#b8d9">Print_Dog_Frame_AtPosition</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B8D6.html#b8d9">Print_Dog_Frame_AtPosition</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab5f"></span>AB5F</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="9AA9.html#9aaa">9AAA</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9AAA.html">DogInPub_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -233,10 +254,20 @@ Self-modifying code.
 <td class="instruction">LD ($9AAA),A</td>
 </tr>
 <tr>
-<td class="asm-label">Animation_OpponentThrowing_0</td>
+<td class="routine-comment" colspan="5">
+<span id="ab64"></span>
+<div class="comments">
+<div class="paragraph">
+Keep a copy of the opponent's total, in case of a bust.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">OpponentTurn_FirstDart</td>
 <td class="address-2"><span id="ab64"></span>AB64</td>
 <td class="instruction">LD HL,$ACF6</td>
-<td class="comment-1" rowspan="4">Copy 0003 bytes of data from *<a href="ACD9.html#acf6">Current_Total</a> to *<a href="9B25.html#9b2f">9B2F</a>.</td>
+<td class="comment-1" rowspan="4">Copy three bytes of data from <a href="ACD9.html#acf6">Current_Total</a> to <a href="9B2F.html">OpponentTotal_Backup</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -281,25 +312,19 @@ Self-modifying code.
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7b"></span>AB7B</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7d"></span>AB7D</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab7f"></span>AB7F</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -328,14 +353,14 @@ BLACK.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab90"></span>AB90</td>
-<td class="instruction">CALL <a href="AFB5.html">$AFB5</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AFB5.html">AFB5</a>.</td>
+<td class="instruction">CALL <a href="AFB5.html">OpponentAimsDart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AFB5.html">OpponentAimsDart</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab93"></span>AB93</td>
-<td class="instruction">CALL <a href="ACFB.html">$ACFB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ACFB.html">ACFB</a>.</td>
+<td class="instruction">CALL <a href="ACFB.html">Print_OpponentTarget</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ACFB.html">Print_OpponentTarget</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -359,7 +384,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ab9f"></span>AB9F</td>
 <td class="instruction">LD A,($B412)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if *<a href="B412.html">B412</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if the opponent has won.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -375,7 +400,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aba6"></span>ABA6</td>
 <td class="instruction">LD A,($B417)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if *<a href="B417.html">B417</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if the opponent has gone bust.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -388,6 +413,16 @@ BLACK.</td>
 <td class="instruction">JP NZ,<a href="AD3B.html">Messaging_Bust</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="abad"></span>
+<div class="comments">
+<div class="paragraph">
+Now the second dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abad"></span>ABAD</td>
 <td class="instruction">CALL <a href="AC52.html">ClearMessagingArea</a></td>
@@ -396,8 +431,8 @@ BLACK.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abb0"></span>ABB0</td>
-<td class="instruction">CALL <a href="AFB5.html">$AFB5</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AFB5.html">AFB5</a>.</td>
+<td class="instruction">CALL <a href="AFB5.html">OpponentAimsDart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AFB5.html">OpponentAimsDart</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -409,25 +444,19 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abb6"></span>ABB6</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abb8"></span>ABB8</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abba"></span>ABBA</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,8 +485,8 @@ BLACK.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abcb"></span>ABCB</td>
-<td class="instruction">CALL <a href="ACFB.html">$ACFB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ACFB.html">ACFB</a>.</td>
+<td class="instruction">CALL <a href="ACFB.html">Print_OpponentTarget</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ACFB.html">Print_OpponentTarget</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -481,7 +510,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abd7"></span>ABD7</td>
 <td class="instruction">LD A,($B412)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if *<a href="B412.html">B412</a> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if the opponent has won.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -497,7 +526,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abde"></span>ABDE</td>
 <td class="instruction">LD A,($B417)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if *<a href="B417.html">B417</a> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if the opponent has gone bust.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -510,6 +539,16 @@ BLACK.</td>
 <td class="instruction">JP NZ,<a href="AD3B.html">Messaging_Bust</a></td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="abe5"></span>
+<div class="comments">
+<div class="paragraph">
+And the third dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abe5"></span>ABE5</td>
 <td class="instruction">CALL <a href="AC52.html">ClearMessagingArea</a></td>
@@ -518,8 +557,8 @@ BLACK.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abe8"></span>ABE8</td>
-<td class="instruction">CALL <a href="AFB5.html">$AFB5</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AFB5.html">AFB5</a>.</td>
+<td class="instruction">CALL <a href="AFB5.html">OpponentAimsDart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AFB5.html">OpponentAimsDart</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -531,25 +570,19 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abee"></span>ABEE</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abf0"></span>ABF0</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="abf2"></span>ABF2</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -578,8 +611,8 @@ BLACK.</td>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac03"></span>AC03</td>
-<td class="instruction">CALL <a href="ACFB.html">$ACFB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="ACFB.html">ACFB</a>.</td>
+<td class="instruction">CALL <a href="ACFB.html">Print_OpponentTarget</a></td>
+<td class="comment-1" rowspan="1">Call <a href="ACFB.html">Print_OpponentTarget</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -603,7 +636,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac0f"></span>AC0F</td>
 <td class="instruction">LD A,($B412)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if *<a href="B412.html">B412</a> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html">Handler_OpponentWins</a> if the opponent has won.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -619,7 +652,7 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac16"></span>AC16</td>
 <td class="instruction">LD A,($B417)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if *<a href="B417.html">B417</a> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AD3B.html">Messaging_Bust</a> if the opponent has gone bust.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -638,14 +671,17 @@ BLACK.</td>
 <div class="paragraph">
 This entry point is used by the routine at <a href="AD3B.html">Messaging_Bust</a>.
 </div>
+<div class="paragraph">
+The opponent has finished throwing.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Animation_OpponentThrowing_1</td>
+<td class="asm-label">OpponentTurn_Finished</td>
 <td class="address-2"><span id="ac1d"></span>AC1D</td>
 <td class="instruction">LD A,($9AAA)</td>
-<td class="comment-1" rowspan="3">Call <a href="B871.html">Animation_Dog</a> if *<a href="9AA9.html#9aaa">9AAA</a> is not equal to 00.</td>
+<td class="comment-1" rowspan="3">Call <a href="B871.html">Animation_Dog</a> if the dog is in the pub.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -661,7 +697,7 @@ This entry point is used by the routine at <a href="AD3B.html">Messaging_Bust</a
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac24"></span>AC24</td>
 <td class="instruction">LD HL,$ACF6</td>
-<td class="comment-1" rowspan="4">Copy 0003 bytes of data from *<a href="ACD9.html#acf6">Current_Total</a> to *<a href="ACB9.html#acd4">FinalTotal</a>.</td>
+<td class="comment-1" rowspan="4">Copy three bytes of data from <a href="ACD9.html#acf6">Current_Total</a> to <a href="ACB9.html#acd4">FinalTotal</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -700,7 +736,7 @@ This entry point is used by the routine at <a href="AD3B.html">Messaging_Bust</a
 <td class="asm-label"></td>
 <td class="address-1"><span id="ac38"></span>AC38</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="9AA9.html#9aaa">9AAA</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="9AAA.html">DogInPub_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -726,8 +762,8 @@ Next: <a href="AC3D.html">AC3D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/43822.html">Switch to decimal</a>.</div>

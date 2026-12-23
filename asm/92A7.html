@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -143,7 +143,7 @@ First handle the already-revealed portion.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92a8"></span>92A8</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one for the check below.</td>
+<td class="comment-1" rowspan="1">Move left one column for the check below.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -220,7 +220,7 @@ Is the X coordinate within the screen boundaries?
 <span id="92bb"></span>
 <div class="comments">
 <div class="paragraph">
-On return from <a href="A8BD.html">CalculateDartBoardAddress</a> <span class="register">HL</span> will contain the dart board graphic destination (i.e. <a href="6000.html">DartBoard</a> onwards).
+On return from <a href="A8BD.html">CalculateDartBoardAddress</a> <span class="register">HL</span> will contain the dart board graphic destination (i.e. <a href="6000.html">Graphics_DartBoard</a> onwards).
 </div>
 </div>
 </td>
@@ -256,7 +256,7 @@ Set up the source and destination addresses.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92c0"></span>92C0</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3"><span class="register">H</span>-=20.</td>
+<td class="comment-1" rowspan="3">Move the pointer from the copy of the dart board to the screen buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -335,7 +335,7 @@ Mask value; altered to either- 01 at <a href="9253.html#928d">RevealDartboard_Mo
 <span id="92cd"></span>
 <div class="comments">
 <div class="paragraph">
-Shift command. Altered to either;
+Shift command. Altered to either of these.
 </div>
 <div class="paragraph">
 <code>SLL C</code> at <a href="9253.html#9292">RevealDartboard_ModifyToShiftLeft</a>.
@@ -399,12 +399,7 @@ Default with the dartboard attribute value.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92d5"></span>92D5</td>
 <td class="instruction">LD A,$70</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=INK:
-BLACK,
-PAPER:
-YELLOW
-(BRIGHT)
-.</td>
+<td class="comment-1" rowspan="1">Set the attribute in <span class="register">A</span> to INK: BLACK, PAPER: YELLOW (BRIGHT).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -426,12 +421,7 @@ The X co-ordinate was less than 08 so use the menu attribute value.
 <td class="asm-label"></td>
 <td class="address-1"><span id="92d9"></span>92D9</td>
 <td class="instruction">LD A,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=INK:
-BLACK,
-PAPER:
-BLACK
-
-.</td>
+<td class="comment-1" rowspan="1">Set the attribute in <span class="register">A</span> to INK: BLACK, PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -496,8 +486,8 @@ Next: <a href="92E2.html">92E2</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/37543.html">Switch to decimal</a>.</div>

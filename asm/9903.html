@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -136,19 +136,19 @@ First blank the attribute buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9905"></span>9905</td>
 <td class="instruction">LD HL,$5800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=5800 (attribute buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 5800 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9908"></span>9908</td>
 <td class="instruction">LD DE,$5801</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=5801.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at 5801 (attribute buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="990b"></span>990B</td>
 <td class="instruction">LD BC,$02FF</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=02FF.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 02FF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -160,12 +160,7 @@ First blank the attribute buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="990f"></span>990F</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write INK:
-BLACK,
-PAPER:
-BLACK
-
- to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write INK: BLACK, PAPER: BLACK to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -187,13 +182,13 @@ Next blank the screen buffer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9913"></span>9913</td>
 <td class="instruction">LD B,$C0</td>
-<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of C0; which is 24 rows x 8 pixels in each.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of C0, as there are 18 rows of 08 pixel lines.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9915"></span>9915</td>
 <td class="instruction">LD HL,$4000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=4000 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 4000 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label">BlankPixelLine_Loop</td>
@@ -252,8 +247,8 @@ Next blank the screen buffer.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9927"></span>9927</td>
-<td class="instruction">JP <a href="995B.html">ControlCode_FullReturn_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="995B.html">ControlCode_FullReturn_1</a>.</td>
+<td class="instruction">JP <a href="995B.html">ControlCode_ReturnRestoringAll</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="995B.html">ControlCode_ReturnRestoringAll</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -268,8 +263,8 @@ Next: <a href="992A.html">992A</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/39171.html">Switch to decimal</a>.</div>

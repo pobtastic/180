@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -134,7 +134,7 @@ Used by the routine at <a href="37695.html">MainMenu</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37970"></span>37970</td>
 <td class="instruction">ADD A,5</td>
-<td class="comment-1" rowspan="1">Add 5 as the entries start five rows from the top of the screen.</td>
+<td class="comment-1" rowspan="1">Add 5, as the entries start five rows from the top of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -162,7 +162,7 @@ This entry point is used by the routine at <a href="37695.html">MainMenu</a>.
 <td class="asm-label">PrintDartPointer</td>
 <td class="address-2"><span id="37975"></span>37975</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is greater than 32.</td>
+<td class="comment-1" rowspan="3">Return if this is past the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -203,12 +203,7 @@ Convert the co-ordinates to an actual attribute buffer memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="37983"></span>37983</td>
 <td class="instruction">LD B,69</td>
-<td class="comment-1" rowspan="1">Set the flight colour of INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the flight colour of INK: CYAN, PAPER: BLACK (BRIGHT) in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -220,12 +215,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="37988"></span>37988</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: CYAN, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -237,12 +227,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="37990"></span>37990</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: CYAN, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -260,7 +245,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="37993"></span>37993</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is greater than 32.</td>
+<td class="comment-1" rowspan="3">Return if this is past the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -301,12 +286,7 @@ Again, convert the co-ordinates to an actual attribute buffer memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38001"></span>38001</td>
 <td class="instruction">LD B,69</td>
-<td class="comment-1" rowspan="1">Set the shaft colour of INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the shaft colour of INK: CYAN, PAPER: BLACK (BRIGHT) in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -318,12 +298,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38006"></span>38006</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: CYAN, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -335,12 +310,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38008"></span>38008</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-CYAN,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: CYAN, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -358,7 +328,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38011"></span>38011</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is greater than 32.</td>
+<td class="comment-1" rowspan="3">Return if this is past the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -399,12 +369,7 @@ Convert the co-ordinates to an actual attribute buffer memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38019"></span>38019</td>
 <td class="instruction">LD B,70</td>
-<td class="comment-1" rowspan="1">Set the barrel colour of INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the barrel colour of INK: YELLOW, PAPER: BLACK (BRIGHT) in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -416,12 +381,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38024"></span>38024</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: YELLOW, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -433,12 +393,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38026"></span>38026</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: YELLOW, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -456,7 +411,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38029"></span>38029</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is greater than 32.</td>
+<td class="comment-1" rowspan="3">Return if this is past the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -497,12 +452,7 @@ Convert the co-ordinates to an actual attribute buffer memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38037"></span>38037</td>
 <td class="instruction">LD B,70</td>
-<td class="comment-1" rowspan="1">Set the barrel colour of INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the barrel colour of INK: YELLOW, PAPER: BLACK (BRIGHT) in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -514,12 +464,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38042"></span>38042</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: YELLOW, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -531,12 +476,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38044"></span>38044</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-YELLOW,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: YELLOW, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -554,7 +494,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38047"></span>38047</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="3">Return if <span class="register">L</span> is greater than 32.</td>
+<td class="comment-1" rowspan="3">Return if this is past the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -589,12 +529,7 @@ Convert the co-ordinates to an actual attribute buffer memory location.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38054"></span>38054</td>
 <td class="instruction">LD B,71</td>
-<td class="comment-1" rowspan="1">Set the barrel colour of INK:
-WHITE,
-PAPER:
-BLACK
-(BRIGHT)
- in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="1">Set the barrel colour of INK: WHITE, PAPER: BLACK (BRIGHT) in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -606,12 +541,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38059"></span>38059</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-WHITE,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: WHITE, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -623,12 +553,7 @@ BLACK
 <td class="asm-label"></td>
 <td class="address-1"><span id="38061"></span>38061</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write INK:
-WHITE,
-PAPER:
-BLACK
-(BRIGHT)
- to the attribute buffer pointer.</td>
+<td class="comment-1" rowspan="1">Write INK: WHITE, PAPER: BLACK (BRIGHT) to the attribute buffer pointer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -649,8 +574,8 @@ Next: <a href="38063.html">38063</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/944E.html">Switch to hexadecimal</a>.</div>

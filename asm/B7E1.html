@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,24 @@ Next: <a href="B83D.html">B83D</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
+Used by the routine at <a href="AB2E.html">OpponentTurn</a>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b7e1"></span>
+<div class="comments">
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="pub-throw-animation" src="../images/udgs/pub-throw-animation.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+There's a one in four chance of the bar maid serving a drink first.
 </div>
 </div>
 </td>
@@ -108,19 +125,18 @@ Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
 <td class="asm-label">Animation_ThrowingDart</td>
 <td class="address-2"><span id="b7e1"></span>B7E1</td>
 <td class="instruction">LD E,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=04.</td>
+<td class="comment-1" rowspan="2">Call <a href="A875.html">GetRandomNumber</a> with <span class="register">E</span>=04.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7e3"></span>B7E3</td>
-<td class="instruction">CALL <a href="A875.html">$A875</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A875.html">A875</a>.</td>
+<td class="instruction">CALL <a href="A875.html">GetRandomNumber</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7e6"></span>B7E6</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Call <a href="B83D.html">Animation_BarMaid</a> if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Call <a href="B83D.html">Animation_BarMaid</a> if the random number is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,7 +179,7 @@ Frame 01.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7ed"></span>B7ED</td>
 <td class="instruction">LD DE,$C644</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C644.html">Graphics_Throwing_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C644.html">Graphics_Throwing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -185,7 +201,7 @@ Frame 02.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7f3"></span>B7F3</td>
 <td class="instruction">LD DE,$C68C</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C644.html#c68c">Graphics_Throwing_02</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C644.html#c68c">Graphics_Throwing_FrameTwo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,7 +223,7 @@ Frame 03.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7f9"></span>B7F9</td>
 <td class="instruction">LD DE,$C6D4</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C644.html#c6d4">Graphics_Throwing_03</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C644.html#c6d4">Graphics_Throwing_FrameThree</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -229,7 +245,7 @@ Frame 02.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b7ff"></span>B7FF</td>
 <td class="instruction">LD DE,$C68C</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C644.html#c68c">Graphics_Throwing_02</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C644.html#c68c">Graphics_Throwing_FrameTwo</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,7 +279,7 @@ Show the last frame (frame 01 again).
 <td class="asm-label"></td>
 <td class="address-1"><span id="b808"></span>B808</td>
 <td class="instruction">LD DE,$C644</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C644.html">Graphics_Throwing_01</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C644.html">Graphics_Throwing</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -272,22 +288,32 @@ Show the last frame (frame 01 again).
 <td class="comment-1" rowspan="1">Call <a href="B910.html">Print_ThrowingDart_Frame</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="b80e"></span>
+<div class="comments">
+<div class="paragraph">
+Move the dart across the pub, from the opponent to the dart board.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b80e"></span>B80E</td>
 <td class="instruction">LD B,$12</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=12.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 12 columns which the dart crosses.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b810"></span>B810</td>
 <td class="instruction">LD HL,$40F2</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=40F2 (screen buffer location).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at 40F2 (screen buffer).</td>
 </tr>
 <tr>
-<td class="asm-label">Animation_ThrowingDart_0</td>
+<td class="asm-label">ThrowingDart_FlightLoop</td>
 <td class="address-2"><span id="b813"></span>B813</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the column counter and screen buffer pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -297,14 +323,14 @@ Show the last frame (frame 01 again).
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b815"></span>B815</td>
-<td class="instruction">CALL <a href="B92F.html">Animation_Dart</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B92F.html">Animation_Dart</a>.</td>
+<td class="instruction">CALL <a href="B92F.html">Print_Dart_Frame</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B92F.html">Print_Dart_Frame</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b818"></span>B818</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">HL</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the screen buffer pointer and column counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -315,157 +341,171 @@ Show the last frame (frame 01 again).
 <td class="asm-label"></td>
 <td class="address-1"><span id="b81a"></span>B81A</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move left by one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b81b"></span>B81B</td>
-<td class="instruction">DJNZ <a href="B7E1.html#b813">Animation_ThrowingDart_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B7E1.html#b813">Animation_ThrowingDart_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B7E1.html#b813">ThrowingDart_FlightLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the column counter by one and loop back to <a href="B7E1.html#b813">ThrowingDart_FlightLoop</a> until the dart reaches the board.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b81d"></span>B81D</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Go back to the last column.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b81e"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the dart one last time, and leave it sticking out of the board.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b81e"></span>B81E</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> of 03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b820"></span>B820</td>
 <td class="instruction">LD DE,$C71C</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="C71C.html">Graphics_Dart</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="C71C.html">Graphics_Dart</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">Animation_ThrowingDart_1</td>
+<td class="asm-label">ThrowingDart_StickLoop</td>
 <td class="address-2"><span id="b823"></span>B823</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Merge the left-hand byte of the dart with the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b824"></span>B824</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b825"></span>B825</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b826"></span>B826</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next byte of the dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b827"></span>B827</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move right by one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b828"></span>B828</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Merge the right-hand byte of the dart with the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b829"></span>B829</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82a"></span>B82A</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82b"></span>B82B</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next byte of the dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82c"></span>B82C</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82d"></span>B82D</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Merge the right-hand byte of the dart with the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82e"></span>B82E</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b82f"></span>B82F</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b830"></span>B830</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next byte of the dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b831"></span>B831</td>
 <td class="instruction">DEC L</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">Move left by one column.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b832"></span>B832</td>
 <td class="instruction">LD A,(DE)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="3">Merge the left-hand byte of the dart with the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b833"></span>B833</td>
 <td class="instruction">OR (HL)</td>
-<td class="comment-1" rowspan="1">Set the bits from *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b834"></span>B834</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b835"></span>B835</td>
 <td class="instruction">INC H</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">H</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b836"></span>B836</td>
 <td class="instruction">INC DE</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">DE</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next byte of the dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b837"></span>B837</td>
-<td class="instruction">DJNZ <a href="B7E1.html#b823">Animation_ThrowingDart_1</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B7E1.html#b823">Animation_ThrowingDart_1</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B7E1.html#b823">ThrowingDart_StickLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the counter by one and loop back to <a href="B7E1.html#b823">ThrowingDart_StickLoop</a> until the dart has been drawn.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b839"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/opponent-dart.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/opponent-dart.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -492,8 +532,8 @@ Next: <a href="B83D.html">B83D</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/47073.html">Switch to decimal</a>.</div>

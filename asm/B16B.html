@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="B230.html">B230</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
+Used by the routine at <a href="AB2E.html">OpponentTurn</a>.
 </div>
 </div>
 </td>
@@ -108,13 +108,13 @@ Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
 <td class="asm-label">Handler_OpponentWins</td>
 <td class="address-2"><span id="b16b"></span>B16B</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Drop the return address from the stack, as this doesn't go back to the opponent's turn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b16c"></span>B16C</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="B412.html">B412</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="B412.html">OpponentWon_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,19 +173,18 @@ Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1a6"></span>B1A6</td>
 <td class="instruction">LD HL,$9AA7</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9AA6.html#9aa7">Leg_2UP</a>.</td>
+<td class="comment-1" rowspan="2">Increment *<a href="9AA6.html#9aa7">Leg_2UP</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1a9"></span>B1A9</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1aa"></span>B1AA</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="AADC.html">AADC</a> if *<span class="register">HL</span> is not equal to 02.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AADC.html">StartLeg</a> if the opponent hasn't won two legs yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,13 +194,13 @@ Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1ad"></span>B1AD</td>
-<td class="instruction">JP NZ,<a href="AADC.html">$AADC</a></td>
+<td class="instruction">JP NZ,<a href="AADC.html">StartLeg</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1b0"></span>B1B0</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="9AA6.html#9aa7">Leg_2UP</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -213,7 +212,7 @@ Used by the routine at <a href="AB2E.html">Animation_OpponentThrowing</a>.
 <span id="b1b2"></span>
 <div class="comments">
 <div class="paragraph">
-Handle displaying the players rating.
+The player is out of the tournament, so show their rating. This depends on the round they reached, and how many darts they threw in the last leg.
 </div>
 </div>
 </td>
@@ -222,13 +221,13 @@ Handle displaying the players rating.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1b2"></span>B1B2</td>
 <td class="instruction">LD A,($9AB4)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AB4.html">9AB4</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the round from *<a href="9AB4.html">Tournament_Round</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1b5"></span>B1B5</td>
 <td class="instruction">CP $01</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1c1">CheckRating_MegaPlayer</a> if <span class="register">A</span> is equal to 01.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1c1">CheckRating_MegaPlayer</a> if this was the final.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,7 +238,7 @@ Handle displaying the players rating.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1b9"></span>B1B9</td>
 <td class="instruction">CP $02</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1d2">CheckRating_Amateur</a> if <span class="register">A</span> is equal to 02.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1d2">CheckRating_Amateur</a> if this was the semi finals.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -250,7 +249,7 @@ Handle displaying the players rating.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b1bd"></span>B1BD</td>
 <td class="instruction">CP $04</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1e3">CheckRating_Wally</a> if <span class="register">A</span> is equal to 04.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B16B.html#b1e3">CheckRating_Wally</a> if this was the quarter finals.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -271,7 +270,7 @@ Check if the players rating is "AS A MEGA PLAYER".
 <td class="asm-label">CheckRating_MegaPlayer</td>
 <td class="address-2"><span id="b1c1"></span>B1C1</td>
 <td class="instruction">LD A,($9AA9)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1cd">SetRating_AsAMegaPlayer</a> if *<a href="9AA9.html">9AA9</a> is greater than or equal to 0D.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1cd">SetRating_AsAMegaPlayer</a> if *<a href="9AA9.html">DartsThrown_Counter</a> is greater than or equal to 0D.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -297,7 +296,7 @@ Sets the rating: "AS RED HOT".
 <td class="asm-label">SetRating_AsRedHot</td>
 <td class="address-1"><span id="b1c8"></span>B1C8</td>
 <td class="instruction">LD HL,$B28A</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B230.html#b28a">Messaging_AsRedHot</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html#b28a">Messaging_AsRedHot</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -319,7 +318,7 @@ Sets the rating: "AS A MEGA PLAYER".
 <td class="asm-label">SetRating_AsAMegaPlayer</td>
 <td class="address-2"><span id="b1cd"></span>B1CD</td>
 <td class="instruction">LD HL,$B278</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B230.html#b278">Messaging_AsAMegaPlayer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html#b278">Messaging_AsAMegaPlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -341,7 +340,7 @@ Check if the players rating is "AS AN AMATEUR".
 <td class="asm-label">CheckRating_Amateur</td>
 <td class="address-2"><span id="b1d2"></span>B1D2</td>
 <td class="instruction">LD A,($9AA9)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1de">SetRating_AsAnAmateur</a> if *<a href="9AA9.html">9AA9</a> is greater than or equal to 0D.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1de">SetRating_AsAnAmateur</a> if *<a href="9AA9.html">DartsThrown_Counter</a> is greater than or equal to 0D.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -367,7 +366,7 @@ Sets the rating: "AS A NOVICE".
 <td class="asm-label">SetRating_AsANovice</td>
 <td class="address-1"><span id="b1d9"></span>B1D9</td>
 <td class="instruction">LD HL,$B266</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B230.html#b266">Messaging_AsANovice</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html#b266">Messaging_AsANovice</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -389,7 +388,7 @@ Sets the rating: "AS AN AMATEUR".
 <td class="asm-label">SetRating_AsAnAmateur</td>
 <td class="address-2"><span id="b1de"></span>B1DE</td>
 <td class="instruction">LD HL,$B254</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B230.html#b254">Messaging_AsAnAmateur</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html#b254">Messaging_AsAnAmateur</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -411,7 +410,7 @@ Check if the players rating is "AS A WALLY".
 <td class="asm-label">CheckRating_Wally</td>
 <td class="address-2"><span id="b1e3"></span>B1E3</td>
 <td class="instruction">LD A,($9AA9)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1ef">SetRating_AsAWally</a> if *<a href="9AA9.html">9AA9</a> is greater than or equal to 0D.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B16B.html#b1ef">SetRating_AsAWally</a> if *<a href="9AA9.html">DartsThrown_Counter</a> is greater than or equal to 0D.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -437,7 +436,7 @@ Sets the rating: "AS A DIPSTICK".
 <td class="asm-label">SetRating_AsADipstick</td>
 <td class="address-1"><span id="b1ea"></span>B1EA</td>
 <td class="instruction">LD HL,$B242</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="B230.html#b242">Messaging_AsADipstick</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html#b242">Messaging_AsADipstick</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -459,12 +458,23 @@ Sets the rating: "AS A WALLY".
 <td class="asm-label">SetRating_AsAWally</td>
 <td class="address-2"><span id="b1ef"></span>B1EF</td>
 <td class="instruction">LD HL,$B230</td>
-<td class="comment-1" rowspan="4">Copy 0012 bytes of data from *<a href="B230.html">Messaging_AsAWally</a> to *<a href="B16B.html#b217">Messaging_Rating</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="B230.html">Messaging_AsAWally</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="b1f2"></span>
+<div class="comments">
+<div class="paragraph">
+Every rating ends up here, to be copied into the message.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label">CopyToRatingString</td>
 <td class="address-2"><span id="b1f2"></span>B1F2</td>
 <td class="instruction">LD DE,$B217</td>
+<td class="comment-1" rowspan="3">Copy 0012 bytes of data from the chosen rating to <a href="B16B.html#b217">Messaging_Rating</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -481,7 +491,7 @@ Sets the rating: "AS A WALLY".
 <span id="b1fa"></span>
 <div class="comments">
 <div class="paragraph">
-Print the rating messaging:
+Print the rating messaging.
 </div>
 </div>
 </td>
@@ -502,31 +512,25 @@ Print the rating messaging:
 <td class="asm-label"></td>
 <td class="address-1"><span id="b200"></span>B200</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b202"></span>B202</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b204"></span>B204</td>
 <td class="instruction">DEFB $12,$01</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b206"></span>B206</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><a href="97D5.html">CLEAR SCREEN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -587,8 +591,8 @@ Next: <a href="B230.html">B230</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/45419.html">Switch to decimal</a>.</div>

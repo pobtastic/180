@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Routine at CD35</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Routine at CD35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Routine at CD35" />
+<meta property="og:description" content="180: Routine at CD35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CD35.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/CD35.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Routine at CD35",
+"name": "180: Routine at CD35",
+"description": "180: Routine at CD35. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/CD35.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CD35"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CD35.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CD2F.html">CD2F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cd35">Map</a></td>
+<td class="next">
+Next: <a href="CD3B.html">CD3B</a>
+</td>
+</tr>
+</table>
+<div class="description">CD35: Music Command 83: Slow Vibrato On</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+This only moves the pitch on every other frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MusicCommand_SlowVibratoOn</td>
+<td class="address-2"><span id="cd35"></span>CD35</td>
+<td class="instruction">LD (IX+$1D),$C0</td>
+<td class="comment-1" rowspan="1">Write C0 to *<span class="register">IX</span>+1D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd39"></span>CD39</td>
+<td class="instruction">JR <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CD2F.html">CD2F</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cd35">Map</a></td>
+<td class="next">
+Next: <a href="CD3B.html">CD3B</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/52533.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

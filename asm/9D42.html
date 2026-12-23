@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,28 +93,31 @@ Next: <a href="A0D6.html">A0D6</a>
 </td>
 </tr>
 </table>
-<div class="description">9D42: Routine at 9D42</div>
+<div class="description">9D42: Play Turn</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="A97A.html">AroundTheClock</a> and <a href="AADC.html">AADC</a>.
+Used by the routines at <a href="A97A.html">AroundTheClock</a> and <a href="AADC.html">StartLeg</a>.
+</div>
+<div class="paragraph">
+The main loop for the player's turn. The hand drifts around the board until the player presses fire, then the dart is thrown and scored.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn</td>
 <td class="address-2"><span id="9d42"></span>9D42</td>
-<td class="instruction">CALL <a href="CC62.html">Initialise_AYSound</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CC62.html">Initialise_AYSound</a>.</td>
+<td class="instruction">CALL <a href="CC62.html">SilenceMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CC62.html">SilenceMusic</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d45"></span>9D45</td>
 <td class="instruction">LD A,($9B2C)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9d53">9D53</a> if *<a href="9B25.html#9b2c">9B2C</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9d53">PlayTurn_Loop</a> if the player isn't playing "Around The Clock".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -124,19 +127,29 @@ Used by the routines at <a href="A97A.html">AroundTheClock</a> and <a href="AADC
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d49"></span>9D49</td>
-<td class="instruction">JR Z,<a href="9D42.html#9d53">$9D53</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#9d53">PlayTurn_Loop</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9d4b"></span>
+<div class="comments">
+<div class="paragraph">
+"Around The Clock" is played with one dart at a time, so every dart is treated as the last of the three.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d4b"></span>9D4B</td>
-<td class="instruction">CALL <a href="A41E.html">$A41E</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A41E.html">A41E</a>.</td>
+<td class="instruction">CALL <a href="A41E.html">Print_AroundTheClock_Target</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A41E.html">Print_AroundTheClock_Target</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d4e"></span>9D4E</td>
 <td class="instruction">LD A,$02</td>
-<td class="comment-1" rowspan="2">Write 02 to *<a href="9B04.html#9b0f">9B0F</a>.</td>
+<td class="comment-1" rowspan="2">Write 02 to *<a href="9B0F.html">Dart_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -148,22 +161,25 @@ Used by the routines at <a href="A97A.html">AroundTheClock</a> and <a href="AADC
 <span id="9d53"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="A272.html">A272</a>.
+This entry point is used by the routine at <a href="A272.html">NextTurn</a>.
+</div>
+<div class="paragraph">
+The loop comes back here each time the hand moves.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_Loop</td>
 <td class="address-2"><span id="9d53"></span>9D53</td>
-<td class="instruction">CALL <a href="CC62.html">Initialise_AYSound</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CC62.html">Initialise_AYSound</a>.</td>
+<td class="instruction">CALL <a href="CC62.html">SilenceMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CC62.html">SilenceMusic</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d56"></span>9D56</td>
 <td class="instruction">LD A,($9B2C)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9d6a">9D6A</a> if *<a href="9B25.html#9b2c">9B2C</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9d6a">PlayTurn_AnimateHand</a> if the player isn't playing "Around The Clock".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -173,13 +189,13 @@ This entry point is used by the routine at <a href="A272.html">A272</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d5a"></span>9D5A</td>
-<td class="instruction">JR Z,<a href="9D42.html#9d6a">$9D6A</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#9d6a">PlayTurn_AnimateHand</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d5c"></span>9D5C</td>
 <td class="instruction">LD A,($9B2D)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="AA0A.html">AA0A</a> if *<a href="9B25.html#9b2d">9B2D</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="AA0A.html">Messaging_GoodArrows</a> if every number has been hit (*<a href="9B2D.html">AroundTheClock_Target</a> is zero).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -189,13 +205,13 @@ This entry point is used by the routine at <a href="A272.html">A272</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d60"></span>9D60</td>
-<td class="instruction">JP Z,<a href="AA0A.html">$AA0A</a></td>
+<td class="instruction">JP Z,<a href="AA0A.html">Messaging_GoodArrows</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d63"></span>9D63</td>
 <td class="instruction">LD A,($9B2A)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A9E5.html">Messaging_HardLuck</a> if *<a href="9B25.html#9b2a">9B2A</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A9E5.html">Messaging_HardLuck</a> if the time has run out.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -208,13 +224,13 @@ This entry point is used by the routine at <a href="A272.html">A272</a>.
 <td class="instruction">JP NZ,<a href="A9E5.html">Messaging_HardLuck</a></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_AnimateHand</td>
 <td class="address-2"><span id="9d6a"></span>9D6A</td>
 <td class="instruction">XOR A</td>
 <td class="comment-1" rowspan="4">Write 00 to; <ul class="">
-<li>*<a href="9B04.html#9b06">9B06</a></li>
-<li>*<a href="9B04.html">9B04</a></li>
-<li>*<a href="9B04.html#9b05">9B05</a></li>
+<li>*<a href="9B06.html">LegWon_Flag</a></li>
+<li>*<a href="9B04.html">DoubleHit_Flag</a></li>
+<li>*<a href="9B05.html">BullseyeHit_Flag</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -233,40 +249,48 @@ This entry point is used by the routine at <a href="A272.html">A272</a>.
 <td class="instruction">LD ($9B05),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9d74"></span>
+<div class="comments">
+<div class="paragraph">
+Is it time for the next frame of the hand animation?
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d74"></span>9D74</td>
 <td class="instruction">LD HL,$9B25</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B25.html">9B25</a>.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="9B25.html">HandAnimation_Counter</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d77"></span>9D77</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d78"></span>9D78</td>
-<td class="instruction">JP P,<a href="9D42.html#9db3">$9DB3</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9db3">9DB3</a> if *<span class="register">HL</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JP P,<a href="9D42.html#9db3">PlayTurn_CheckFire</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9db3">PlayTurn_CheckFire</a> if the hand doesn't need to change yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d7b"></span>9D7B</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pointer to <a href="9B25.html">HandAnimation_Counter</a> on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d7c"></span>9D7C</td>
 <td class="instruction">LD HL,$9B07</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B04.html#9b07">9B07</a>.</td>
+<td class="comment-1" rowspan="6">Look up the delay for the hand's fine position (*<a href="9B10.html">FloatingHand_FineX</a>) in <a href="9B07.html">Table_HandAnimationDelays</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d7f"></span>9D7F</td>
 <td class="instruction">LD A,($9B10)</td>
-<td class="comment-1" rowspan="2"><span class="register">E</span>=*<a href="9B10.html">9B10</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -277,31 +301,28 @@ This entry point is used by the routine at <a href="A272.html">A272</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d83"></span>9D83</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d85"></span>9D85</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d86"></span>9D86</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d87"></span>9D87</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pointer to <a href="9B25.html">HandAnimation_Counter</a> from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d88"></span>9D88</td>
 <td class="instruction">LD (HL),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write the delay to *<a href="9B25.html">HandAnimation_Counter</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -317,13 +338,13 @@ Increment the floating hand frame number.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d89"></span>9D89</td>
 <td class="instruction">LD A,($9AC7)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AC7.html">FloatingHand_FrameNumber</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AC7.html">FloatingHand_FrameNumber</a> into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d8c"></span>9D8C</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -387,7 +408,7 @@ Convert the frame count to an offset in <span class="register">DE</span>.
 <td class="asm-label">CalculateHand_Offset</td>
 <td class="address-2"><span id="9d98"></span>9D98</td>
 <td class="instruction">LD A,($9AC7)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AC7.html">FloatingHand_FrameNumber</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AC7.html">FloatingHand_FrameNumber</a> into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -409,7 +430,7 @@ Convert the frame count to an offset in <span class="register">DE</span>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9d9e"></span>9D9E</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">D</span> to 00.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -482,10 +503,20 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="9B15.html">FloatingHand_MaskData</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9db3"></span>
+<div class="comments">
+<div class="paragraph">
+Has the player thrown the dart?
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayTurn_CheckFire</td>
 <td class="address-2"><span id="9db3"></span>9DB3</td>
 <td class="instruction">LD A,($F821)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A272.html#a2ad">A2AD</a> if bit 4 of *<a href="F821.html">ControlByte</a> is unset.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A272.html#a2ad">MoveHand</a> if fire isn't being pressed (bit 4 of *<a href="F821.html">ControlByte</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -495,25 +526,34 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9db8"></span>9DB8</td>
-<td class="instruction">JP Z,<a href="A272.html#a2ad">$A2AD</a></td>
+<td class="instruction">JP Z,<a href="A272.html#a2ad">MoveHand</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dbb"></span>9DBB</td>
 <td class="instruction">LD HL,$9AA9</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9AA9.html">9AA9</a>.</td>
+<td class="comment-1" rowspan="2">Increment *<a href="9AA9.html">DartsThrown_Counter</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dbe"></span>9DBE</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9dbf"></span>
+<div class="comments">
+<div class="paragraph">
+Set up the flight of the dart.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dbf"></span>9DBF</td>
 <td class="instruction">LD HL,$0001</td>
-<td class="comment-1" rowspan="2">Write 0001 to *<a href="9B1B.html">9B1B</a>.</td>
+<td class="comment-1" rowspan="2">Write 0001 to *<a href="9B1B.html">Dart_FlightDelay</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -524,7 +564,7 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dc5"></span>9DC5</td>
 <td class="instruction">LD HL,$0064</td>
-<td class="comment-1" rowspan="2">Write 0064 to *<a href="9B1D.html">9B1D</a>.</td>
+<td class="comment-1" rowspan="2">Write 0064 to *<a href="9B1D.html">Dart_FlightDelayStep</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -535,73 +575,77 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dcb"></span>9DCB</td>
 <td class="instruction">LD A,($9B11)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B11.html">9B11</a>.</td>
+<td class="comment-1" rowspan="3">Start the dart 10 pixels below the hand's fine position (*<a href="9B10.html#9b11">FloatingHand_FineY</a>), and write this to *<a href="9B12.html">Dart_FineY</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dce"></span>9DCE</td>
 <td class="instruction">ADD A,$10</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=10.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dd0"></span>9DD0</td>
 <td class="instruction">LD ($9B12),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B12.html">9B12</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dd3"></span>9DD3</td>
 <td class="instruction">LD HL,($9AC3)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9AC3.html">FloatingHandCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the hand co-ordinates from *<a href="9AC3.html">FloatingHand_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dd6"></span>9DD6</td>
 <td class="instruction">INC L</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">L</span> by one.</td>
+<td class="comment-1" rowspan="1">The dart is one column to the right of the hand.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dd7"></span>9DD7</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">And five rows above it.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dd8"></span>9DD8</td>
 <td class="instruction">SUB $05</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=05.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dda"></span>9DDA</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ddb"></span>9DDB</td>
 <td class="instruction">LD ($9AC5),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9AC5.html">9AC5</a>.</td>
+<td class="comment-1" rowspan="1">Write the dart co-ordinates to *<a href="9AC5.html">Dart_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dde"></span>9DDE</td>
 <td class="instruction">LD A,($9B0F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B04.html#9b0f">9B0F</a>.</td>
+<td class="comment-1" rowspan="3">Increment *<a href="9B0F.html">Dart_Number</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9de1"></span>9DE1</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9de2"></span>9DE2</td>
 <td class="instruction">LD ($9B0F),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B04.html#9b0f">9B0F</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9de5"></span>
+<div class="comments">
+<div class="paragraph">
+The hand has let go of the dart, so show it empty.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -618,7 +662,7 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9deb"></span>9DEB</td>
 <td class="instruction">LD HL,$8AC8</td>
-<td class="comment-1" rowspan="2">Write <a href="8940.html#8ac8">Graphics_HandMaskNoDart</a> to *<a href="9B15.html">FloatingHand_MaskData</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="8940.html#8ac8">Graphics_HandNoDart_Mask</a> to *<a href="9B15.html">FloatingHand_MaskData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -626,10 +670,20 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="instruction">LD ($9B15),HL</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9df1"></span>
+<div class="comments">
+<div class="paragraph">
+Line the dart up with the hand, by moving a copy of the graphic and its mask to the right.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9df1"></span>9DF1</td>
 <td class="instruction">LD HL,$8C50</td>
-<td class="comment-1" rowspan="4">Copy 0120 bytes of data from *<a href="8C50.html">Graphics_ThrownDart</a> to *<a href="9B25.html#9b35">9B35</a>.</td>
+<td class="comment-1" rowspan="4">Copy 0120 bytes of data from *<a href="8C50.html">Graphics_ThrownDart</a> to *<a href="9B35.html">DartBuffer_FrameOne</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -650,19 +704,29 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dfc"></span>9DFC</td>
 <td class="instruction">LD HL,$9B35</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B25.html#9b35">9B35</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="9B35.html">DartBuffer_FrameOne</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9dff"></span>9DFF</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three dart frames.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e01"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e01"></span>9E01</td>
 <td class="instruction">LD A,$A7</td>
-<td class="comment-1" rowspan="2">Write A7 to *<a href="A639.html#a641">A641</a>.</td>
+<td class="comment-1" rowspan="2">Write <code>AND A</code> (A7) to *<a href="A639.html#a641">MoveDartRight_LineLoop</a>, so that blank pixels are moved in from the left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -670,10 +734,10 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="instruction">LD ($A641),A</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_ShiftDart_Loop</td>
 <td class="address-2"><span id="9e06"></span>9E06</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the frame counter and graphic pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -683,20 +747,20 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e08"></span>9E08</td>
-<td class="instruction">CALL <a href="A639.html">$A639</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A639.html">A639</a>.</td>
+<td class="instruction">CALL <a href="A639.html">MoveDartRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A639.html">MoveDartRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e0b"></span>9E0B</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the graphic pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e0c"></span>9E0C</td>
 <td class="instruction">LD DE,$0030</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0030.</td>
+<td class="comment-1" rowspan="2">Move on to the next frame.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -707,25 +771,35 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e10"></span>9E10</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the frame counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e11"></span>9E11</td>
-<td class="instruction">DJNZ <a href="9D42.html#9e06">$9E06</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="9D42.html#9e06">9E06</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="9D42.html#9e06">PlayTurn_ShiftDart_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the frame counter by one and loop back to <a href="9D42.html#9e06">PlayTurn_ShiftDart_Loop</a> until all of the frames have been moved.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e13"></span>9E13</td>
 <td class="instruction">LD B,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=03.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three dart masks.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e15"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e15"></span>9E15</td>
 <td class="instruction">LD A,$37</td>
-<td class="comment-1" rowspan="2">Write 37 to *<a href="A639.html#a641">A641</a>.</td>
+<td class="comment-1" rowspan="2">Write <code>SCF</code> (37) to *<a href="A639.html#a641">MoveDartRight_LineLoop</a>, as the mask needs set pixels to be moved in instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -733,10 +807,10 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="instruction">LD ($A641),A</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_ShiftMask_Loop</td>
 <td class="address-2"><span id="9e1a"></span>9E1A</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the mask counter and mask pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -746,20 +820,20 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e1c"></span>9E1C</td>
-<td class="instruction">CALL <a href="A639.html">$A639</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A639.html">A639</a>.</td>
+<td class="instruction">CALL <a href="A639.html">MoveDartRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A639.html">MoveDartRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e1f"></span>9E1F</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the mask pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e20"></span>9E20</td>
 <td class="instruction">LD DE,$0030</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0030.</td>
+<td class="comment-1" rowspan="2">Move on to the next mask.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -770,19 +844,29 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e24"></span>9E24</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the mask counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e25"></span>9E25</td>
-<td class="instruction">DJNZ <a href="9D42.html#9e1a">$9E1A</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="9D42.html#9e1a">9E1A</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="9D42.html#9e1a">PlayTurn_ShiftMask_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the mask counter by one and loop back to <a href="9D42.html#9e1a">PlayTurn_ShiftMask_Loop</a> until all of the masks have been moved.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e27"></span>
+<div class="comments">
+<div class="paragraph">
+Draw the dart for the first time.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e27"></span>9E27</td>
 <td class="instruction">LD HL,$9B35</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9b35">9B35</a> to *<a href="9B17.html">9B17</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html">DartBuffer_FrameOne</a> to *<a href="9B17.html">Dart_GraphicData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -793,7 +877,7 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e2d"></span>9E2D</td>
 <td class="instruction">LD HL,$9BC5</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9bc5">9BC5</a> to *<a href="9B19.html">9B19</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html#9bc5">DartBuffer_MaskOne</a> to *<a href="9B19.html">Dart_MaskData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -804,13 +888,12 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e33"></span>9E33</td>
 <td class="instruction">LD HL,$9AC4</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9AC3.html#9ac4">9AC4</a>.</td>
+<td class="comment-1" rowspan="2">Move the hand down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e36"></span>9E36</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -821,38 +904,48 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e3a"></span>9E3A</td>
-<td class="instruction">CALL <a href="A491.html">$A491</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A491.html">A491</a>.</td>
+<td class="instruction">CALL <a href="A491.html">Handler_DartInFlight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A491.html">Handler_DartInFlight</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9e3d"></span>
+<div class="comments">
+<div class="paragraph">
+The dart rises, and slows down as it goes.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e3d"></span>9E3D</td>
 <td class="instruction">LD B,$10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 10 pixels which the dart moves up.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_DartRise_Loop</td>
 <td class="address-2"><span id="9e3f"></span>9E3F</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pixel counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e40"></span>9E40</td>
 <td class="instruction">LD BC,($9B1B)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9B1B.html">9B1B</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the delay from *<a href="9B1B.html">Dart_FlightDelay</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_DartRise_Delay</td>
 <td class="address-2"><span id="9e44"></span>9E44</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e45"></span>9E45</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9e44">9E44</a> until <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9D42.html#9e44">PlayTurn_DartRise_Delay</a> until the delay is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -862,61 +955,57 @@ Now fetch the frame and mask pointers from the table at <a href="9AC8.html">Tabl
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e47"></span>9E47</td>
-<td class="instruction">JR NZ,<a href="9D42.html#9e44">$9E44</a></td>
+<td class="instruction">JR NZ,<a href="9D42.html#9e44">PlayTurn_DartRise_Delay</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e49"></span>9E49</td>
 <td class="instruction">LD HL,($9B1B)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B1B.html">9B1B</a>.</td>
+<td class="comment-1" rowspan="4">Add *<a href="9B1D.html">Dart_FlightDelayStep</a> to the delay, so that the next move is slower.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e4c"></span>9E4C</td>
 <td class="instruction">LD BC,($9B1D)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9B1D.html">9B1D</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e50"></span>9E50</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e51"></span>9E51</td>
 <td class="instruction">LD ($9B1B),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9B1B.html">9B1B</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e54"></span>9E54</td>
 <td class="instruction">LD HL,$9B12</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B12.html">9B12</a>.</td>
+<td class="comment-1" rowspan="2">Move the dart up by one pixel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e57"></span>9E57</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e58"></span>9E58</td>
-<td class="instruction">CALL <a href="A491.html">$A491</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A491.html">A491</a>.</td>
+<td class="instruction">CALL <a href="A491.html">Handler_DartInFlight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A491.html">Handler_DartInFlight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e5b"></span>9E5B</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pixel counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e5c"></span>9E5C</td>
-<td class="instruction">DJNZ <a href="9D42.html#9e3f">$9E3F</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="9D42.html#9e3f">9E3F</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="9D42.html#9e3f">PlayTurn_DartRise_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one and loop back to <a href="9D42.html#9e3f">PlayTurn_DartRise_Loop</a> until the dart reaches the top of its flight.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -932,19 +1021,19 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e5e"></span>9E5E</td>
 <td class="instruction">LD BC,$1770</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1770.</td>
+<td class="comment-1" rowspan="1">Set a delay counter in <span class="register">BC</span> of 1770.</td>
 </tr>
 <tr>
 <td class="asm-label">SmallPause_Loop</td>
 <td class="address-2"><span id="9e61"></span>9E61</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the delay counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e62"></span>9E62</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9e61">SmallPause_Loop</a> until <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9D42.html#9e61">SmallPause_Loop</a> until the delay counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -957,22 +1046,32 @@ Small pause.
 <td class="instruction">JR NZ,<a href="9D42.html#9e61">SmallPause_Loop</a></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-1"><span id="9e66"></span>9E66</td>
-<td class="instruction">LD B,$10</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=10.</td>
+<td class="routine-comment" colspan="5">
+<span id="9e66"></span>
+<div class="comments">
+<div class="paragraph">
+The dart falls, and speeds up as it goes.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
+<td class="address-1"><span id="9e66"></span>9E66</td>
+<td class="instruction">LD B,$10</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 10 pixels which the dart moves down.</td>
+</tr>
+<tr>
+<td class="asm-label">PlayTurn_DartFall_Loop</td>
 <td class="address-2"><span id="9e68"></span>9E68</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pixel counter on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e69"></span>9E69</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9e7c">9E7C</a> if <span class="register">B</span> is less than 08.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9e7c">PlayTurn_DartFall_LastFrame</a> if the dart is more than half of the way down.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -982,13 +1081,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e6c"></span>9E6C</td>
-<td class="instruction">JR C,<a href="9D42.html#9e7c">$9E7C</a></td>
+<td class="instruction">JR C,<a href="9D42.html#9e7c">PlayTurn_DartFall_LastFrame</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e6e"></span>9E6E</td>
 <td class="instruction">LD HL,$9B65</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9b65">9B65</a> to *<a href="9B17.html">9B17</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html#9b65">DartBuffer_FrameTwo</a> to *<a href="9B17.html">Dart_GraphicData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -999,7 +1098,7 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e74"></span>9E74</td>
 <td class="instruction">LD HL,$9BF5</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9bf5">9BF5</a> to *<a href="9B19.html">9B19</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html#9bf5">DartBuffer_MaskTwo</a> to *<a href="9B19.html">Dart_MaskData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1009,14 +1108,24 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e7a"></span>9E7A</td>
-<td class="instruction">JR <a href="9D42.html#9e88">$9E88</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9e88">9E88</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9e88">PlayTurn_DartFall_Move</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9e88">PlayTurn_DartFall_Move</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9e7c"></span>
+<div class="comments">
+<div class="paragraph">
+The dart is close to the board, so use the last frame.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayTurn_DartFall_LastFrame</td>
 <td class="address-2"><span id="9e7c"></span>9E7C</td>
 <td class="instruction">LD HL,$9B95</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9b95">9B95</a> to *<a href="9B17.html">9B17</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html#9b95">DartBuffer_FrameThree</a> to *<a href="9B17.html">Dart_GraphicData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1027,7 +1136,7 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e82"></span>9E82</td>
 <td class="instruction">LD HL,$9C25</td>
-<td class="comment-1" rowspan="2">Write <a href="9B25.html#9c25">9C25</a> to *<a href="9B19.html">9B19</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="9B35.html#9c25">DartBuffer_MaskThree</a> to *<a href="9B19.html">Dart_MaskData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1035,22 +1144,32 @@ Small pause.
 <td class="instruction">LD ($9B19),HL</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
-<td class="address-2"><span id="9e88"></span>9E88</td>
-<td class="instruction">LD BC,($9B1B)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9B1B.html">9B1B</a>.</td>
+<td class="routine-comment" colspan="5">
+<span id="9e88"></span>
+<div class="comments">
+<div class="paragraph">
+The dart frame has been chosen, so wait and then move the dart.
+</div>
+</div>
+</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_DartFall_Move</td>
+<td class="address-2"><span id="9e88"></span>9E88</td>
+<td class="instruction">LD BC,($9B1B)</td>
+<td class="comment-1" rowspan="1">Fetch the delay from *<a href="9B1B.html">Dart_FlightDelay</a>.</td>
+</tr>
+<tr>
+<td class="asm-label">PlayTurn_DartFall_Delay</td>
 <td class="address-2"><span id="9e8c"></span>9E8C</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the delay by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e8d"></span>9E8D</td>
 <td class="instruction">LD A,B</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9e8c">9E8C</a> until <span class="register">BC</span> is zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9D42.html#9e8c">PlayTurn_DartFall_Delay</a> until the delay is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1060,61 +1179,69 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e8f"></span>9E8F</td>
-<td class="instruction">JR NZ,<a href="9D42.html#9e8c">$9E8C</a></td>
+<td class="instruction">JR NZ,<a href="9D42.html#9e8c">PlayTurn_DartFall_Delay</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e91"></span>9E91</td>
 <td class="instruction">LD HL,($9B1B)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B1B.html">9B1B</a>.</td>
+<td class="comment-1" rowspan="4">Subtract *<a href="9B1D.html">Dart_FlightDelayStep</a> from the delay, so that the next move is quicker.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e94"></span>9E94</td>
 <td class="instruction">LD BC,($9B1D)</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=*<a href="9B1D.html">9B1D</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e98"></span>9E98</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e9a"></span>9E9A</td>
 <td class="instruction">LD ($9B1B),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9B1B.html">9B1B</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9e9d"></span>9E9D</td>
 <td class="instruction">LD HL,$9B12</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B12.html">9B12</a>.</td>
+<td class="comment-1" rowspan="2">Move the dart down by one pixel.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ea0"></span>9EA0</td>
 <td class="instruction">INC (HL)</td>
-<td class="comment-1" rowspan="1">Increment *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ea1"></span>9EA1</td>
-<td class="instruction">CALL <a href="A491.html">$A491</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A491.html">A491</a>.</td>
+<td class="instruction">CALL <a href="A491.html">Handler_DartInFlight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A491.html">Handler_DartInFlight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ea4"></span>9EA4</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pixel counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ea5"></span>9EA5</td>
-<td class="instruction">DJNZ <a href="9D42.html#9e68">$9E68</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="9D42.html#9e68">9E68</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="9D42.html#9e68">PlayTurn_DartFall_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one and loop back to <a href="9D42.html#9e68">PlayTurn_DartFall_Loop</a> until the dart reaches the board.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ea7"></span>
+<div class="comments">
+<div class="paragraph">
+<audio controls="" src="../audio/opponent-dart.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/opponent-dart.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1123,94 +1250,111 @@ Small pause.
 <td class="comment-1" rowspan="1">Call <a href="A8EA.html">Sounds_OpponentDart</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9eaa"></span>
+<div class="comments">
+<div class="paragraph">
+Find the backup buffer for this dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eaa"></span>9EAA</td>
 <td class="instruction">LD HL,$9C55</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9C55.html">9C55</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="9C55.html">DartOne_BoardBackup</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ead"></span>9EAD</td>
 <td class="instruction">LD DE,$004A</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=004A.</td>
+<td class="comment-1" rowspan="1">Set the length of a backup buffer in <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eb0"></span>9EB0</td>
 <td class="instruction">LD A,($9B0F)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B04.html#9b0f">9B0F</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the number of this dart from *<a href="9B0F.html">Dart_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eb3"></span>9EB3</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease it by one, so that the first dart is zero.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">PlayTurn_FindBackup_Loop</td>
 <td class="address-2"><span id="9eb4"></span>9EB4</td>
-<td class="instruction">JR Z,<a href="9D42.html#9eba">$9EBA</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9eba">9EBA</a> if <span class="register">A</span> is equal to <span class="register">C</span>.</td>
+<td class="instruction">JR Z,<a href="9D42.html#9eba">PlayTurn_BackupBoard</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9eba">PlayTurn_BackupBoard</a> when the buffer has been found.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eb6"></span>9EB6</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move on to the next buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eb7"></span>9EB7</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the dart number by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eb8"></span>9EB8</td>
-<td class="instruction">JR <a href="9D42.html#9eb4">$9EB4</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9eb4">9EB4</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9eb4">PlayTurn_FindBackup_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="9D42.html#9eb4">PlayTurn_FindBackup_Loop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9eba"></span>
+<div class="comments">
+<div class="paragraph">
+Save the part of the board which the dart is about to cover up, so that the dart can be taken out later.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PlayTurn_BackupBoard</td>
 <td class="address-2"><span id="9eba"></span>9EBA</td>
 <td class="instruction">LD DE,($9AC5)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="9AC5.html">9AC5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the dart co-ordinates from *<a href="9AC5.html">Dart_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ebe"></span>9EBE</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">The dart is drawn one column to the left of its co-ordinates.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ebf"></span>9EBF</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Write the dart co-ordinates to the backup buffer.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec0"></span>9EC0</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec1"></span>9EC1</td>
 <td class="instruction">LD (HL),D</td>
-<td class="comment-1" rowspan="1">Write <span class="register">D</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec2"></span>9EC2</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec3"></span>9EC3</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">D</span> by two.</td>
+<td class="comment-1" rowspan="2">Only the lower three rows of the dart's area need to be saved.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1220,38 +1364,58 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec5"></span>9EC5</td>
-<td class="instruction">CALL <a href="A4AB.html">$A4AB</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A4AB.html">A4AB</a>.</td>
+<td class="instruction">CALL <a href="A4AB.html">BackupBoard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A4AB.html">BackupBoard</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ec8"></span>
+<div class="comments">
+<div class="paragraph">
+Stick the dart in the board.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ec8"></span>9EC8</td>
 <td class="instruction">LD B,$05</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=05.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the five rows of the dart's area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eca"></span>9ECA</td>
 <td class="instruction">LD DE,($9AC5)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="9AC5.html">9AC5</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the dart co-ordinates from *<a href="9AC5.html">Dart_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ece"></span>9ECE</td>
 <td class="instruction">LD HL,$7800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7800.html">7800</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7800.html">Buffer_Background</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ed1"></span>9ED1</td>
-<td class="instruction">CALL <a href="A774.html">$A774</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A774.html">A774</a>.</td>
+<td class="instruction">CALL <a href="A774.html">StickDartInBoard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A774.html">StickDartInBoard</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9ed4"></span>
+<div class="comments">
+<div class="paragraph">
+Work out how far the dart is from the centre of the board, starting with the horizontal distance.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ed4"></span>9ED4</td>
 <td class="instruction">LD A,($9AC5)</td>
-<td class="comment-1" rowspan="5">Multiply *<a href="9AC5.html">9AC5</a> by 08 and store the result in <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="5">Convert the dart column (*<a href="9AC5.html">Dart_Column</a>) to pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1277,495 +1441,570 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9edb"></span>9EDB</td>
 <td class="instruction">LD A,($9B10)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B10.html">9B10</a>.</td>
+<td class="comment-1" rowspan="2">Add the fine position from *<a href="9B10.html">FloatingHand_FineX</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ede"></span>9EDE</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9edf"></span>9EDF</td>
 <td class="instruction">LD B,$A0</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=A0.</td>
+<td class="comment-1" rowspan="3">Subtract the centre of the board (A0), and correct for the position of the dart's point within the graphic.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ee1"></span>9EE1</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ee2"></span>9EE2</td>
 <td class="instruction">ADD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ee4"></span>9EE4</td>
 <td class="instruction">LD ($9B28),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b28">9B28</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="9B28.html">DartBoardOffset_X</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ee7"></span>9EE7</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Store the horizontal distance in <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ee8"></span>9EE8</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9eea"></span>
+<div class="comments">
+<div class="paragraph">
+Then do the same for the vertical distance.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eea"></span>9EEA</td>
 <td class="instruction">LD A,($9AC6)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AC5.html#9ac6">9AC6</a>.</td>
+<td class="comment-1" rowspan="6">Convert the row of the dart's point (three rows below *<a href="9AC5.html#9ac6">Dart_Row</a>) to pixels.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eed"></span>9EED</td>
 <td class="instruction">ADD A,$03</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=03.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9eef"></span>9EEF</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef0"></span>9EF0</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef1"></span>9EF1</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef2"></span>9EF2</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef3"></span>9EF3</td>
 <td class="instruction">LD A,($9B11)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B11.html">9B11</a>.</td>
+<td class="comment-1" rowspan="3">Add the fine position from *<a href="9B10.html#9b11">FloatingHand_FineY</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef6"></span>9EF6</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef7"></span>9EF7</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ef8"></span>9EF8</td>
 <td class="instruction">LD A,$C0</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=C0.</td>
+<td class="comment-1" rowspan="2">Turn the position upside down, so that it increases towards the top of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9efa"></span>9EFA</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9efb"></span>9EFB</td>
 <td class="instruction">LD B,$60</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=60.</td>
+<td class="comment-1" rowspan="3">Subtract the centre of the board (60), and correct for the position of the dart's point within the graphic.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9efd"></span>9EFD</td>
 <td class="instruction">SUB B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9efe"></span>9EFE</td>
 <td class="instruction">ADD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f00"></span>9F00</td>
 <td class="instruction">LD ($9B29),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b29">9B29</a>.</td>
+<td class="comment-1" rowspan="1">Write the result to *<a href="9B28.html#9b29">DartBoardOffset_Y</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f03"></span>9F03</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Store the vertical distance, multiplied by 0100, in <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f04"></span>9F04</td>
 <td class="instruction">LD L,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=00.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9f06"></span>
+<div class="comments">
+<div class="paragraph">
+Which quarter of the board did the dart land in?
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f06"></span>9F06</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9f18">FindQuadrant_RightHalf</a> if the dart is to the right of the centre.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f07"></span>9F07</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f18">9F18</a> if <span class="register">D</span> is greater than or equal to <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f08"></span>9F08</td>
-<td class="instruction">JP P,<a href="9D42.html#9f18">$9F18</a></td>
+<td class="instruction">JP P,<a href="9D42.html#9f18">FindQuadrant_RightHalf</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f0b"></span>9F0B</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
+<td class="comment-1" rowspan="2">Make the horizontal distance positive.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f0d"></span>9F0D</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f0e"></span>9F0E</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9f27">FindQuadrant_TopLeft</a> if the dart is above the centre.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f0f"></span>9F0F</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f27">9F27</a> if <span class="register">D</span> is greater than or equal to <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f10"></span>9F10</td>
-<td class="instruction">JP P,<a href="9D42.html#9f27">$9F27</a></td>
+<td class="instruction">JP P,<a href="9D42.html#9f27">FindQuadrant_TopLeft</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f13"></span>9F13</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
+<td class="comment-1" rowspan="2">Make the vertical distance positive.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f15"></span>9F15</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f16"></span>9F16</td>
-<td class="instruction">JR <a href="9D42.html#9f2c">$9F2C</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f2c">9F2C</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f2c">FindQuadrant_BottomLeft</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f2c">FindQuadrant_BottomLeft</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f18"></span>
+<div class="comments">
+<div class="paragraph">
+The dart landed in the right half of the board.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindQuadrant_RightHalf</td>
 <td class="address-2"><span id="9f18"></span>9F18</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9f22">FindQuadrant_TopRight</a> if the dart is above the centre.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f19"></span>9F19</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f22">9F22</a> if <span class="register">D</span> is greater than or equal to <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f1a"></span>9F1A</td>
-<td class="instruction">JP P,<a href="9D42.html#9f22">$9F22</a></td>
+<td class="instruction">JP P,<a href="9D42.html#9f22">FindQuadrant_TopRight</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f1d"></span>9F1D</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
+<td class="comment-1" rowspan="2">Make the vertical distance positive.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f1f"></span>9F1F</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f20"></span>9F20</td>
-<td class="instruction">JR <a href="9D42.html#9f31">$9F31</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f31">9F31</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f31">FindQuadrant_BottomRight</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f31">FindQuadrant_BottomRight</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f22"></span>
+<div class="comments">
+<div class="paragraph">
+Use the numbers from the top right quarter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindQuadrant_TopRight</td>
 <td class="address-2"><span id="9f22"></span>9F22</td>
 <td class="instruction">LD BC,$9AEC</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="9AEC.html">9AEC</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at <a href="9AEC.html">Table_BoardQuadrant_TopRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f25"></span>9F25</td>
-<td class="instruction">JR <a href="9D42.html#9f34">$9F34</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">9F34</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f34">FindAngle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">FindAngle</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f27"></span>
+<div class="comments">
+<div class="paragraph">
+Use the numbers from the top left quarter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindQuadrant_TopLeft</td>
 <td class="address-2"><span id="9f27"></span>9F27</td>
 <td class="instruction">LD BC,$9AF2</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="9AF2.html">9AF2</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at <a href="9AEC.html#9af2">Table_BoardQuadrant_TopLeft</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f2a"></span>9F2A</td>
-<td class="instruction">JR <a href="9D42.html#9f34">$9F34</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">9F34</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f34">FindAngle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">FindAngle</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f2c"></span>
+<div class="comments">
+<div class="paragraph">
+Use the numbers from the bottom left quarter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindQuadrant_BottomLeft</td>
 <td class="address-2"><span id="9f2c"></span>9F2C</td>
 <td class="instruction">LD BC,$9AF8</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="9AF8.html">9AF8</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at <a href="9AEC.html#9af8">Table_BoardQuadrant_BottomLeft</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f2f"></span>9F2F</td>
-<td class="instruction">JR <a href="9D42.html#9f34">$9F34</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">9F34</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f34">FindAngle</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f34">FindAngle</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f31"></span>
+<div class="comments">
+<div class="paragraph">
+Use the numbers from the bottom right quarter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindQuadrant_BottomRight</td>
 <td class="address-2"><span id="9f31"></span>9F31</td>
 <td class="instruction">LD BC,$9AFE</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=<a href="9AFE.html">9AFE</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">BC</span> at <a href="9AEC.html#9afe">Table_BoardQuadrant_BottomRight</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f34"></span>
+<div class="comments">
+<div class="paragraph">
+Now find the angle of the dart from the centre, by dividing the vertical distance by the horizontal distance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindAngle</td>
 <td class="address-2"><span id="9f34"></span>9F34</td>
 <td class="instruction">LD ($9ABD),BC</td>
-<td class="comment-1" rowspan="1">Write <span class="register">BC</span> to *<a href="9ABD.html">9ABD</a>.</td>
+<td class="comment-1" rowspan="1">Write the quarter pointer to *<a href="9ABD.html">BoardQuadrant_Pointer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f38"></span>9F38</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#9f41">FindAngle_Divide</a> if the dart isn't directly above or below the centre.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f39"></span>9F39</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f41">9F41</a> if <span class="register">D</span> is not equal to <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f3a"></span>9F3A</td>
-<td class="instruction">JR NZ,<a href="9D42.html#9f41">$9F41</a></td>
+<td class="instruction">JR NZ,<a href="9D42.html#9f41">FindAngle_Divide</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f3c"></span>9F3C</td>
 <td class="instruction">LD BC,$0646</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0646.</td>
+<td class="comment-1" rowspan="1">Use the steepest slope in the table (0646), as it isn't possible to divide by zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f3f"></span>9F3F</td>
-<td class="instruction">JR <a href="9D42.html#9f4a">$9F4A</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f4a">9F4A</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f4a">FindNumber</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f4a">FindNumber</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f41"></span>
+<div class="comments">
+<div class="paragraph">
+Divide by counting how many times the horizontal distance can be subtracted.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindAngle_Divide</td>
 <td class="address-2"><span id="9f41"></span>9F41</td>
 <td class="instruction">LD BC,$0000</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set the result in <span class="register">BC</span> to 0000.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindAngle_Divide_Loop</td>
 <td class="address-2"><span id="9f44"></span>9F44</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
+<td class="comment-1" rowspan="1">Subtract the horizontal distance from the vertical distance.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f46"></span>9F46</td>
 <td class="instruction">INC BC</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Increment the result by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f47"></span>9F47</td>
-<td class="instruction">JR NC,<a href="9D42.html#9f44">$9F44</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f44">9F44</a> if <span class="register">BC</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#9f44">FindAngle_Divide_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="9D42.html#9f44">FindAngle_Divide_Loop</a> until there's nothing left to subtract from.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f49"></span>9F49</td>
 <td class="instruction">DEC BC</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">BC</span> by one.</td>
+<td class="comment-1" rowspan="1">Take off the last subtraction, as it went too far.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f4a"></span>
+<div class="comments">
+<div class="paragraph">
+Compare the slope with the edge of each number in the quarter.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindNumber</td>
 <td class="address-2"><span id="9f4a"></span>9F4A</td>
 <td class="instruction">LD H,B</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=<span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Copy the slope into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f4b"></span>9F4B</td>
 <td class="instruction">LD L,C</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=<span class="register">C</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f4c"></span>9F4C</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Start from the first number in <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f4d"></span>9F4D</td>
 <td class="instruction">LD DE,$9AE0</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="9AE0.html">9AE0</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="9AE0.html">Table_BoardAngles</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindNumber_Loop</td>
 <td class="address-2"><span id="9f50"></span>9F50</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="6">Fetch the slope at the edge of this number into <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f51"></span>9F51</td>
 <td class="instruction">LD C,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f52"></span>9F52</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f53"></span>9F53</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f54"></span>9F54</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f55"></span>9F55</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f56"></span>9F56</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="9D42.html#9f5f">FindNumber_Found</a> if the dart is within this number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f57"></span>9F57</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f59"></span>9F59</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f5a"></span>9F5A</td>
-<td class="instruction">JR NC,<a href="9D42.html#9f5f">$9F5F</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f5f">9F5F</a> if <span class="register">HL</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#9f5f">FindNumber_Found</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f5c"></span>9F5C</td>
 <td class="instruction">INC A</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f5d"></span>9F5D</td>
-<td class="instruction">JR <a href="9D42.html#9f50">$9F50</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f50">9F50</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f50">FindNumber_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="9D42.html#9f50">FindNumber_Loop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f5f"></span>
+<div class="comments">
+<div class="paragraph">
+The position in the list of numbers is now in <span class="register">A</span>.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindNumber_Found</td>
 <td class="address-2"><span id="9f5f"></span>9F5F</td>
 <td class="instruction">LD HL,($9ABD)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9ABD.html">9ABD</a>.</td>
+<td class="comment-1" rowspan="5">Fetch the number from the list for this quarter (*<a href="9ABD.html">BoardQuadrant_Pointer</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f62"></span>9F62</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f63"></span>9F63</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f65"></span>9F65</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f66"></span>9F66</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f67"></span>9F67</td>
 <td class="instruction">LD ($AF49),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="1">Write the number to *<a href="AF49.html">ChalkScore_Number</a> as the score for this dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f6a"></span>9F6A</td>
 <td class="instruction">LD ($9B2E),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b2e">9B2E</a>.</td>
+<td class="comment-1" rowspan="1">Write the number to *<a href="9B2E.html">NumberHit</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -1779,468 +2018,505 @@ Small pause.
 <td class="instruction">LD ($AF4A),A</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="9f71"></span>
+<div class="comments">
+<div class="paragraph">
+Next find how far the dart is from the centre, as this decides between a single, double and treble. The distances are squared and added together, so there's no need for a square root.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f71"></span>9F71</td>
 <td class="instruction">LD A,($9B28)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B25.html#9b28">9B28</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the horizontal distance from *<a href="9B28.html">DartBoardOffset_X</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f74"></span>9F74</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f7a">9F7A</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f7a">FindDistance_SquareHorizontal</a> if it's already positive.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f75"></span>9F75</td>
-<td class="instruction">JP P,<a href="9D42.html#9f7a">$9F7A</a></td>
+<td class="instruction">JP P,<a href="9D42.html#9f7a">FindDistance_SquareHorizontal</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f78"></span>9F78</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
+<td class="comment-1" rowspan="1">Make the horizontal distance positive.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindDistance_SquareHorizontal</td>
 <td class="address-2"><span id="9f7a"></span>9F7A</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Copy the horizontal distance into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f7b"></span>9F7B</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f7d"></span>9F7D</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set the result in <span class="register">HL</span> to 0000.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindDistance_SquareHorizontal_Loop</td>
 <td class="address-2"><span id="9f80"></span>9F80</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f87">9F87</a> if <span class="register">A</span> is equal to <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f87">FindDistance_Vertical</a> once the distance has been multiplied by itself.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f81"></span>9F81</td>
-<td class="instruction">JR Z,<a href="9D42.html#9f87">$9F87</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#9f87">FindDistance_Vertical</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f83"></span>9F83</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the distance to the result.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f84"></span>9F84</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the multiplication counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f85"></span>9F85</td>
-<td class="instruction">JR <a href="9D42.html#9f80">$9F80</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f80">9F80</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f80">FindDistance_SquareHorizontal_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="9D42.html#9f80">FindDistance_SquareHorizontal_Loop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f87"></span>
+<div class="comments">
+<div class="paragraph">
+The horizontal distance has been squared, so move on to the vertical distance.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">FindDistance_Vertical</td>
 <td class="address-2"><span id="9f87"></span>9F87</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the squared horizontal distance on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f88"></span>9F88</td>
 <td class="instruction">LD A,($9B29)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B25.html#9b29">9B29</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the vertical distance from *<a href="9B28.html#9b29">DartBoardOffset_Y</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f8b"></span>9F8B</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f91">9F91</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f91">FindDistance_SquareVertical</a> if it's already positive.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f8c"></span>9F8C</td>
-<td class="instruction">JP P,<a href="9D42.html#9f91">$9F91</a></td>
+<td class="instruction">JP P,<a href="9D42.html#9f91">FindDistance_SquareVertical</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f8f"></span>9F8F</td>
 <td class="instruction">NEG</td>
-<td class="comment-1" rowspan="1">NEG.</td>
+<td class="comment-1" rowspan="1">Make the vertical distance positive.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindDistance_SquareVertical</td>
 <td class="address-2"><span id="9f91"></span>9F91</td>
 <td class="instruction">LD E,A</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Copy the vertical distance into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f92"></span>9F92</td>
 <td class="instruction">LD D,$00</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f94"></span>9F94</td>
 <td class="instruction">LD HL,$0000</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set the result in <span class="register">HL</span> to 0000.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">FindDistance_SquareVertical_Loop</td>
 <td class="address-2"><span id="9f97"></span>9F97</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f9e">9F9E</a> if <span class="register">A</span> is equal to <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#9f9e">CheckRings</a> once the distance has been multiplied by itself.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f98"></span>9F98</td>
-<td class="instruction">JR Z,<a href="9D42.html#9f9e">$9F9E</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#9f9e">CheckRings</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f9a"></span>9F9A</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the distance to the result.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f9b"></span>9F9B</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the multiplication counter by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f9c"></span>9F9C</td>
-<td class="instruction">JR <a href="9D42.html#9f97">$9F97</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9f97">9F97</a>.</td>
+<td class="instruction">JR <a href="9D42.html#9f97">FindDistance_SquareVertical_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="9D42.html#9f97">FindDistance_SquareVertical_Loop</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9f9e"></span>
+<div class="comments">
+<div class="paragraph">
+Both distances have been squared, so add them together and check each ring from the centre outwards.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckRings</td>
 <td class="address-2"><span id="9f9e"></span>9F9E</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the squared vertical distance into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9f9f"></span>9F9F</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the squared horizontal distance from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa0"></span>9FA0</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the two together.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa1"></span>9FA1</td>
 <td class="instruction">LD BC,$000A</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=000A.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#9fb9">CheckRings_OuterBull</a> if the dart missed the bullseye.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa4"></span>9FA4</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa5"></span>9FA5</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa7"></span>9FA7</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fa8"></span>9FA8</td>
-<td class="instruction">JR NC,<a href="9D42.html#9fb9">$9FB9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9fb9">9FB9</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#9fb9">CheckRings_OuterBull</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="9faa"></span>
+<div class="comments">
+<div class="paragraph">
+The dart landed in the bullseye.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9faa"></span>9FAA</td>
 <td class="instruction">LD A,$32</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=32.</td>
+<td class="comment-1" rowspan="1">Set the score to 32.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fac"></span>9FAC</td>
 <td class="instruction">LD ($AF49),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="1">Write the score to *<a href="AF49.html">ChalkScore_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9faf"></span>9FAF</td>
 <td class="instruction">LD ($9B2E),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b2e">9B2E</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="9B2E.html">NumberHit</a> too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fb2"></span>9FB2</td>
 <td class="instruction">LD HL,$9B05</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9B04.html#9b05">9B05</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9B05.html">BullseyeHit_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fb5"></span>9FB5</td>
 <td class="instruction">LD (HL),$01</td>
-<td class="comment-1" rowspan="1">Write 01 to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fb7"></span>9FB7</td>
-<td class="instruction">JR <a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a010">HandleDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">HandleDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9fb9"></span>
+<div class="comments">
+<div class="paragraph">
+Check the ring around the bullseye.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckRings_OuterBull</td>
 <td class="address-2"><span id="9fb9"></span>9FB9</td>
 <td class="instruction">LD BC,$003B</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=003B.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#9fcc">CheckRings_Treble</a> if the dart missed the outer bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fbc"></span>9FBC</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fbd"></span>9FBD</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fbf"></span>9FBF</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fc0"></span>9FC0</td>
-<td class="instruction">JR NC,<a href="9D42.html#9fcc">$9FCC</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9fcc">9FCC</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#9fcc">CheckRings_Treble</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fc2"></span>9FC2</td>
 <td class="instruction">LD A,$19</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=19.</td>
+<td class="comment-1" rowspan="1">Set the score to 19.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fc4"></span>9FC4</td>
 <td class="instruction">LD ($AF49),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="1">Write the score to *<a href="AF49.html">ChalkScore_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fc7"></span>9FC7</td>
 <td class="instruction">LD ($9B2E),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b2e">9B2E</a>.</td>
+<td class="comment-1" rowspan="1">Write it to *<a href="9B2E.html">NumberHit</a> too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fca"></span>9FCA</td>
-<td class="instruction">JR <a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a010">HandleDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">HandleDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9fcc"></span>
+<div class="comments">
+<div class="paragraph">
+Check the treble ring.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckRings_Treble</td>
 <td class="address-2"><span id="9fcc"></span>9FCC</td>
 <td class="instruction">LD BC,$0678</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0678.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#a010">HandleDartScore</a> if the dart landed inside of the treble ring, as the score is just a single.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fcf"></span>9FCF</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd0"></span>9FD0</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd2"></span>9FD2</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd3"></span>9FD3</td>
-<td class="instruction">JR C,<a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a> if <span class="register">A</span> is less than <span class="register">A</span>.</td>
+<td class="instruction">JR C,<a href="9D42.html#a010">HandleDartScore</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd5"></span>9FD5</td>
 <td class="instruction">LD BC,$0900</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0900.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#9fe9">CheckRings_Double</a> if the dart landed outside of the treble ring.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd8"></span>9FD8</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fd9"></span>9FD9</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fdb"></span>9FDB</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fdc"></span>9FDC</td>
-<td class="instruction">JR NC,<a href="9D42.html#9fe9">$9FE9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#9fe9">9FE9</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#9fe9">CheckRings_Double</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fde"></span>9FDE</td>
 <td class="instruction">LD A,($AF49)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="5">Multiply *<a href="AF49.html">ChalkScore_Number</a> by three.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe1"></span>9FE1</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe2"></span>9FE2</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe3"></span>9FE3</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe4"></span>9FE4</td>
 <td class="instruction">LD ($AF49),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF49.html">AF49</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fe7"></span>9FE7</td>
-<td class="instruction">JR <a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a010">HandleDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">HandleDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="9fe9"></span>
+<div class="comments">
+<div class="paragraph">
+Check the double ring.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckRings_Double</td>
 <td class="address-2"><span id="9fe9"></span>9FE9</td>
 <td class="instruction">LD BC,$12C2</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=12C2.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#a010">HandleDartScore</a> if the dart landed inside of the double ring, as the score is just a single.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fec"></span>9FEC</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fed"></span>9FED</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fef"></span>9FEF</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff0"></span>9FF0</td>
-<td class="instruction">JR C,<a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a> if <span class="register">A</span> is less than <span class="register">A</span>.</td>
+<td class="instruction">JR C,<a href="9D42.html#a010">HandleDartScore</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff2"></span>9FF2</td>
 <td class="instruction">LD BC,$1690</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=1690.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="9D42.html#a009">CheckRings_Missed</a> if the dart missed the scoring area.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff5"></span>9FF5</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff6"></span>9FF6</td>
 <td class="instruction">SBC HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff8"></span>9FF8</td>
 <td class="instruction">ADD HL,BC</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ff9"></span>9FF9</td>
-<td class="instruction">JR NC,<a href="9D42.html#a009">$A009</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a009">A009</a> if <span class="register">A</span> is greater than or equal to <span class="register">A</span>.</td>
+<td class="instruction">JR NC,<a href="9D42.html#a009">CheckRings_Missed</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ffb"></span>9FFB</td>
 <td class="instruction">LD A,($AF49)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="3">Multiply *<a href="AF49.html">ChalkScore_Number</a> by two.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9ffe"></span>9FFE</td>
 <td class="instruction">ADD A,A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9fff"></span>9FFF</td>
 <td class="instruction">LD ($AF49),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF49.html">AF49</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a002"></span>A002</td>
 <td class="instruction">LD HL,$9B04</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="9B04.html">9B04</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9B04.html">DoubleHit_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2250,16 +2526,26 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a007"></span>A007</td>
-<td class="instruction">JR <a href="9D42.html#a010">$A010</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">A010</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a010">HandleDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a010">HandleDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a009"></span>
+<div class="comments">
+<div class="paragraph">
+The dart landed outside of the double ring, so it doesn't score anything.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CheckRings_Missed</td>
 <td class="address-2"><span id="a009"></span>A009</td>
 <td class="instruction">XOR A</td>
 <td class="comment-1" rowspan="3">Write 00 to; <ul class="">
-<li>*<a href="AF49.html">AF49</a></li>
-<li>*<a href="9B25.html#9b2e">9B2E</a></li>
+<li>*<a href="AF49.html">ChalkScore_Number</a></li>
+<li>*<a href="9B2E.html">NumberHit</a></li>
 </ul></td>
 </tr>
 <tr>
@@ -2273,33 +2559,52 @@ Small pause.
 <td class="instruction">LD ($9B2E),A</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a010"></span>
+<div class="comments">
+<div class="paragraph">
+The dart has been scored. What happens next depends on the game which is being played.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">HandleDartScore</td>
 <td class="address-2"><span id="a010"></span>A010</td>
 <td class="instruction">LD A,($9B2C)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B25.html#9b2c">9B2C</a>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a046">UpdateTotal</a> if the player isn't playing "Around The Clock".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a013"></span>A013</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#a046">A046</a> if <span class="register">A</span> is equal to <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a014"></span>A014</td>
-<td class="instruction">JR Z,<a href="9D42.html#a046">$A046</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#a046">UpdateTotal</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a016"></span>
+<div class="comments">
+<div class="paragraph">
+Only the number matters in "Around The Clock", so doubles and trebles count too.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a016"></span>A016</td>
-<td class="instruction">CALL <a href="A434.html">$A434</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A434.html">A434</a>.</td>
+<td class="instruction">CALL <a href="A434.html">RemoveDart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A434.html">RemoveDart</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a019"></span>A019</td>
 <td class="instruction">LD A,($9B2E)</td>
-<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="9B25.html#9b2e">9B2E</a></td>
+<td class="comment-1" rowspan="2">Fetch the number which was hit from *<a href="9B2E.html">NumberHit</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2310,30 +2615,39 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a01d"></span>A01D</td>
 <td class="instruction">LD A,($9B2D)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9B25.html#9b2d">9B2D</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the target from *<a href="9B2D.html">AroundTheClock_Target</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a020"></span>A020</td>
 <td class="instruction">CP B</td>
-<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#a0b9">A0B9</a> if <span class="register">A</span> is not equal to <span class="register">B</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="9D42.html#a0b9">NextDart</a> if the dart missed the target.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a021"></span>A021</td>
-<td class="instruction">JP NZ,<a href="9D42.html#a0b9">$A0B9</a></td>
+<td class="instruction">JP NZ,<a href="9D42.html#a0b9">NextDart</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a024"></span>A024</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="2">Move on to the next target.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a025"></span>A025</td>
 <td class="instruction">LD ($9B2D),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9B25.html#9b2d">9B2D</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a028"></span>
+<div class="comments">
+<div class="paragraph">
+Clear the old target from the screen.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2386,20 +2700,30 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a044"></span>A044</td>
-<td class="instruction">JR <a href="9D42.html#a0b9">$A0B9</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0b9">A0B9</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a0b9">NextDart</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0b9">NextDart</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a046"></span>
+<div class="comments">
+<div class="paragraph">
+Take the score away from the player's total.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal</td>
 <td class="address-2"><span id="a046"></span>A046</td>
 <td class="instruction">LD DE,($AF49)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the score for this dart from *<a href="AF49.html">ChalkScore_Number</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a04a"></span>A04A</td>
 <td class="instruction">LD A,($AF49)</td>
-<td class="comment-1" rowspan="2"><span class="register">B</span>=*<a href="AF49.html">AF49</a>.</td>
+<td class="comment-1" rowspan="5">Add it to *<a href="9AAD.html">Turn_Total</a> too.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2410,25 +2734,22 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a04e"></span>A04E</td>
 <td class="instruction">LD A,($9AAD)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="9AAD.html">9AAD</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a051"></span>A051</td>
 <td class="instruction">ADD A,B</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=<span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a052"></span>A052</td>
 <td class="instruction">LD ($9AAD),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="9AAD.html">9AAD</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a055"></span>A055</td>
 <td class="instruction">LD A,($9AB7)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a06b">A06B</a> if *<a href="9AB4.html#9ab7">9AB7</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a06b">UpdateTotal_SinglePlayer</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2438,13 +2759,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a059"></span>A059</td>
-<td class="instruction">JR Z,<a href="9D42.html#a06b">$A06B</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#a06b">UpdateTotal_SinglePlayer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a05b"></span>A05B</td>
 <td class="instruction">LD A,($9AB8)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a066">A066</a> if *<a href="9AB8.html">ActivePlayer</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a066">UpdateTotal_PlayerOne</a> if player one is throwing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2454,61 +2775,101 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a05f"></span>A05F</td>
-<td class="instruction">JR Z,<a href="9D42.html#a066">$A066</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#a066">UpdateTotal_PlayerOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a061"></span>A061</td>
 <td class="instruction">LD HL,($9AB0)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9AB0.html">2UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AB0.html">2UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a064"></span>A064</td>
-<td class="instruction">JR <a href="9D42.html#a06e">$A06E</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a06e">A06E</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a06e">UpdateTotal_Subtract</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a06e">UpdateTotal_Subtract</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a066"></span>
+<div class="comments">
+<div class="paragraph">
+Player one is throwing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_PlayerOne</td>
 <td class="address-2"><span id="a066"></span>A066</td>
 <td class="instruction">LD HL,($9AB2)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9AB0.html#9ab2">1UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AB0.html#9ab2">1UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a069"></span>A069</td>
-<td class="instruction">JR <a href="9D42.html#a06e">$A06E</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a06e">A06E</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a06e">UpdateTotal_Subtract</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a06e">UpdateTotal_Subtract</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a06b"></span>
+<div class="comments">
+<div class="paragraph">
+This is a single player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_SinglePlayer</td>
 <td class="address-2"><span id="a06b"></span>A06B</td>
 <td class="instruction">LD HL,($9B1F)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B1F.html">Total</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9B1F.html">Total</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a06e"></span>
+<div class="comments">
+<div class="paragraph">
+The total is in <span class="register">HL</span> for all types of game from here.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_Subtract</td>
 <td class="address-2"><span id="a06e"></span>A06E</td>
 <td class="instruction">SBC HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>-=<span class="register">DE</span> (with carry).</td>
+<td class="comment-1" rowspan="1">Subtract the score from the total.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a070"></span>A070</td>
 <td class="instruction">JP C,<a href="A0D6.html">Handler_Bust</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A0D6.html">Handler_Bust</a> if ?? is less than <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="A0D6.html">Handler_Bust</a> if the player scored too many.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a073"></span>A073</td>
-<td class="instruction">JP NZ,<a href="9D42.html#a08f">$A08F</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a08f">A08F</a> if ?? is not equal to <span class="register">A</span>.</td>
+<td class="instruction">JP NZ,<a href="9D42.html#a08f">UpdateTotal_Store</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a08f">UpdateTotal_Store</a> if there's still some left to score.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a076"></span>
+<div class="comments">
+<div class="paragraph">
+The total is exactly zero, but the player also needs to finish on a double or the bullseye.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a076"></span>A076</td>
 <td class="instruction">LD A,($9B04)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a087">A087</a> if *<a href="9B04.html">9B04</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a087">UpdateTotal_LegWon</a> if the dart landed in a double.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2518,13 +2879,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a07a"></span>A07A</td>
-<td class="instruction">JP NZ,<a href="9D42.html#a087">$A087</a></td>
+<td class="instruction">JP NZ,<a href="9D42.html#a087">UpdateTotal_LegWon</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a07d"></span>A07D</td>
 <td class="instruction">LD A,($9B05)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a087">A087</a> if *<a href="9B04.html#9b05">9B05</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a087">UpdateTotal_LegWon</a> if the dart landed in the bullseye.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2534,7 +2895,7 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a081"></span>A081</td>
-<td class="instruction">JP NZ,<a href="9D42.html#a087">$A087</a></td>
+<td class="instruction">JP NZ,<a href="9D42.html#a087">UpdateTotal_LegWon</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2543,10 +2904,20 @@ Small pause.
 <td class="comment-1" rowspan="1">Jump to <a href="A0D6.html">Handler_Bust</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a087"></span>
+<div class="comments">
+<div class="paragraph">
+The player has won the leg!
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_LegWon</td>
 <td class="address-2"><span id="a087"></span>A087</td>
 <td class="instruction">LD HL,$9B06</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="9B04.html#9b06">9B06</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9B06.html">LegWon_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2556,38 +2927,45 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a08c"></span>A08C</td>
-<td class="instruction">JP <a href="A0D6.html#a103">Handler_Bust_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A0D6.html#a103">Handler_Bust_0</a>.</td>
+<td class="instruction">JP <a href="A0D6.html#a103">TurnOver</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A0D6.html#a103">TurnOver</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a08f"></span>
+<div class="comments">
+<div class="paragraph">
+It isn't possible to finish from a total of one, so that counts as going bust too.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_Store</td>
 <td class="address-2"><span id="a08f"></span>A08F</td>
 <td class="instruction">LD A,L</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">L</span>.</td>
+<td class="comment-1" rowspan="4">Jump to <a href="A0D6.html">Handler_Bust</a> if the total is now one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a090"></span>A090</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a091"></span>A091</td>
 <td class="instruction">OR H</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a092"></span>A092</td>
 <td class="instruction">JP Z,<a href="A0D6.html">Handler_Bust</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A0D6.html">Handler_Bust</a> if <span class="register">A</span> is equal to <span class="register">H</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a095"></span>A095</td>
 <td class="instruction">LD A,($9AB7)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a0ab">A0AB</a> if *<a href="9AB4.html#9ab7">9AB7</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a0ab">UpdateTotal_StoreSinglePlayer</a> if this is a single player game.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2597,13 +2975,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a099"></span>A099</td>
-<td class="instruction">JR Z,<a href="9D42.html#a0ab">$A0AB</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#a0ab">UpdateTotal_StoreSinglePlayer</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a09b"></span>A09B</td>
 <td class="instruction">LD A,($9AB8)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a0a6">A0A6</a> if *<a href="9AB8.html">ActivePlayer</a> is zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="9D42.html#a0a6">UpdateTotal_StorePlayerOne</a> if player one is throwing.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2613,73 +2991,111 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a09f"></span>A09F</td>
-<td class="instruction">JR Z,<a href="9D42.html#a0a6">$A0A6</a></td>
+<td class="instruction">JR Z,<a href="9D42.html#a0a6">UpdateTotal_StorePlayerOne</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0a1"></span>A0A1</td>
 <td class="instruction">LD ($9AB0),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9AB0.html">2UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the new total to *<a href="9AB0.html">2UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0a4"></span>A0A4</td>
-<td class="instruction">JR <a href="9D42.html#a0ae">$A0AE</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0ae">A0AE</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a0ae">PrintDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0ae">PrintDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a0a6"></span>
+<div class="comments">
+<div class="paragraph">
+Player one is throwing.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_StorePlayerOne</td>
 <td class="address-2"><span id="a0a6"></span>A0A6</td>
 <td class="instruction">LD ($9AB2),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9AB0.html#9ab2">1UP_Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the new total to *<a href="9AB0.html#9ab2">1UP_Total</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0a9"></span>A0A9</td>
-<td class="instruction">JR <a href="9D42.html#a0ae">$A0AE</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0ae">A0AE</a>.</td>
+<td class="instruction">JR <a href="9D42.html#a0ae">PrintDartScore</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9D42.html#a0ae">PrintDartScore</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a0ab"></span>
+<div class="comments">
+<div class="paragraph">
+This is a single player game.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">UpdateTotal_StoreSinglePlayer</td>
 <td class="address-2"><span id="a0ab"></span>A0AB</td>
 <td class="instruction">LD ($9B1F),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="9B1F.html">Total</a>.</td>
+<td class="comment-1" rowspan="1">Write the new total to *<a href="9B1F.html">Total</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a0ae"></span>
+<div class="comments">
+<div class="paragraph">
+The total is up to date, so write the score for this dart on the scoreboard.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">PrintDartScore</td>
 <td class="address-2"><span id="a0ae"></span>A0AE</td>
-<td class="instruction">CALL <a href="AE17.html">$AE17</a></td>
-<td class="comment-1" rowspan="1">Call <a href="AE17.html">AE17</a>.</td>
+<td class="instruction">CALL <a href="AE17.html">Print_ChalkScore</a></td>
+<td class="comment-1" rowspan="1">Call <a href="AE17.html">Print_ChalkScore</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0b1"></span>A0B1</td>
 <td class="instruction">LD A,($AF5E)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="AF5D.html">AF5E</a>.</td>
+<td class="comment-1" rowspan="3">Move the scoreboard position (*<a href="AF5D.html">Scoreboard_Position</a>) down two rows, ready for the next dart.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0b4"></span>A0B4</td>
 <td class="instruction">ADD A,$02</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=02.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0b6"></span>A0B6</td>
 <td class="instruction">LD ($AF5E),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="AF5D.html">AF5E</a>.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="routine-comment" colspan="5">
+<span id="a0b9"></span>
+<div class="comments">
+<div class="paragraph">
+Get ready for the next dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">NextDart</td>
 <td class="address-2"><span id="a0b9"></span>A0B9</td>
-<td class="instruction">CALL <a href="B77A.html">CopyFloatingHandToDartboard</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B77A.html">CopyFloatingHandToDartboard</a>.</td>
+<td class="instruction">CALL <a href="B77A.html">CopyDartBoardOverHand</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B77A.html">CopyDartBoardOverHand</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0bc"></span>A0BC</td>
 <td class="instruction">LD HL,$0810</td>
-<td class="comment-1" rowspan="2">Write 0810 to *<a href="9AC3.html">FloatingHandCoordinates</a>.</td>
+<td class="comment-1" rowspan="2">Write 0810 to *<a href="9AC3.html">FloatingHand_Column</a> to put the hand back at its starting position.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2696,7 +3112,7 @@ Small pause.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0c5"></span>A0C5</td>
 <td class="instruction">LD A,($9B2C)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="9D42.html">9D42</a> if *<a href="9B25.html#9b2c">9B2C</a> is not equal to zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="9D42.html">PlayTurn</a> if the player is playing "Around The Clock".</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2706,13 +3122,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0c9"></span>A0C9</td>
-<td class="instruction">JP NZ,<a href="9D42.html#9d42">$9D42</a></td>
+<td class="instruction">JP NZ,<a href="9D42.html#9d42">PlayTurn</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0cc"></span>A0CC</td>
 <td class="instruction">LD A,($9B0F)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="A0D6.html#a103">Handler_Bust_0</a> if *<a href="9B04.html#9b0f">9B0F</a> is equal to 03.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="A0D6.html#a103">TurnOver</a> if all three darts have been thrown.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -2722,13 +3138,13 @@ Small pause.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0d1"></span>A0D1</td>
-<td class="instruction">JR Z,<a href="A0D6.html#a103">Handler_Bust_0</a></td>
+<td class="instruction">JR Z,<a href="A0D6.html#a103">TurnOver</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a0d3"></span>A0D3</td>
-<td class="instruction">JP <a href="A272.html#a37a">$A37A</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A272.html#a37a">A37A</a>.</td>
+<td class="instruction">JP <a href="A272.html#a37a">MoveHand_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A272.html#a37a">MoveHand_Draw</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -2743,8 +3159,8 @@ Next: <a href="A0D6.html">A0D6</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/40258.html">Switch to decimal</a>.</div>

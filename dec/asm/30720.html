@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Data at 30720</title>
+<title>180: Game status buffer entry at 30720</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Data at 30720. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Data at 30720" />
-<meta property="og:description" content="180: Data at 30720. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Game status buffer entry at 30720. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at 30720" />
+<meta property="og:description" content="180: Game status buffer entry at 30720. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/30720.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Data at 30720",
-"name": "180: Data at 30720",
-"description": "180: Data at 30720. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Game status buffer entry at 30720",
+"name": "180: Game status buffer entry at 30720",
+"description": "180: Game status buffer entry at 30720. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at 30720"
+"name": "Game status buffer entry at 30720"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/30720.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -89,495 +89,498 @@ Prev: <a href="24576.html">24576</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#30720">Map</a></td>
 <td class="next">
-Next: <a href="31488.html">31488</a>
+Next: <a href="31360.html">31360</a>
 </td>
 </tr>
 </table>
-<div class="description">30720: Data block at 7800</div>
+<div class="description">30720: Buffer: Background</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The part of the dart board behind the hand or the dart. The graphic is added here, and then the finished result is copied to the screen.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Buffer_Background</td>
 <td class="address-1"><span id="30720"></span>30720</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30728"></span>30728</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30736"></span>30736</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30744"></span>30744</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30752"></span>30752</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30760"></span>30760</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30768"></span>30768</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30776"></span>30776</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label">Buffer_BackgroundSecondRow</td>
 <td class="address-1"><span id="30784"></span>30784</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30792"></span>30792</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30800"></span>30800</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30808"></span>30808</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30816"></span>30816</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30824"></span>30824</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30832"></span>30832</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30840"></span>30840</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30848"></span>30848</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30856"></span>30856</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30864"></span>30864</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30872"></span>30872</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30880"></span>30880</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30888"></span>30888</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30896"></span>30896</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30904"></span>30904</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30912"></span>30912</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30920"></span>30920</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30928"></span>30928</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30936"></span>30936</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30944"></span>30944</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30952"></span>30952</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30960"></span>30960</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30968"></span>30968</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30976"></span>30976</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30984"></span>30984</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="30992"></span>30992</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31000"></span>31000</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31008"></span>31008</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31016"></span>31016</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31024"></span>31024</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31032"></span>31032</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31040"></span>31040</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31048"></span>31048</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31056"></span>31056</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31064"></span>31064</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31072"></span>31072</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31080"></span>31080</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31088"></span>31088</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31096"></span>31096</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31104"></span>31104</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31112"></span>31112</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31120"></span>31120</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31128"></span>31128</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31136"></span>31136</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31144"></span>31144</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31152"></span>31152</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31160"></span>31160</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31168"></span>31168</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31176"></span>31176</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31184"></span>31184</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31192"></span>31192</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31200"></span>31200</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31208"></span>31208</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31216"></span>31216</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31224"></span>31224</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31232"></span>31232</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31240"></span>31240</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31248"></span>31248</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31256"></span>31256</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31264"></span>31264</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31272"></span>31272</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31280"></span>31280</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31288"></span>31288</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31296"></span>31296</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31304"></span>31304</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31312"></span>31312</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31320"></span>31320</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31328"></span>31328</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31336"></span>31336</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31344"></span>31344</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="31352"></span>31352</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31360"></span>31360</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31368"></span>31368</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31376"></span>31376</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31384"></span>31384</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31392"></span>31392</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31400"></span>31400</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31408"></span>31408</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31416"></span>31416</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31424"></span>31424</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31432"></span>31432</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31440"></span>31440</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31448"></span>31448</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31456"></span>31456</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31464"></span>31464</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31472"></span>31472</td>
-<td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="31480"></span>31480</td>
 <td class="instruction">DEFB 0,0,0,0,0,0,0,0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
@@ -589,13 +592,13 @@ Prev: <a href="24576.html">24576</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#30720">Map</a></td>
 <td class="next">
-Next: <a href="31488.html">31488</a>
+Next: <a href="31360.html">31360</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/7800.html">Switch to hexadecimal</a>.</div>

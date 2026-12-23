@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Data at FF58</title>
+<title>180: Unused RAM at FF58</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Data at FF58. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Data at FF58" />
-<meta property="og:description" content="180: Data at FF58. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Unused RAM at FF58. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Unused RAM at FF58" />
+<meta property="og:description" content="180: Unused RAM at FF58. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/FF58.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Data at FF58",
-"name": "180: Data at FF58",
-"description": "180: Data at FF58. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Unused RAM at FF58",
+"name": "180: Unused RAM at FF58",
+"description": "180: Unused RAM at FF58. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at FF58"
+"name": "Unused RAM at FF58"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/FF58.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-u">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Unused</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -92,139 +92,121 @@ Prev: <a href="FF01.html">FF01</a>
 </td>
 </tr>
 </table>
-<div class="description">FF58: Mystery Font</div>
+<div class="description">FF58: User-Defined Graphics</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The Spectrum's own user-defined graphics area, which the game never uses. The ROM fills it with copies of the letters A to U when the machine starts up. Most of it was saved to the tape along with the game, and only the last 3C bytes (from <a href="FF58.html">FFC4</a>) come from the Spectrum itself.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">MysteryFont</td>
 <td class="address-1"><span id="ff58"></span>FF58</td>
 <td class="instruction">DEFB $00,$3C,$42,$42,$7E,$42,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65368_70x4" src="../images/udgs/udg65368_70x4.png" /></td>
+<td class="comment-1" rowspan="1">90 (&#65;): <img alt="udg65368_70x4" src="../images/udgs/udg65368_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff60"></span>FF60</td>
 <td class="instruction">DEFB $00,$7C,$42,$7C,$42,$42,$7C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65376_70x4" src="../images/udgs/udg65376_70x4.png" /></td>
+<td class="comment-1" rowspan="1">91 (&#66;): <img alt="udg65376_70x4" src="../images/udgs/udg65376_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff68"></span>FF68</td>
 <td class="instruction">DEFB $00,$3C,$42,$40,$40,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65384_70x4" src="../images/udgs/udg65384_70x4.png" /></td>
+<td class="comment-1" rowspan="1">92 (&#67;): <img alt="udg65384_70x4" src="../images/udgs/udg65384_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff70"></span>FF70</td>
 <td class="instruction">DEFB $00,$78,$44,$42,$42,$44,$78,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65392_70x4" src="../images/udgs/udg65392_70x4.png" /></td>
+<td class="comment-1" rowspan="1">93 (&#68;): <img alt="udg65392_70x4" src="../images/udgs/udg65392_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff78"></span>FF78</td>
 <td class="instruction">DEFB $00,$7E,$40,$7C,$40,$40,$7E,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65400_70x4" src="../images/udgs/udg65400_70x4.png" /></td>
+<td class="comment-1" rowspan="1">94 (&#69;): <img alt="udg65400_70x4" src="../images/udgs/udg65400_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff80"></span>FF80</td>
 <td class="instruction">DEFB $00,$7E,$40,$7C,$40,$40,$40,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65408_70x4" src="../images/udgs/udg65408_70x4.png" /></td>
+<td class="comment-1" rowspan="1">95 (&#70;): <img alt="udg65408_70x4" src="../images/udgs/udg65408_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff88"></span>FF88</td>
 <td class="instruction">DEFB $00,$3C,$42,$40,$4E,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65416_70x4" src="../images/udgs/udg65416_70x4.png" /></td>
+<td class="comment-1" rowspan="1">96 (&#71;): <img alt="udg65416_70x4" src="../images/udgs/udg65416_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff90"></span>FF90</td>
 <td class="instruction">DEFB $00,$42,$42,$7E,$42,$42,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65424_70x4" src="../images/udgs/udg65424_70x4.png" /></td>
+<td class="comment-1" rowspan="1">97 (&#72;): <img alt="udg65424_70x4" src="../images/udgs/udg65424_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ff98"></span>FF98</td>
 <td class="instruction">DEFB $00,$3E,$08,$08,$08,$08,$3E,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65432_70x4" src="../images/udgs/udg65432_70x4.png" /></td>
+<td class="comment-1" rowspan="1">98 (&#73;): <img alt="udg65432_70x4" src="../images/udgs/udg65432_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffa0"></span>FFA0</td>
 <td class="instruction">DEFB $00,$02,$02,$02,$42,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65440_70x4" src="../images/udgs/udg65440_70x4.png" /></td>
+<td class="comment-1" rowspan="1">99 (&#74;): <img alt="udg65440_70x4" src="../images/udgs/udg65440_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffa8"></span>FFA8</td>
 <td class="instruction">DEFB $00,$44,$48,$70,$48,$44,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65448_70x4" src="../images/udgs/udg65448_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9A (&#75;): <img alt="udg65448_70x4" src="../images/udgs/udg65448_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffb0"></span>FFB0</td>
 <td class="instruction">DEFB $00,$40,$40,$40,$40,$40,$7E,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65456_70x4" src="../images/udgs/udg65456_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9B (&#76;): <img alt="udg65456_70x4" src="../images/udgs/udg65456_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffb8"></span>FFB8</td>
 <td class="instruction">DEFB $00,$42,$66,$5A,$42,$42,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65464_70x4" src="../images/udgs/udg65464_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9C (&#77;): <img alt="udg65464_70x4" src="../images/udgs/udg65464_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffc0"></span>FFC0</td>
 <td class="instruction">DEFB $00,$42,$62,$52,$4A,$46,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65472_70x4" src="../images/udgs/udg65472_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9D (&#78;): <img alt="udg65472_70x4" src="../images/udgs/udg65472_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffc8"></span>FFC8</td>
 <td class="instruction">DEFB $00,$3C,$42,$42,$42,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65480_70x4" src="../images/udgs/udg65480_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9E (&#79;): <img alt="udg65480_70x4" src="../images/udgs/udg65480_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffd0"></span>FFD0</td>
 <td class="instruction">DEFB $00,$7C,$42,$42,$7C,$40,$40,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65488_70x4" src="../images/udgs/udg65488_70x4.png" /></td>
+<td class="comment-1" rowspan="1">9F (&#80;): <img alt="udg65488_70x4" src="../images/udgs/udg65488_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffd8"></span>FFD8</td>
 <td class="instruction">DEFB $00,$3C,$42,$42,$52,$4A,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65496_70x4" src="../images/udgs/udg65496_70x4.png" /></td>
+<td class="comment-1" rowspan="1">A0 (&#81;): <img alt="udg65496_70x4" src="../images/udgs/udg65496_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffe0"></span>FFE0</td>
 <td class="instruction">DEFB $00,$7C,$42,$42,$7C,$44,$42,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65504_70x4" src="../images/udgs/udg65504_70x4.png" /></td>
+<td class="comment-1" rowspan="1">A1 (&#82;): <img alt="udg65504_70x4" src="../images/udgs/udg65504_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="ffe8"></span>FFE8</td>
 <td class="instruction">DEFB $00,$3C,$40,$3C,$02,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65512_70x4" src="../images/udgs/udg65512_70x4.png" /></td>
+<td class="comment-1" rowspan="1">A2 (&#83;): <img alt="udg65512_70x4" src="../images/udgs/udg65512_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="fff0"></span>FFF0</td>
 <td class="instruction">DEFB $00,$FE,$10,$10,$10,$10,$10,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65520_70x4" src="../images/udgs/udg65520_70x4.png" /></td>
+<td class="comment-1" rowspan="1">A3 (&#84;): <img alt="udg65520_70x4" src="../images/udgs/udg65520_70x4.png" /></td>
 </tr>
 <tr>
-<td class="asm-label"></td>
 <td class="address-1"><span id="fff8"></span>FFF8</td>
 <td class="instruction">DEFB $00,$42,$42,$42,$42,$42,$3C,$00</td>
-<td class="comment-1" rowspan="1"><img alt="udg65528_70x4" src="../images/udgs/udg65528_70x4.png" /></td>
+<td class="comment-1" rowspan="1">A4 (&#85;): <img alt="udg65528_70x4" src="../images/udgs/udg65528_70x4.png" /></td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -238,8 +220,8 @@ Prev: <a href="FF01.html">FF01</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/65368.html">Switch to decimal</a>.</div>

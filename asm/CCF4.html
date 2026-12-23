@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Routine at CCF4</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Routine at CCF4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Routine at CCF4" />
+<meta property="og:description" content="180: Routine at CCF4. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CCF4.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/CCF4.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Routine at CCF4",
+"name": "180: Routine at CCF4",
+"description": "180: Routine at CCF4. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/CCF4.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CCF4"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CCF4.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CCE9.html">CCE9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ccf4">Map</a></td>
+<td class="next">
+Next: <a href="CD0A.html">CD0A</a>
+</td>
+</tr>
+</table>
+<div class="description">CCF4: Music Command 84: Pitch Slide</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">DE</td>
+<td class="register-desc">Pointer to the pattern data</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MusicCommand_PitchSlide</td>
+<td class="address-2"><span id="ccf4"></span>CCF4</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="2">Fetch the amount to change the pitch by.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf5"></span>CCF5</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf6"></span>CCF6</td>
+<td class="instruction">LD (IX+$07),B</td>
+<td class="comment-1" rowspan="2">Clear the total change at *<span class="register">IX</span>+07 and *<span class="register">IX</span>+08.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccf9"></span>CCF9</td>
+<td class="instruction">LD (IX+$08),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccfc"></span>CCFC</td>
+<td class="instruction">LD (IX+$0D),A</td>
+<td class="comment-1" rowspan="1">Write the amount to *<span class="register">IX</span>+0D.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccff"></span>CCFF</td>
+<td class="instruction">SET 2,(IX+$00)</td>
+<td class="comment-1" rowspan="1">Set bit 2 of the channel's flags to turn on the slide.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd03"></span>CD03</td>
+<td class="instruction">LD A,(DE)</td>
+<td class="comment-1" rowspan="3">Write the delay before it starts to *<span class="register">IX</span>+0E.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd04"></span>CD04</td>
+<td class="instruction">LD (IX+$0E),A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd07"></span>CD07</td>
+<td class="instruction">INC DE</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cd08"></span>CD08</td>
+<td class="instruction">JR <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CCE9.html">CCE9</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#ccf4">Map</a></td>
+<td class="next">
+Next: <a href="CD0A.html">CD0A</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/52468.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -104,14 +104,6 @@ Next: <a href="9A48.html">9A48</a>
 <th colspan="2">Output</th>
 </tr>
 <tr>
-<td class="register">B</td>
-<td class="register-desc"></td>
-</tr>
-<tr>
-<td class="register">C</td>
-<td class="register-desc">Control byte</td>
-</tr>
-<tr>
 <td class="register">HL</td>
 <td class="register-desc">Pointer to Key Map</td>
 </tr>
@@ -122,7 +114,7 @@ Next: <a href="9A48.html">9A48</a>
 <td class="asm-label">ControlMethod_Cursor</td>
 <td class="address-2"><span id="9a3a"></span>9A3A</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the address of <a href="9A6F.html">Controls</a> from the stack, as it's called directly instead.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,19 +138,19 @@ Next: <a href="9A48.html">9A48</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9a41"></span>9A41</td>
 <td class="instruction">LD HL,$9A48</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9A48.html">KeyMap_Cursor</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="9A48.html">KeyMap_Cursor</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9a44"></span>9A44</td>
-<td class="instruction">LD B,%00001000</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="instruction">LD B,$08</td>
+<td class="comment-1" rowspan="1">Set a marker bit in <span class="register">B</span> so that five keys are read.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9a46"></span>9A46</td>
-<td class="instruction">JR <a href="9A6F.html#9a74">Controls_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="9A6F.html#9a74">Controls_0</a>.</td>
+<td class="instruction">JR <a href="9A6F.html#9a74">Controls_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="9A6F.html#9a74">Controls_Loop</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -173,8 +165,8 @@ Next: <a href="9A48.html">9A48</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/39482.html">Switch to decimal</a>.</div>

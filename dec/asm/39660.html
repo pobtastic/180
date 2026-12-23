@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -89,22 +89,44 @@ Prev: <a href="39648.html">39648</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#39660">Map</a></td>
 <td class="next">
-Next: <a href="39666.html">39666</a>
+Next: <a href="39684.html">39684</a>
 </td>
 </tr>
 </table>
-<div class="description">39660: Game status buffer entry at 9AEC</div>
+<div class="description">39660: Table: Board Quadrants</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The numbers in each quarter of the dart board, starting from the vertical and moving towards the horizontal.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Table_BoardQuadrant_TopRight</td>
 <td class="address-1"><span id="39660"></span>39660</td>
 <td class="instruction">DEFB 20,1,18,4,13,6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Top right.</td>
+</tr>
+<tr>
+<td class="asm-label">Table_BoardQuadrant_TopLeft</td>
+<td class="address-1"><span id="39666"></span>39666</td>
+<td class="instruction">DEFB 20,5,12,9,14,11</td>
+<td class="comment-1" rowspan="1">Top left.</td>
+</tr>
+<tr>
+<td class="asm-label">Table_BoardQuadrant_BottomLeft</td>
+<td class="address-1"><span id="39672"></span>39672</td>
+<td class="instruction">DEFB 3,19,7,16,8,11</td>
+<td class="comment-1" rowspan="1">Bottom left.</td>
+</tr>
+<tr>
+<td class="asm-label">Table_BoardQuadrant_BottomRight</td>
+<td class="address-1"><span id="39678"></span>39678</td>
+<td class="instruction">DEFB 3,17,2,15,10,6</td>
+<td class="comment-1" rowspan="1">Bottom right.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -114,13 +136,13 @@ Prev: <a href="39648.html">39648</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#39660">Map</a></td>
 <td class="next">
-Next: <a href="39666.html">39666</a>
+Next: <a href="39684.html">39684</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/9AEC.html">Switch to hexadecimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -108,19 +108,19 @@ Used by the routine at <a href="A461.html">Handler_FloatingHand</a>.
 <td class="asm-label">CopyFloatingHandToScreen</td>
 <td class="address-2"><span id="a6e6"></span>A6E6</td>
 <td class="instruction">LD DE,($9AC3)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="9AC3.html">FloatingHandCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the hand co-ordinates from *<a href="9AC3.html">FloatingHand_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ea"></span>A6EA</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Adjust the Y position.</td>
+<td class="comment-1" rowspan="1">Start from the row above the hand.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6eb"></span>A6EB</td>
 <td class="instruction">LD HL,$7800</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="7800.html">7800</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="7800.html">Buffer_Background</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -158,7 +158,7 @@ Check if this line is within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6f3"></span>A6F3</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="5">Jump to <a href="A6E6.html#a709">CopyFloatingHandToScreen_1</a> if the Y position is less than 00 or  greater than/ equal to 18.</td>
+<td class="comment-1" rowspan="5">Jump to <a href="A6E6.html#a709">CopyFloatingHandToScreen_NextRow</a> if the row is lower than 00, or if it's 18 or higher.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -168,7 +168,7 @@ Check if this line is within the screen boundaries.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6f6"></span>A6F6</td>
-<td class="instruction">JR C,<a href="A6E6.html#a709">CopyFloatingHandToScreen_1</a></td>
+<td class="instruction">JR C,<a href="A6E6.html#a709">CopyFloatingHandToScreen_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -178,13 +178,13 @@ Check if this line is within the screen boundaries.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6fa"></span>A6FA</td>
-<td class="instruction">JR NC,<a href="A6E6.html#a709">CopyFloatingHandToScreen_1</a></td>
+<td class="instruction">JR NC,<a href="A6E6.html#a709">CopyFloatingHandToScreen_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6fc"></span>A6FC</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="2">Compare <span class="register">E</span> with 19.</td>
+<td class="comment-1" rowspan="2">Compare the hand column with 19.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -195,37 +195,36 @@ Check if this line is within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a6ff"></span>A6FF</td>
 <td class="instruction">LD A,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=08.</td>
+<td class="comment-1" rowspan="1">Set the full width of 08 columns in <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a701"></span>A701</td>
-<td class="instruction">JR C,<a href="A6E6.html#a706">CopyFloatingHandToScreen_0</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="A6E6.html#a706">CopyFloatingHandToScreen_0</a> if <span class="register">E</span> is less than 19.</td>
+<td class="instruction">JR C,<a href="A6E6.html#a706">CopyFloatingHandToScreen_Draw</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="A6E6.html#a706">CopyFloatingHandToScreen_Draw</a> if the whole width fits on the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a703"></span>A703</td>
 <td class="instruction">LD A,$21</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=21.</td>
+<td class="comment-1" rowspan="2">Work out how many columns fit before the right-hand edge of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a705"></span>A705</td>
 <td class="instruction">SUB E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">E</span>.</td>
 </tr>
 <tr>
-<td class="asm-label">CopyFloatingHandToScreen_0</td>
+<td class="asm-label">CopyFloatingHandToScreen_Draw</td>
 <td class="address-2"><span id="a706"></span>A706</td>
 <td class="instruction">CALL <a href="A714.html">DrawFloatingHand</a></td>
 <td class="comment-1" rowspan="1">Call <a href="A714.html">DrawFloatingHand</a>.</td>
 </tr>
 <tr>
-<td class="asm-label">CopyFloatingHandToScreen_1</td>
+<td class="asm-label">CopyFloatingHandToScreen_NextRow</td>
 <td class="address-2"><span id="a709"></span>A709</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the co-ordinates and buffer pointer from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -236,7 +235,7 @@ Check if this line is within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a70b"></span>A70B</td>
 <td class="instruction">LD BC,$0040</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0040.</td>
+<td class="comment-1" rowspan="2">Move the buffer pointer on by one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -247,19 +246,19 @@ Check if this line is within the screen boundaries.
 <td class="asm-label"></td>
 <td class="address-1"><span id="a70f"></span>A70F</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a710"></span>A710</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the height counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a711"></span>A711</td>
 <td class="instruction">DJNZ <a href="A6E6.html#a6f0">CopyFloatingHandToScreen_Loop</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="A6E6.html#a6f0">CopyFloatingHandToScreen_Loop</a> until counter is zero.</td>
+<td class="comment-1" rowspan="1">Decrease the height counter by one and loop back to <a href="A6E6.html#a6f0">CopyFloatingHandToScreen_Loop</a> until the hand has been drawn.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -280,8 +279,8 @@ Next: <a href="A714.html">A714</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/42726.html">Switch to decimal</a>.</div>

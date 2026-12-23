@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Game status buffer entry at 9B35</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Game status buffer entry at 9B35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at 9B35" />
+<meta property="og:description" content="180: Game status buffer entry at 9B35. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/9B35.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/9B35.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Game status buffer entry at 9B35",
+"name": "180: Game status buffer entry at 9B35",
+"description": "180: Game status buffer entry at 9B35. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/9B35.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at 9B35"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/9B35.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9B33.html">9B33</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9b35">Map</a></td>
+<td class="next">
+Next: <a href="9C55.html">9C55</a>
+</td>
+</tr>
+</table>
+<div class="description">9B35: Dart Graphics Buffer</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+A copy of <a href="8C50.html">Graphics_ThrownDart</a> and its mask, which have been moved right to line up with the hand.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_FrameOne</td>
+<td class="address-1"><span id="9b35"></span>9B35</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b38"></span>9B38</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3b"></span>9B3B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b3e"></span>9B3E</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b41"></span>9B41</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b44"></span>9B44</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b47"></span>9B47</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4a"></span>9B4A</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b4d"></span>9B4D</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b50"></span>9B50</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b53"></span>9B53</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b56"></span>9B56</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b59"></span>9B59</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5c"></span>9B5C</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b5f"></span>9B5F</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b62"></span>9B62</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_FrameTwo</td>
+<td class="address-1"><span id="9b65"></span>9B65</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b68"></span>9B68</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6b"></span>9B6B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b6e"></span>9B6E</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b71"></span>9B71</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b74"></span>9B74</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b77"></span>9B77</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7a"></span>9B7A</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b7d"></span>9B7D</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b80"></span>9B80</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b83"></span>9B83</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b86"></span>9B86</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b89"></span>9B89</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8c"></span>9B8C</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b8f"></span>9B8F</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b92"></span>9B92</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_FrameThree</td>
+<td class="address-1"><span id="9b95"></span>9B95</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b98"></span>9B98</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9b"></span>9B9B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9b9e"></span>9B9E</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba1"></span>9BA1</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba4"></span>9BA4</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9ba7"></span>9BA7</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9baa"></span>9BAA</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bad"></span>9BAD</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb0"></span>9BB0</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb3"></span>9BB3</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb6"></span>9BB6</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bb9"></span>9BB9</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbc"></span>9BBC</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bbf"></span>9BBF</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc2"></span>9BC2</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_MaskOne</td>
+<td class="address-1"><span id="9bc5"></span>9BC5</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bc8"></span>9BC8</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bcb"></span>9BCB</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bce"></span>9BCE</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd1"></span>9BD1</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd4"></span>9BD4</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bd7"></span>9BD7</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bda"></span>9BDA</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bdd"></span>9BDD</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be0"></span>9BE0</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be3"></span>9BE3</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be6"></span>9BE6</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9be9"></span>9BE9</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bec"></span>9BEC</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bef"></span>9BEF</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf2"></span>9BF2</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_MaskTwo</td>
+<td class="address-1"><span id="9bf5"></span>9BF5</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bf8"></span>9BF8</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfb"></span>9BFB</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9bfe"></span>9BFE</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c01"></span>9C01</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c04"></span>9C04</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c07"></span>9C07</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0a"></span>9C0A</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c0d"></span>9C0D</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c10"></span>9C10</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c13"></span>9C13</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c16"></span>9C16</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c19"></span>9C19</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1c"></span>9C1C</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c1f"></span>9C1F</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c22"></span>9C22</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">DartBuffer_MaskThree</td>
+<td class="address-1"><span id="9c25"></span>9C25</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c28"></span>9C28</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2b"></span>9C2B</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c2e"></span>9C2E</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c31"></span>9C31</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c34"></span>9C34</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c37"></span>9C37</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c3a"></span>9C3A</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c3d"></span>9C3D</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c40"></span>9C40</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c43"></span>9C43</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c46"></span>9C46</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c49"></span>9C49</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c4c"></span>9C4C</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c4f"></span>9C4F</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="9c52"></span>9C52</td>
+<td class="instruction">DEFB $00,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="9B33.html">9B33</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#9b35">Map</a></td>
+<td class="next">
+Next: <a href="9C55.html">9C55</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/39733.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

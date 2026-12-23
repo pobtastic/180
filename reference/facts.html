@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Trivia</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Trivia" />
+<meta property="og:description" content="180: Trivia. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/reference/facts.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/reference/facts.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Trivia",
+"name": "180: Trivia",
+"description": "180: Trivia. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/reference/facts.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Trivia"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/reference/facts.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Facts">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Trivia</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#tacticalTel">Tactical Tel</a></li>
+<li><a href="#sameSkill">Equally Good Opponents</a></li>
+<li><a href="#petr">PETR</a></li>
+<li><a href="#pubVisitors">The Dog And The Bar Maid</a></li>
+<li><a href="#backToBasic">No Way Out</a></li>
+</ul>
+<div><span id="tacticalTel"></span></div>
+<div class="box box-1">
+<div class="box-title">Tactical Tel</div>
+<div class="paragraph">
+There's an opponent who never turns up. Tactical Tel has a name, a portrait and
+a picture for the pub scene, just like everyone else in the table at <a href="../asm/B46F.html">Table_Opponent_JammyJim</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="tactical-tel" src="../images/udgs/tactical-tel.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="pub-tactical-tel" src="../images/udgs/pub-tactical-tel.png" /></td>
+</tr>
+</table>
+</div>
+<div class="paragraph">
+The opponents for the quarter finals and the semi finals are picked at random by
+<a href="../asm/B517.html">InitialiseOpponent</a>. There are seven to choose from, as Jammy Jim is saved for the final,
+but the game only asks for a random number from 00 to 05. Tactical Tel is
+the last one in the table, so is always missed.
+</div>
+</div>
+<div><span id="sameSkill"></span></div>
+<div class="box box-2">
+<div class="box-title">Equally Good Opponents</div>
+<div class="paragraph">
+It makes no difference who you're drawn against. How good an opponent is depends
+only on the round, using the table at <a href="../asm/CAA3.html">Table_SkillData_QuarterFinals</a>, so Sure Shot Sidney is no better
+a shot than Limp Wrist Larry in the same round.
+</div>
+<div class="paragraph">
+There are two more sets of skill values at <a href="../asm/B43B.html">B43B</a>, but they're never used.
+</div>
+</div>
+<div><span id="petr"></span></div>
+<div class="box box-1">
+<div class="box-title">PETR</div>
+<div class="paragraph">
+The random number seed at <a href="../asm/A871.html">RandomNumber_Seed</a> starts off as the text "PETR". It's replaced
+as soon as the first random number is picked.
+</div>
+</div>
+<div><span id="pubVisitors"></span></div>
+<div class="box box-2">
+<div class="box-title">The Dog And The Bar Maid</div>
+<div class="paragraph">
+Each time it's the opponent's turn, there's a one in ten chance that a dog is in
+the pub (see <a href="../asm/AB2E.html">OpponentTurn</a>). Once the opponent has finished throwing, the dog walks
+over to the bar and <a href="../asm/B871.html">does what dogs do</a>.
+</div>
+<div class="paragraph">
+There's also a one in four chance, before each dart, that the bar maid serves a
+drink (see <a href="../asm/B7E1.html">Animation_ThrowingDart</a>).
+</div>
+</div>
+<div><span id="backToBasic"></span></div>
+<div class="box box-1">
+<div class="box-title">No Way Out</div>
+<div class="paragraph">
+The game has two routines for leaving it, but neither of them can be reached.
+The one at <a href="../asm/94F0.html">BackToBasic</a> waits for a second and then resets the Spectrum. The one at
+<a href="../asm/95BE.html">ReturnToBasic</a> carefully puts everything back as it was and returns to BASIC, but the
+only thing which jumps to it is an unused instruction at <a href="../asm/9958.html">9958</a>.
+</div>
+</div>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/reference/facts.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

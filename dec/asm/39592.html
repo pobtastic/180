@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -93,16 +93,19 @@ Next: <a href="39593.html">39593</a>
 </td>
 </tr>
 </table>
-<div class="description">39592: Bust Counter</div>
+<div class="description">39592: Bust Flag</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Set when the player goes bust, which stops the "180" speech from being played.
+</div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">BustCounter</td>
+<td class="asm-label">BustFlag</td>
 <td class="address-1"><span id="39592"></span>39592</td>
 <td class="instruction">DEFB 0</td>
 <td class="comment-0" rowspan="1"></td>
@@ -120,8 +123,8 @@ Next: <a href="39593.html">39593</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/9AA8.html">Switch to hexadecimal</a>.</div>

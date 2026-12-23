@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -145,19 +145,13 @@ Used by the routine at <a href="37695.html">MainMenu</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38144"></span>38144</td>
 <td class="instruction">DEFB 16,3</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-MAGENTA.</td>
+<td class="comment-1" rowspan="1">INK: MAGENTA.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38146"></span>38146</td>
 <td class="instruction">DEFB 17,0</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -263,19 +257,19 @@ Clear down the existing user-defined key data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38205"></span>38205</td>
 <td class="instruction">LD HL,39520</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="39520.html">UserDefinedKeys_Fire</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="39520.html">UserDefinedKeys_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38208"></span>38208</td>
 <td class="instruction">LD DE,39521</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="39520.html">UserDefinedKeys_Fire</a>+1.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="39520.html">UserDefinedKeys_Fire</a>+1.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38211"></span>38211</td>
 <td class="instruction">LD BC,14</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0014.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 0014.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -287,7 +281,7 @@ Clear down the existing user-defined key data.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38216"></span>38216</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">Blank the 0014 control bytes.</td>
+<td class="comment-1" rowspan="1">Copy it to the rest of the key data.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -306,7 +300,7 @@ Oddly, start with "UP" even though "FIRE" is first with how the bytes are stored
 <td class="asm-label"></td>
 <td class="address-1"><span id="38218"></span>38218</td>
 <td class="instruction">LD IX,39523</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="39520.html#39523">UserDefinedKeys_Up</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="39520.html#39523">UserDefinedKeys_Up</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -364,7 +358,7 @@ Cycle back and collect the input for "FIRE".
 <td class="asm-label"></td>
 <td class="address-1"><span id="38241"></span>38241</td>
 <td class="instruction">LD IX,39520</td>
-<td class="comment-1" rowspan="1"><span class="register">IX</span>=<a href="39520.html">UserDefinedKeys_Fire</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">IX</span> at <a href="39520.html">UserDefinedKeys_Fire</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -391,8 +385,8 @@ Next: <a href="38249.html">38249</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/94F8.html">Switch to hexadecimal</a>.</div>

@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -115,13 +115,16 @@ Used by the routine at <a href="B871.html">Animation_Dog</a>.
 <span id="b8d9"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routines at <a href="AB2E.html">Animation_OpponentThrowing</a> and <a href="B871.html">Animation_Dog</a>.
+This entry point is used by the routines at <a href="AB2E.html">OpponentTurn</a> and <a href="B871.html">Animation_Dog</a>.
+</div>
+<div class="paragraph">
+The walking dog is drawn from here, with its position already in <span class="register">HL</span>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Print_Dog_Frame_0</td>
+<td class="asm-label">Print_Dog_Frame_AtPosition</td>
 <td class="address-2"><span id="b8d9"></span>B8D9</td>
 <td class="instruction">HALT</td>
 <td class="comment-1" rowspan="4">Halt operation (suspend CPU until the next interrupt) four times.</td>
@@ -162,7 +165,7 @@ This entry point is used by the routines at <a href="AB2E.html">Animation_Oppone
 <td class="asm-label"></td>
 <td class="address-1"><span id="b8e1"></span>B8E1</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the source and destination registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -190,7 +193,7 @@ This entry point is used by the routines at <a href="AB2E.html">Animation_Oppone
 <span id="b8ea"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code. See; <a href="AB2E.html">Animation_OpponentThrowing</a> and <a href="B871.html">Animation_Dog</a>.
+Self-modifying code. See; <a href="AB2E.html">OpponentTurn</a> and <a href="B871.html">Animation_Dog</a>.
 </div>
 </div>
 </td>
@@ -211,7 +214,7 @@ Self-modifying code. See; <a href="AB2E.html">Animation_OpponentThrowing</a> and
 <td class="asm-label"></td>
 <td class="address-1"><span id="b8ec"></span>B8EC</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the source and destination registers.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -256,8 +259,8 @@ Next: <a href="B8F5.html">B8F5</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/47318.html">Switch to decimal</a>.</div>

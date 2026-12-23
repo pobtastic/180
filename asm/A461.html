@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,10 @@ Next: <a href="A491.html">A491</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="9D42.html">9D42</a> and <a href="A272.html">A272</a>.
+Used by the routines at <a href="9D42.html">PlayTurn</a> and <a href="A272.html">NextTurn</a>.
+</div>
+<div class="paragraph">
+Draws the hand at its current position. This is all done in a buffer first, to stop the hand from flickering.
 </div>
 </div>
 </td>
@@ -107,27 +110,37 @@ Used by the routines at <a href="9D42.html">9D42</a> and <a href="A272.html">A27
 <tr>
 <td class="asm-label">Handler_FloatingHand</td>
 <td class="address-2"><span id="a461"></span>A461</td>
-<td class="instruction">CALL <a href="A50E.html">$A50E</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A50E.html">A50E</a>.</td>
+<td class="instruction">CALL <a href="A50E.html">CopyBoardBehindHand</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A50E.html">CopyBoardBehindHand</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a464"></span>
+<div class="comments">
+<div class="paragraph">
+Cut the shape of the hand out of the background using its mask.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a464"></span>A464</td>
 <td class="instruction">LD HL,($9B15)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B15.html">FloatingHand_MaskData</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the mask pointer from *<a href="9B15.html">FloatingHand_MaskData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a467"></span>A467</td>
-<td class="instruction">CALL <a href="A58F.html">$A58F</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A58F.html">A58F</a>.</td>
+<td class="instruction">CALL <a href="A58F.html">CopyHandToBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A58F.html">CopyHandToBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a46a"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code;
+Self-modifying code. The mask needs set pixels to be moved in at the edge.
 </div>
 </div>
 </td>
@@ -136,7 +149,7 @@ Self-modifying code;
 <td class="asm-label"></td>
 <td class="address-1"><span id="a46a"></span>A46A</td>
 <td class="instruction">LD A,$37</td>
-<td class="comment-1" rowspan="2">Write <code>SCF</code> (37) to *<a href="A613.html#a61d">A61D</a>.</td>
+<td class="comment-1" rowspan="2">Write <code>SCF</code> (37) to *<a href="A613.html#a61d">MoveHandRight_LineLoop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -146,39 +159,49 @@ Self-modifying code;
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a46f"></span>A46F</td>
-<td class="instruction">CALL <a href="A613.html">$A613</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A613.html">A613</a>.</td>
+<td class="instruction">CALL <a href="A613.html">MoveHandRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A613.html">MoveHandRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a472"></span>A472</td>
-<td class="instruction">CALL <a href="A5E1.html">$A5E1</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A5E1.html">A5E1</a>.</td>
+<td class="instruction">CALL <a href="A5E1.html">MoveHandDown</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5E1.html">MoveHandDown</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a475"></span>A475</td>
-<td class="instruction">CALL <a href="A652.html">$A652</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A652.html">A652</a>.</td>
+<td class="instruction">CALL <a href="A652.html">ApplyHandMask</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A652.html">ApplyHandMask</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a478"></span>
+<div class="comments">
+<div class="paragraph">
+Now draw the hand into the space which has been left.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a478"></span>A478</td>
 <td class="instruction">LD HL,($9B13)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B13.html">FloatingHand_GraphicData</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the graphic pointer from *<a href="9B13.html">FloatingHand_GraphicData</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a47b"></span>A47B</td>
-<td class="instruction">CALL <a href="A58F.html">$A58F</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A58F.html">A58F</a>.</td>
+<td class="instruction">CALL <a href="A58F.html">CopyHandToBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A58F.html">CopyHandToBuffer</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="a47e"></span>
 <div class="comments">
 <div class="paragraph">
-Self-modifying code;
+Self-modifying code. The graphic needs blank pixels to be moved in at the edge.
 </div>
 </div>
 </td>
@@ -187,7 +210,7 @@ Self-modifying code;
 <td class="asm-label"></td>
 <td class="address-1"><span id="a47e"></span>A47E</td>
 <td class="instruction">LD A,$A7</td>
-<td class="comment-1" rowspan="2">Write <code>AND <span class="register">A</span></code> (A7) to *<a href="A613.html#a61d">A61D</a>.</td>
+<td class="comment-1" rowspan="2">Write <code>AND A</code> (A7) to *<a href="A613.html#a61d">MoveHandRight_LineLoop</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -197,20 +220,30 @@ Self-modifying code;
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a483"></span>A483</td>
-<td class="instruction">CALL <a href="A613.html">$A613</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A613.html">A613</a>.</td>
+<td class="instruction">CALL <a href="A613.html">MoveHandRight</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A613.html">MoveHandRight</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a486"></span>A486</td>
-<td class="instruction">CALL <a href="A5E1.html">$A5E1</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A5E1.html">A5E1</a>.</td>
+<td class="instruction">CALL <a href="A5E1.html">MoveHandDown</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5E1.html">MoveHandDown</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a489"></span>A489</td>
-<td class="instruction">CALL <a href="A69C.html">$A69C</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A69C.html">A69C</a>.</td>
+<td class="instruction">CALL <a href="A69C.html">MergeHandGraphic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A69C.html">MergeHandGraphic</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="a48c"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the finished hand to the screen just after the interrupt.
+</div>
+</div>
+</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,8 +276,8 @@ Next: <a href="A491.html">A491</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/42081.html">Switch to decimal</a>.</div>

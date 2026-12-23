@@ -73,19 +73,19 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="43123.html">43123</a>
+Prev: <a href="43121.html">43121</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43125">Map</a></td>
 <td class="next">
@@ -93,170 +93,227 @@ Next: <a href="43182.html">43182</a>
 </td>
 </tr>
 </table>
-<div class="description">43125: Routine at A875</div>
+<div class="description">43125: Get Random Number</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="43822.html">Animation_OpponentThrowing</a>, <a href="45724.html">45724</a>, <a href="45890.html">45890</a>, <a href="46006.html">46006</a>, <a href="46359.html">InitialiseOpponent</a> and <a href="47073.html">Animation_ThrowingDart</a>.
+Used by the routines at <a href="43822.html">OpponentTurn</a>, <a href="45724.html">OpponentThrowsAtNumber</a>, <a href="45890.html">OpponentThrowsAtDouble</a>, <a href="46006.html">OpponentThrowsAtBullseye</a>, <a href="46359.html">InitialiseOpponent</a> and <a href="47073.html">Animation_ThrowingDart</a>.
+</div>
+<div class="paragraph">
+Picks a random number which is lower than the limit in <span class="register">E</span>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">Limit</td>
+</tr>
+</table>
+<table class="output">
+<tr class="asm-output-header">
+<th colspan="2">Output</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Random number, from 0 up to one less than the limit</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">GetRandomNumber</td>
 <td class="address-2"><span id="43125"></span>43125</td>
 <td class="instruction">PUSH HL</td>
 <td class="comment-1" rowspan="2">Stash <span class="register">HL</span> and <span class="register">BC</span> on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43126"></span>43126</td>
 <td class="instruction">PUSH BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43127"></span>43127</td>
 <td class="instruction">LD C,E</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Keep the limit in <span class="register">C</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43128"></span>43128</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 new bits which are needed.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43130"></span>43130</td>
 <td class="instruction">LD DE,(43121)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="43121.html">43121</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the random number seed from *<a href="43121.html">RandomNumber_Seed</a> and *<a href="43121.html#43123">RandomNumber_SeedUpper</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43134"></span>43134</td>
 <td class="instruction">LD HL,(43123)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="43123.html">43123</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">GetRandomNumber_Loop</td>
 <td class="address-2"><span id="43137"></span>43137</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Copy the lowest byte of the seed into <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43138"></span>43138</td>
 <td class="instruction">AND %01001000</td>
-<td class="comment-1" rowspan="1">Keep only bits 3, 6.</td>
+<td class="comment-1" rowspan="1">Keep only bits 3 and 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43140"></span>43140</td>
 <td class="instruction">ADD A,56</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>+=56.</td>
+<td class="comment-1" rowspan="1">Combine the two bits into bit 6.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43142"></span>43142</td>
 <td class="instruction">RLA</td>
-<td class="comment-1" rowspan="2">RLA.</td>
+<td class="comment-1" rowspan="2">Move the result into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43143"></span>43143</td>
 <td class="instruction">RLA</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43144"></span>43144</td>
 <td class="instruction">RL H</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">H</span> left.</td>
+<td class="comment-1" rowspan="4">Shift the whole of the seed left, moving the new bit in at the end.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43146"></span>43146</td>
 <td class="instruction">RL L</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">L</span> left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43148"></span>43148</td>
 <td class="instruction">RL D</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">D</span> left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43150"></span>43150</td>
 <td class="instruction">RL E</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">E</span> left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43152"></span>43152</td>
-<td class="instruction">DJNZ <a href="43125.html#43137">43137</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="43125.html#43137">43137</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="43125.html#43137">GetRandomNumber_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bit counter by one and loop back to <a href="43125.html#43137">GetRandomNumber_Loop</a> until there are eight new bits.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43154"></span>43154</td>
 <td class="instruction">LD (43121),DE</td>
-<td class="comment-1" rowspan="1">Write <span class="register">DE</span> to *<a href="43121.html">43121</a>.</td>
+<td class="comment-1" rowspan="2">Write the new seed to *<a href="43121.html">RandomNumber_Seed</a> and *<a href="43121.html#43123">RandomNumber_SeedUpper</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43158"></span>43158</td>
 <td class="instruction">LD (43123),HL</td>
-<td class="comment-1" rowspan="1">Write <span class="register">HL</span> to *<a href="43123.html">43123</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43161"></span>43161</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="1">Copy the new random byte into <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="43162"></span>
+<div class="comments">
+<div class="paragraph">
+Multiply the random byte by the limit. The high byte of the result is always lower than the limit.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43162"></span>43162</td>
 <td class="instruction">LD E,C</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=<span class="register">C</span>.</td>
+<td class="comment-1" rowspan="2">Copy the limit into <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43163"></span>43163</td>
 <td class="instruction">LD D,0</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43165"></span>43165</td>
 <td class="instruction">LD HL,0</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=0000.</td>
+<td class="comment-1" rowspan="1">Set the result in <span class="register">HL</span> to 0000.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43168"></span>43168</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 bits of the random byte.</td>
 </tr>
 <tr>
+<td class="asm-label">GetRandomNumber_Multiply_Loop</td>
 <td class="address-2"><span id="43170"></span>43170</td>
 <td class="instruction">ADD HL,HL</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Double the result.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43171"></span>43171</td>
 <td class="instruction">RLC A</td>
-<td class="comment-1" rowspan="1">Rotate <span class="register">A</span> left (with carry).</td>
+<td class="comment-1" rowspan="1">Move the next bit of the random byte into the carry flag.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43173"></span>43173</td>
-<td class="instruction">JR NC,<a href="43125.html#43176">43176</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="43125.html#43176">43176</a> if the result is greater than or equal to 8.</td>
+<td class="instruction">JR NC,<a href="43125.html#43176">GetRandomNumber_Multiply_Next</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="43125.html#43176">GetRandomNumber_Multiply_Next</a> if the bit isn't set.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43175"></span>43175</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Add the limit to the result.</td>
 </tr>
 <tr>
+<td class="asm-label">GetRandomNumber_Multiply_Next</td>
 <td class="address-2"><span id="43176"></span>43176</td>
-<td class="instruction">DJNZ <a href="43125.html#43170">43170</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="43125.html#43170">43170</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="43125.html#43170">GetRandomNumber_Multiply_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the bit counter by one and loop back to <a href="43125.html#43170">GetRandomNumber_Multiply_Loop</a> until all of the bits have been used.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43178"></span>43178</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">H</span>.</td>
+<td class="comment-1" rowspan="1">Return the high byte of the result in <span class="register">A</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43179"></span>43179</td>
 <td class="instruction">POP BC</td>
 <td class="comment-1" rowspan="2">Restore <span class="register">BC</span> and <span class="register">HL</span> from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43180"></span>43180</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43181"></span>43181</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -265,7 +322,7 @@ Used by the routines at <a href="43822.html">Animation_OpponentThrowing</a>, <a 
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="43123.html">43123</a>
+Prev: <a href="43121.html">43121</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43125">Map</a></td>
 <td class="next">
@@ -274,8 +331,8 @@ Next: <a href="43182.html">43182</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A875.html">Switch to hexadecimal</a>.</div>

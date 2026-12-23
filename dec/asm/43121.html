@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -89,21 +89,31 @@ Prev: <a href="43119.html">43119</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43121">Map</a></td>
 <td class="next">
-Next: <a href="43123.html">43123</a>
+Next: <a href="43125.html">43125</a>
 </td>
 </tr>
 </table>
-<div class="description">43121: Game status buffer entry at A871</div>
+<div class="description">43121: Random Number Seed</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The seed starts off as the text "PETR", and changes each time a random number is picked.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">RandomNumber_Seed</td>
 <td class="address-1"><span id="43121"></span>43121</td>
-<td class="instruction">DEFW 17744</td>
+<td class="instruction">DEFM "PE"</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">RandomNumber_SeedUpper</td>
+<td class="address-1"><span id="43123"></span>43123</td>
+<td class="instruction">DEFM "TR"</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -114,13 +124,13 @@ Prev: <a href="43119.html">43119</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#43121">Map</a></td>
 <td class="next">
-Next: <a href="43123.html">43123</a>
+Next: <a href="43125.html">43125</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A871.html">Switch to hexadecimal</a>.</div>

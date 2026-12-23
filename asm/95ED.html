@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -100,6 +100,9 @@ Next: <a href="9635.html">9635</a>
 <div class="details">
 <div class="paragraph">
 Used by the routine at <a href="FDFD.html">AliasInterruptRedirect</a>.
+</div>
+<div class="paragraph">
+Plays the music, counts down the "Around The Clock" timer and reads the controls. This is called on every frame.
 </div>
 </div>
 </td>
@@ -133,14 +136,14 @@ Used by the routine at <a href="FDFD.html">AliasInterruptRedirect</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="95f3"></span>95F3</td>
-<td class="instruction">CALL <a href="CBF7.html">$CBF7</a></td>
-<td class="comment-1" rowspan="1">Call <a href="CBF7.html">CBF7</a>.</td>
+<td class="instruction">CALL <a href="CBF7.html">PlayMusic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="CBF7.html">PlayMusic</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="95f6"></span>95F6</td>
 <td class="instruction">LD A,($9B2B)</td>
-<td class="comment-1" rowspan="3">Jump to <a href="95ED.html#9626">GetControls</a> if *<a href="9B25.html#9b2b">9B2B</a> is not zero.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="95ED.html#9626">GetControls</a> if the "Around The Clock" timer isn't running.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -156,25 +159,24 @@ Used by the routine at <a href="FDFD.html">AliasInterruptRedirect</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="95fc"></span>95FC</td>
 <td class="instruction">LD HL,$9AB5</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9AB4.html#9ab5">9AB5</a>.</td>
+<td class="comment-1" rowspan="2">Decrease *<a href="9AB5.html">Timer_FrameCounter</a> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="95ff"></span>95FF</td>
 <td class="instruction">DEC (HL)</td>
-<td class="comment-1" rowspan="1">Decrease *<span class="register">HL</span> by one.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9600"></span>9600</td>
 <td class="instruction">JR NZ,<a href="95ED.html#9626">GetControls</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="95ED.html#9626">GetControls</a> if *<span class="register">HL</span> is not zero.</td>
+<td class="comment-1" rowspan="1">Jump to <a href="95ED.html#9626">GetControls</a> if a second hasn't passed yet.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="9602"></span>9602</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write 32 to *<a href="9AB5.html">Timer_FrameCounter</a> for the next second.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -190,7 +192,7 @@ Handle the units digit of <a href="A380.html#a38c">AroundTheClock_Timer</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9604"></span>9604</td>
 <td class="instruction">LD HL,$A38D</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A380.html#a38c">A38D</a> (2nd digit of <a href="A380.html#a38c">AroundTheClock_Timer</a>).</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="A380.html#a38c">A38D</a> (2nd digit of <a href="A380.html#a38c">AroundTheClock_Timer</a>).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,7 +256,7 @@ Handle the tens digit of <a href="A380.html#a38c">AroundTheClock_Timer</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="960f"></span>960F</td>
 <td class="instruction">LD HL,$A38C</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="A380.html#a38c">AroundTheClock_Timer</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="A380.html#a38c">AroundTheClock_Timer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -302,7 +304,7 @@ This signifies that the time is now up!
 <td class="asm-label"></td>
 <td class="address-1"><span id="9618"></span>9618</td>
 <td class="instruction">LD A,$01</td>
-<td class="comment-1" rowspan="2">Write 01 to *<a href="9B25.html#9b2a">9B2A</a>.</td>
+<td class="comment-1" rowspan="2">Write 01 to *<a href="9B2A.html">TimeUp_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -313,7 +315,7 @@ This signifies that the time is now up!
 <td class="asm-label"></td>
 <td class="address-1"><span id="961d"></span>961D</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="2">Write 00 to *<a href="9B25.html#9b2b">9B2B</a>.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="9B2B.html">TimerRunning_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -352,7 +354,7 @@ Print the "Around The Clock" timer.
 <td class="asm-label"></td>
 <td class="address-1"><span id="9629"></span>9629</td>
 <td class="instruction">LD ($F821),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="F821.html">ControlByte</a>.</td>
+<td class="comment-1" rowspan="1">Write the control byte to *<a href="F821.html">ControlByte</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -405,8 +407,8 @@ Next: <a href="9635.html">9635</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/38381.html">Switch to decimal</a>.</div>

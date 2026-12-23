@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,10 @@ Next: <a href="44548.html">44548</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="43822.html">Animation_OpponentThrowing</a>.
+Used by the routine at <a href="43822.html">OpponentTurn</a>.
+</div>
+<div class="paragraph">
+Shows which part of the board the opponent's dart landed in.
 </div>
 </div>
 </td>
@@ -108,25 +111,24 @@ Used by the routine at <a href="43822.html">Animation_OpponentThrowing</a>.
 <td class="asm-label">ReportOpponentScore</td>
 <td class="address-2"><span id="44380"></span>44380</td>
 <td class="instruction">LD HL,44405</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="44380.html#44405">44405</a>.</td>
+<td class="comment-1" rowspan="2">Fetch the type of score from the first character of <a href="44380.html#44405">Messaging_OpponentHit</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44383"></span>44383</td>
 <td class="instruction">LD A,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44384"></span>44384</td>
 <td class="instruction">PUSH AF</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">AF</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash it on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44385"></span>44385</td>
 <td class="instruction">LD (HL),32</td>
-<td class="comment-1" rowspan="1">Write 32 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Replace it with a space, so that it isn't printed along with the number.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -138,25 +140,19 @@ Used by the routine at <a href="43822.html">Animation_OpponentThrowing</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44390"></span>44390</td>
 <td class="instruction">DEFB 16,5</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-CYAN.</td>
+<td class="comment-1" rowspan="1">INK: CYAN.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44392"></span>44392</td>
 <td class="instruction">DEFB 17,0</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44394"></span>44394</td>
 <td class="instruction">DEFB 18,1</td>
-<td class="comment-1" rowspan="1">FLASH: ON.</td>
+<td class="comment-1" rowspan="1">BRIGHT: ON.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -177,7 +173,7 @@ BLACK.</td>
 <td class="comment-1" rowspan="1">PRINT AT: 23, 26.</td>
 </tr>
 <tr>
-<td class="asm-label"></td>
+<td class="asm-label">Messaging_OpponentHit</td>
 <td class="address-1"><span id="44405"></span>44405</td>
 <td class="instruction">DEFM "   "</td>
 <td class="comment-1" rowspan="1">"&#160;&#160;&#160;".</td>
@@ -192,19 +188,18 @@ BLACK.</td>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44409"></span>44409</td>
 <td class="instruction">POP AF</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">AF</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the type of score from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44410"></span>44410</td>
 <td class="instruction">LD C,20</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=20.</td>
+<td class="comment-1" rowspan="2">Set the print co-ordinates for the type in <span class="register">BC</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="44412"></span>44412</td>
 <td class="instruction">LD B,23</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=23.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -223,6 +218,9 @@ BLACK.</td>
 <span id="44418"></span>
 <div class="comments">
 <div class="paragraph">
+This entry point is used by the routine at <a href="44283.html">Print_OpponentTarget</a>.
+</div>
+<div class="paragraph">
 Now report the "type" of scoring.
 </div>
 </div>
@@ -232,7 +230,7 @@ Now report the "type" of scoring.
 <td class="asm-label">ReportOpponentScore_Type</td>
 <td class="address-2"><span id="44418"></span>44418</td>
 <td class="instruction">CP 83</td>
-<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44439">Report_Single</a> if <span class="register">A</span> is equal to 83.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44439">Report_Single</a> if it's "&#83;" for a single.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -243,7 +241,7 @@ Now report the "type" of scoring.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44422"></span>44422</td>
 <td class="instruction">CP 68</td>
-<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44461">Report_Double</a> if <span class="register">A</span> is equal to 68.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44461">Report_Double</a> if it's "&#68;" for a double.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -254,7 +252,7 @@ Now report the "type" of scoring.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44426"></span>44426</td>
 <td class="instruction">CP 84</td>
-<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44483">Report_Treble</a> if <span class="register">A</span> is equal to 84.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44483">Report_Treble</a> if it's "&#84;" for a treble.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -265,7 +263,7 @@ Now report the "type" of scoring.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44430"></span>44430</td>
 <td class="instruction">CP 77</td>
-<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44505">Report_MissedBoard</a> if <span class="register">A</span> is equal to 77.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44505">Report_MissedBoard</a> if it's "&#77;" for missing the board.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -276,7 +274,7 @@ Now report the "type" of scoring.
 <td class="asm-label"></td>
 <td class="address-1"><span id="44434"></span>44434</td>
 <td class="instruction">CP 66</td>
-<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44526">Report_Bullseye</a> if <span class="register">A</span> is equal to 66.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="44380.html#44526">Report_Bullseye</a> if it's "&#66;" for the bull.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -586,8 +584,8 @@ Next: <a href="44548.html">44548</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/AD5C.html">Switch to hexadecimal</a>.</div>

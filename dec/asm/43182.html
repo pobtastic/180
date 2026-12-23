@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -99,7 +99,7 @@ Next: <a href="43197.html">43197</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="37637.html">MainMenu_PrintDartPointer</a>, <a href="42772.html">DrawFloatingHand</a>, <a href="42810.html">42810</a>, <a href="43458.html">43458</a>, <a href="44654.html">44654</a>, <a href="46408.html">Print_MatchCard</a>, <a href="46914.html">Draw_OpponentPortrait</a>, <a href="46945.html">Draw_OpponentPubScene</a> and <a href="46970.html">CopyFloatingHandToDartboard</a>.
+Used by the routines at <a href="37637.html">MainMenu_PrintDartPointer</a>, <a href="42772.html">DrawFloatingHand</a>, <a href="42810.html">CopyDartToScreen</a>, <a href="43458.html">ClearScoreboard</a>, <a href="44654.html">Draw_ChalkDigit</a>, <a href="46408.html">Print_MatchCard</a>, <a href="46914.html">Draw_OpponentPortrait</a>, <a href="46945.html">Draw_OpponentPubScene</a> and <a href="46970.html">CopyDartBoardOverHand</a>.
 </div>
 </div>
 <table class="input">
@@ -163,7 +163,7 @@ Used by the routines at <a href="37637.html">MainMenu_PrintDartPointer</a>, <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="43189"></span>43189</td>
 <td class="instruction">LD L,A</td>
-<td class="comment-1" rowspan="1"><span class="register">L</span>=low byte of the screen buffer address.</td>
+<td class="comment-1" rowspan="1">Store the low byte of the screen buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -180,13 +180,13 @@ Used by the routines at <a href="37637.html">MainMenu_PrintDartPointer</a>, <a h
 <td class="asm-label"></td>
 <td class="address-1"><span id="43193"></span>43193</td>
 <td class="instruction">OR %01000000</td>
-<td class="comment-1" rowspan="1">Add the screen buffer memory base address (16384).</td>
+<td class="comment-1" rowspan="1">Add the high byte of 16384 (screen buffer).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="43195"></span>43195</td>
 <td class="instruction">LD H,A</td>
-<td class="comment-1" rowspan="1"><span class="register">H</span>=high byte of the screen buffer address.</td>
+<td class="comment-1" rowspan="1">Store the high byte of the screen buffer address.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -207,8 +207,8 @@ Next: <a href="43197.html">43197</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A8AE.html">Switch to hexadecimal</a>.</div>

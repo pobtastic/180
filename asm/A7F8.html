@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="A835.html">A835</a>
 </td>
 </tr>
 </table>
-<div class="description">A7F8: Routine at A7F8</div>
+<div class="description">A7F8: Remove All Darts</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,187 +101,216 @@ Next: <a href="A835.html">A835</a>
 <div class="paragraph">
 Used by the routines at <a href="A0D6.html">Handler_Bust</a> and <a href="A15C.html">Messaging_YouWin</a>.
 </div>
+<div class="paragraph">
+Takes all three darts out of the copy of the board at <a href="6000.html">Graphics_DartBoard</a>. The last dart comes out first, in case any of them overlap.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">RemoveAllDarts</td>
 <td class="address-2"><span id="a7f8"></span>A7F8</td>
 <td class="instruction">LD HL,$9CE9</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9CE9.html">9CE9</a>.</td>
+<td class="comment-1" rowspan="5">Fetch the co-ordinates of the third dart from <a href="9CE9.html">DartThree_BoardBackup</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a7fb"></span>A7FB</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a7fc"></span>A7FC</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a7fd"></span>A7FD</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a7fe"></span>A7FE</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a7ff"></span>A7FF</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">D</span> by two.</td>
+<td class="comment-1" rowspan="2">Only the lower three rows of the dart's area were saved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a800"></span>A800</td>
 <td class="instruction">INC D</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a801"></span>A801</td>
-<td class="instruction">CALL <a href="A4D4.html">$A4D4</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A4D4.html">A4D4</a>.</td>
+<td class="instruction">CALL <a href="A4D4.html">RestoreBoard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A4D4.html">RestoreBoard</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a804"></span>A804</td>
 <td class="instruction">LD HL,$9C9F</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9C9F.html">9C9F</a>.</td>
+<td class="comment-1" rowspan="5">Fetch the co-ordinates of the second dart from <a href="9C9F.html">DartTwo_BoardBackup</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a807"></span>A807</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a808"></span>A808</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a809"></span>A809</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a80a"></span>A80A</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a80b"></span>A80B</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">D</span> by two.</td>
+<td class="comment-1" rowspan="2">Only the lower three rows of the dart's area were saved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a80c"></span>A80C</td>
 <td class="instruction">INC D</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a80d"></span>A80D</td>
-<td class="instruction">CALL <a href="A4D4.html">$A4D4</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A4D4.html">A4D4</a>.</td>
+<td class="instruction">CALL <a href="A4D4.html">RestoreBoard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A4D4.html">RestoreBoard</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a810"></span>A810</td>
 <td class="instruction">LD HL,$9C55</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9C55.html">9C55</a>.</td>
+<td class="comment-1" rowspan="5">Fetch the co-ordinates of the first dart from <a href="9C55.html">DartOne_BoardBackup</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a813"></span>A813</td>
 <td class="instruction">LD E,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">E</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a814"></span>A814</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a815"></span>A815</td>
 <td class="instruction">LD D,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">D</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a816"></span>A816</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a817"></span>A817</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="2">Increment <span class="register">D</span> by two.</td>
+<td class="comment-1" rowspan="2">Only the lower three rows of the dart's area were saved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a818"></span>A818</td>
 <td class="instruction">INC D</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a819"></span>A819</td>
-<td class="instruction">CALL <a href="A4D4.html">$A4D4</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A4D4.html">A4D4</a>.</td>
+<td class="instruction">CALL <a href="A4D4.html">RestoreBoard</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A4D4.html">RestoreBoard</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a81c"></span>
+<div class="comments">
+<div class="paragraph">
+Move the darts off the screen, so that they're ignored if this is called again before they have been thrown.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a81c"></span>A81C</td>
 <td class="instruction">LD HL,$9C55</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9C55.html">9C55</a>.</td>
+<td class="comment-1" rowspan="4">Write 32 to both co-ordinates of the first dart (<a href="9C55.html">DartOne_BoardBackup</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a81f"></span>A81F</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a821"></span>A821</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a822"></span>A822</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a824"></span>A824</td>
 <td class="instruction">LD HL,$9C9F</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9C9F.html">9C9F</a>.</td>
+<td class="comment-1" rowspan="4">Write 32 to both co-ordinates of the second dart (<a href="9C9F.html">DartTwo_BoardBackup</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a827"></span>A827</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a829"></span>A829</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a82a"></span>A82A</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a82c"></span>A82C</td>
 <td class="instruction">LD HL,$9CE9</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="9CE9.html">9CE9</a>.</td>
+<td class="comment-1" rowspan="4">Write 32 to both co-ordinates of the third dart (<a href="9CE9.html">DartThree_BoardBackup</a>).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a82f"></span>A82F</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a831"></span>A831</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a832"></span>A832</td>
 <td class="instruction">LD (HL),$32</td>
-<td class="comment-1" rowspan="1">Write "&#50;" to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a834"></span>A834</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -299,8 +328,8 @@ Next: <a href="A835.html">A835</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/43000.html">Switch to decimal</a>.</div>

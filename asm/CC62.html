@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,59 +93,58 @@ Next: <a href="CC84.html">CC84</a>
 </td>
 </tr>
 </table>
-<div class="description">CC62: Initialise AY Sound</div>
+<div class="description">CC62: Silence Music</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="9D42.html">9D42</a>, <a href="AADC.html">AADC</a> and <a href="CB12.html">CB12</a>.
+Used by the routines at <a href="9D42.html">PlayTurn</a>, <a href="AADC.html">StartLeg</a> and <a href="CB12.html">Music_JumpTable</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_AYSound</td>
+<td class="asm-label">SilenceMusic</td>
 <td class="address-2"><span id="cc62"></span>CC62</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="2">Write 00 to *<a href="D009.html">MusicPlaying_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc63"></span>CC63</td>
 <td class="instruction">LD ($D009),A</td>
-<td class="comment-1" rowspan="1">Write <span class="register">A</span> to *<a href="D009.html">D009</a>.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
 <span id="cc66"></span>
 <div class="comments">
 <div class="paragraph">
-This entry point is used by the routine at <a href="CC84.html">CC84</a>.
+This entry point is used by the routine at <a href="CC94.html">MusicCommand_Stop</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_AYSound_0</td>
+<td class="asm-label">SilenceMusic_ClearRegisters</td>
 <td class="address-2"><span id="cc66"></span>CC66</td>
 <td class="instruction">LD C,$FD</td>
-<td class="comment-1" rowspan="1">Set the port number for the AY sound in <span class="register">C</span> (FD).</td>
+<td class="comment-1" rowspan="1">Set the low byte of the AY port numbers in <span class="register">C</span> (FD).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc68"></span>CC68</td>
 <td class="instruction">LD DE,$0D00</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0D00.</td>
+<td class="comment-1" rowspan="1">Start from register 0D in <span class="register">D</span>, with a value of 00 in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc6b"></span>CC6B</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>-=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">This has no effect, as <span class="register">A</span> isn't used again.</td>
 </tr>
 <tr>
-<td class="asm-label">Initialise_AYSound_1</td>
+<td class="asm-label">SilenceMusic_ClearRegisters_Loop</td>
 <td class="address-2"><span id="cc6c"></span>CC6C</td>
 <td class="instruction">LD B,$FF</td>
 <td class="comment-1" rowspan="1">Select the register port.</td>
@@ -172,13 +171,13 @@ This entry point is used by the routine at <a href="CC84.html">CC84</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc74"></span>CC74</td>
 <td class="instruction">DEC D</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move on to the next register.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc75"></span>CC75</td>
-<td class="instruction">JP P,<a href="CC62.html#cc6c">Initialise_AYSound_1</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="CC62.html#cc6c">Initialise_AYSound_1</a> if <span class="register">D</span> is greater than or equal to 00.</td>
+<td class="instruction">JP P,<a href="CC62.html#cc6c">SilenceMusic_ClearRegisters_Loop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="CC62.html#cc6c">SilenceMusic_ClearRegisters_Loop</a> until all of the registers have been cleared.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -194,13 +193,13 @@ Set mixer control.
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc78"></span>CC78</td>
 <td class="instruction">LD DE,$073F</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=073F.</td>
+<td class="comment-1" rowspan="1">Set the mixer register number (07) in <span class="register">D</span> and its value (3F, everything off) in <span class="register">E</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="cc7b"></span>CC7B</td>
 <td class="instruction">LD B,$FF</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=FF.</td>
+<td class="comment-1" rowspan="1">Set the select port in <span class="register">B</span> (FF).</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -239,8 +238,8 @@ Next: <a href="CC84.html">CC84</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/52322.html">Switch to decimal</a>.</div>

@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Graphics</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Graphics" />
+<meta property="og:description" content="180: Graphics. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/graphics/graphics.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/graphics/graphics.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Graphics",
+"name": "180: Graphics",
+"description": "180: Graphics. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/graphics/graphics.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Graphics"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/graphics/graphics.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Graphics">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Graphics</td>
+</tr>
+</table>
+<ul class="contents">
+<li><a href="#dart-board">Dart Board</a></li>
+<li><a href="#pub-scene">Pub Scene</a></li>
+<li><a href="#hand">Hand</a></li>
+<li><a href="#hand-no-dart">Hand (No Dart)</a></li>
+<li><a href="#thrown-dart">Thrown Dart</a></li>
+<li><a href="#dart-pointer">Dart Pointer</a></li>
+<li><a href="#throwing">Throwing</a></li>
+<li><a href="#dart">Dart</a></li>
+<li><a href="#bar-maid">Bar Maid</a></li>
+<li><a href="#pint">Pint</a></li>
+<li><a href="#dog">Dog</a></li>
+<li><a href="#font">Font</a></li>
+</ul>
+<div><span id="dart-board"></span></div>
+<div class="box box-1">
+<div class="box-title">Dart Board</div>
+<div class="paragraph">
+The play area at <a href="../asm/6000.html">Graphics_DartBoard</a>, with the scoreboard on the left.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="dart-board" src="../images/scr/dart-board.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="pub-scene"></span></div>
+<div class="box box-2">
+<div class="box-title">Pub Scene</div>
+<div class="paragraph">
+The pub at <a href="../asm/DD00.html">Graphics_PubScene</a>, which is shown while the opponent is throwing. See
+<a href="opponents.html">opponents</a> for the pictures of each player.
+</div>
+<div class="paragraph">
+<table class="">
+<tr>
+<td class="" colspan="1" rowspan="1"><img alt="pub-scene" src="../images/scr/pub-scene.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="hand"></span></div>
+<div class="box box-1">
+<div class="box-title">Hand</div>
+<div class="paragraph">
+The four frames at <a href="../asm/7D00.html">Graphics_Hand</a>, and the animation played by <a href="../asm/9D42.html">PlayTurn</a> while the player
+is aiming. The second row shows the masks at <a href="../asm/8320.html">Graphics_HandMask</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-1" src="../images/udgs/hand-frame-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-2" src="../images/udgs/hand-frame-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-3" src="../images/udgs/hand-frame-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-4" src="../images/udgs/hand-frame-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-animated" src="../images/udgs/hand-animated.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-mask-1" src="../images/udgs/hand-frame-mask-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-mask-2" src="../images/udgs/hand-frame-mask-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-mask-3" src="../images/udgs/hand-frame-mask-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-frame-mask-4" src="../images/udgs/hand-frame-mask-4.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="hand-no-dart"></span></div>
+<div class="box box-2">
+<div class="box-title">Hand (No Dart)</div>
+<div class="paragraph">
+The hand at <a href="../asm/8940.html">Graphics_HandNoDart</a> after it has let go of the dart, and its mask.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-empty" src="../images/udgs/hand-empty.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="hand-empty-mask" src="../images/udgs/hand-empty-mask.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="thrown-dart"></span></div>
+<div class="box box-1">
+<div class="box-title">Thrown Dart</div>
+<div class="paragraph">
+The three frames at <a href="../asm/8C50.html">Graphics_ThrownDart</a>, which <a href="../asm/9D42.html">PlayTurn</a> shows as the player's dart flies
+towards the board. The second row shows the masks.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="thrown-dart-1" src="../images/udgs/thrown-dart-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="thrown-dart-2" src="../images/udgs/thrown-dart-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="thrown-dart-3" src="../images/udgs/thrown-dart-3.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="mask-thrown-dart-1" src="../images/udgs/mask-thrown-dart-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mask-thrown-dart-2" src="../images/udgs/mask-thrown-dart-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="mask-thrown-dart-3" src="../images/udgs/mask-thrown-dart-3.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="dart-pointer"></span></div>
+<div class="box box-2">
+<div class="box-title">Dart Pointer</div>
+<div class="paragraph">
+The dart at <a href="../asm/AF73.html">Graphics_DartPointer</a>, which points at the current choice on the main menu.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="dart-pointer" src="../images/udgs/dart-pointer.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="throwing"></span></div>
+<div class="box box-1">
+<div class="box-title">Throwing</div>
+<div class="paragraph">
+The three frames at <a href="../asm/C644.html">Graphics_Throwing</a>, and the animation played by <a href="../asm/B7E1.html">Animation_ThrowingDart</a> while the
+opponent is aiming.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="throwing-1" src="../images/udgs/throwing-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="throwing-2" src="../images/udgs/throwing-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="throwing-3" src="../images/udgs/throwing-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="throwing" src="../images/udgs/throwing.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="dart"></span></div>
+<div class="box box-2">
+<div class="box-title">Dart</div>
+<div class="paragraph">
+The dart at <a href="../asm/C71C.html">Graphics_Dart</a>, which <a href="../asm/B92F.html">Print_Dart_Frame</a> moves across the pub.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="dart" src="../images/udgs/dart.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="bar-maid"></span></div>
+<div class="box box-1">
+<div class="box-title">Bar Maid</div>
+<div class="paragraph">
+The three frames at <a href="../asm/C724.html">Graphics_BarMaid</a>, and the animation played by <a href="../asm/B83D.html">Animation_BarMaid</a> when she serves
+a drink.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="bar-maid-1" src="../images/udgs/bar-maid-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bar-maid-2" src="../images/udgs/bar-maid-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bar-maid-3" src="../images/udgs/bar-maid-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="bar-maid-serving" src="../images/udgs/bar-maid-serving.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="pint"></span></div>
+<div class="box box-2">
+<div class="box-title">Pint</div>
+<div class="paragraph">
+The pint at <a href="../asm/CA54.html">Graphics_Pint</a>, which slides along the bar to the opponent.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="pint" src="../images/udgs/pint.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="dog"></span></div>
+<div class="box box-1">
+<div class="box-title">Dog</div>
+<div class="paragraph">
+The five frames at <a href="../asm/C844.html">Graphics_Dog</a>, and the animations played by <a href="../asm/B871.html">Animation_Dog</a>. The dog walks
+to the bar in the first row, and cocks its leg against it in the second.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-1" src="../images/udgs/dog-1.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-2" src="../images/udgs/dog-2.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-walking" src="../images/udgs/dog-walking.png" /></td>
+</tr>
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-3" src="../images/udgs/dog-3.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-4" src="../images/udgs/dog-4.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-5" src="../images/udgs/dog-5.png" /></td>
+<td class="centre" colspan="1" rowspan="1"><img alt="dog-cocking-leg" src="../images/udgs/dog-cocking-leg.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<div><span id="font"></span></div>
+<div class="box box-2">
+<div class="box-title">Font</div>
+<div class="paragraph">
+The digits, letters and symbols from the font at <a href="../asm/8D75.html">Font</a>.
+</div>
+<div class="paragraph">
+<table class="default">
+<tr>
+<td class="centre" colspan="1" rowspan="1"><img alt="font" src="../images/udgs/font.png" /></td>
+</tr>
+</table>
+</div>
+</div>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/graphics/graphics.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

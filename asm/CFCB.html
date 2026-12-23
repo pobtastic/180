@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Game status buffer entry at CFCB</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Game status buffer entry at CFCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at CFCB" />
+<meta property="og:description" content="180: Game status buffer entry at CFCB. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CFCB.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/CFCB.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Game status buffer entry at CFCB",
+"name": "180: Game status buffer entry at CFCB",
+"description": "180: Game status buffer entry at CFCB. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/CFCB.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Game status buffer entry at CFCB"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CFCB.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-g">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Game status buffer</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF0B.html">CF0B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cfcb">Map</a></td>
+<td class="next">
+Next: <a href="D009.html">D009</a>
+</td>
+</tr>
+</table>
+<div class="description">CFCB: Table: Arpeggios</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The distance from each byte to the start of its arpeggio.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Table_Arpeggios</td>
+<td class="address-1"><span id="cfcb"></span>CFCB</td>
+<td class="instruction">DEFB $0D</td>
+<td class="comment-1" rowspan="1">C0: <a href="CFCB.html#cfd8">CFD8</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfcc"></span>CFCC</td>
+<td class="instruction">DEFB $10</td>
+<td class="comment-1" rowspan="1">C1: <a href="CFCB.html#cfdc">CFDC</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfcd"></span>CFCD</td>
+<td class="instruction">DEFB $13</td>
+<td class="comment-1" rowspan="1">C2: <a href="CFCB.html#cfe0">CFE0</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfce"></span>CFCE</td>
+<td class="instruction">DEFB $17</td>
+<td class="comment-1" rowspan="1">C3: <a href="CFCB.html#cfe5">CFE5</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfcf"></span>CFCF</td>
+<td class="instruction">DEFB $1B</td>
+<td class="comment-1" rowspan="1">C4: <a href="CFCB.html#cfea">CFEA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd0"></span>CFD0</td>
+<td class="instruction">DEFB $1E</td>
+<td class="comment-1" rowspan="1">C5: <a href="CFCB.html#cfee">CFEE</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd1"></span>CFD1</td>
+<td class="instruction">DEFB $21</td>
+<td class="comment-1" rowspan="1">C6: <a href="CFCB.html#cff2">CFF2</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd2"></span>CFD2</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">C7: <a href="CFCB.html#cff6">CFF6</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd3"></span>CFD3</td>
+<td class="instruction">DEFB $27</td>
+<td class="comment-1" rowspan="1">C8: <a href="CFCB.html#cffa">CFFA</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd4"></span>CFD4</td>
+<td class="instruction">DEFB $29</td>
+<td class="comment-1" rowspan="1">C9: <a href="CFCB.html#cffd">CFFD</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd5"></span>CFD5</td>
+<td class="instruction">DEFB $2B</td>
+<td class="comment-1" rowspan="1">CA: <a href="CFCB.html#d000">D000</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd6"></span>CFD6</td>
+<td class="instruction">DEFB $2D</td>
+<td class="comment-1" rowspan="1">CB: <a href="CFCB.html#d003">D003</a>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd7"></span>CFD7</td>
+<td class="instruction">DEFB $2F</td>
+<td class="comment-1" rowspan="1">CC: <a href="CFCB.html#d006">D006</a>.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="cfd8"></span>
+<div class="comments">
+<div class="paragraph">
+The arpeggios are lists of amounts to add to the note, and end with 87.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfd8"></span>CFD8</td>
+<td class="instruction">DEFB $00,$03,$07,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfdc"></span>CFDC</td>
+<td class="instruction">DEFB $00,$04,$07,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfe0"></span>CFE0</td>
+<td class="instruction">DEFB $00,$03,$07,$0C,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfe5"></span>CFE5</td>
+<td class="instruction">DEFB $00,$04,$07,$0C,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfea"></span>CFEA</td>
+<td class="instruction">DEFB $07,$0C,$0F,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cfee"></span>CFEE</td>
+<td class="instruction">DEFB $07,$0C,$10,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cff2"></span>CFF2</td>
+<td class="instruction">DEFB $03,$07,$0C,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cff6"></span>CFF6</td>
+<td class="instruction">DEFB $04,$07,$0C,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cffa"></span>CFFA</td>
+<td class="instruction">DEFB $00,$0C,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cffd"></span>CFFD</td>
+<td class="instruction">DEFB $00,$04,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d000"></span>D000</td>
+<td class="instruction">DEFB $00,$03,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d003"></span>D003</td>
+<td class="instruction">DEFB $00,$05,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d006"></span>D006</td>
+<td class="instruction">DEFB $00,$07,$87</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CF0B.html">CF0B</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cfcb">Map</a></td>
+<td class="next">
+Next: <a href="D009.html">D009</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/53195.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

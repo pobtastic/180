@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,115 +93,145 @@ Next: <a href="42868.html">42868</a>
 </td>
 </tr>
 </table>
-<div class="description">42810: Routine at A73A</div>
+<div class="description">42810: Copy Dart To Screen</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="42129.html">42129</a>.
+Used by the routine at <a href="42129.html">Handler_DartInFlight</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">CopyDartToScreen</td>
 <td class="address-2"><span id="42810"></span>42810</td>
 <td class="instruction">LD DE,(39621)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="39621.html">39621</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the dart co-ordinates from *<a href="39621.html">Dart_Column</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42814"></span>42814</td>
 <td class="instruction">LD HL,30720</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="30720.html">30720</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="30720.html">Buffer_Background</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42817"></span>42817</td>
 <td class="instruction">LD B,5</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=5.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the five rows.</td>
 </tr>
 <tr>
+<td class="asm-label">CopyDartToScreen_Loop</td>
 <td class="address-2"><span id="42819"></span>42819</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">BC</span>, <span class="register">HL</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the row counter, buffer pointer and co-ordinates on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42820"></span>42820</td>
 <td class="instruction">PUSH HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42821"></span>42821</td>
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42822"></span>42822</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42810.html#42834">CopyDartToScreen_NextRow</a> if this row is above the top of the screen. This never happens, as nothing is lower than 0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42823"></span>42823</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42810.html#42834">42834</a> if <span class="register">A</span> is less than 0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42825"></span>42825</td>
-<td class="instruction">JR C,<a href="42810.html#42834">42834</a></td>
+<td class="instruction">JR C,<a href="42810.html#42834">CopyDartToScreen_NextRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42827"></span>42827</td>
 <td class="instruction">CP 24</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42810.html#42834">42834</a> if <span class="register">A</span> is greater than or equal to 24.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42810.html#42834">CopyDartToScreen_NextRow</a> if this row is off the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42829"></span>42829</td>
-<td class="instruction">JR NC,<a href="42810.html#42834">42834</a></td>
+<td class="instruction">JR NC,<a href="42810.html#42834">CopyDartToScreen_NextRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42831"></span>42831</td>
-<td class="instruction">CALL <a href="42810.html#42845">42845</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42810.html#42845">42845</a>.</td>
+<td class="instruction">CALL <a href="42810.html#42845">CopyDartToScreen_Row</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42810.html#42845">CopyDartToScreen_Row</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">CopyDartToScreen_NextRow</td>
 <td class="address-2"><span id="42834"></span>42834</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the co-ordinates and buffer pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42835"></span>42835</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42836"></span>42836</td>
 <td class="instruction">LD BC,24</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0024.</td>
+<td class="comment-1" rowspan="2">Move the buffer pointer on by one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42839"></span>42839</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42840"></span>42840</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42841"></span>42841</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42842"></span>42842</td>
-<td class="instruction">DJNZ <a href="42810.html#42819">42819</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="42810.html#42819">42819</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="42810.html#42819">CopyDartToScreen_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="42810.html#42819">CopyDartToScreen_Loop</a> until the dart has been drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42844"></span>42844</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="42845"></span>
+<div class="comments">
+<div class="paragraph">
+Draw a single row of the dart.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">CopyDartToScreen_Row</td>
 <td class="address-2"><span id="42845"></span>42845</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the buffer pointer on the stack.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -214,75 +244,88 @@ On return from <a href="43182.html">CalculateScreenBuffer</a> <span class="regis
 </td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42846"></span>42846</td>
 <td class="instruction">CALL <a href="43182.html">CalculateScreenBuffer</a></td>
 <td class="comment-1" rowspan="1">Call <a href="43182.html">CalculateScreenBuffer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42849"></span>42849</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the screen buffer pointer to <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42850"></span>42850</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the buffer pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42851"></span>42851</td>
 <td class="instruction">DEC E</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">E</span> by one.</td>
+<td class="comment-1" rowspan="1">The dart is drawn one column to the left of its co-ordinates.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42852"></span>42852</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 pixel lines.</td>
 </tr>
 <tr>
+<td class="asm-label">CopyDartToScreen_LineLoop</td>
 <td class="address-2"><span id="42854"></span>42854</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the line counter and screen buffer pointer on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42855"></span>42855</td>
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42856"></span>42856</td>
 <td class="instruction">LDI</td>
-<td class="comment-1" rowspan="1">LDI.</td>
+<td class="comment-1" rowspan="3">Copy three bytes to the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42858"></span>42858</td>
 <td class="instruction">LDI</td>
-<td class="comment-1" rowspan="1">LDI.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42860"></span>42860</td>
 <td class="instruction">LDI</td>
-<td class="comment-1" rowspan="1">LDI.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42862"></span>42862</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the screen buffer pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42863"></span>42863</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42864"></span>42864</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the line counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42865"></span>42865</td>
-<td class="instruction">DJNZ <a href="42810.html#42854">42854</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="42810.html#42854">42854</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="42810.html#42854">CopyDartToScreen_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="42810.html#42854">CopyDartToScreen_LineLoop</a> until the row has been drawn.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42867"></span>42867</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -300,8 +343,8 @@ Next: <a href="42868.html">42868</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A73A.html">Switch to hexadecimal</a>.</div>

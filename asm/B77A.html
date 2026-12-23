@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,34 +93,37 @@ Next: <a href="B7A0.html">B7A0</a>
 </td>
 </tr>
 </table>
-<div class="description">B77A: Copy Floating Hand To Dartboard</div>
+<div class="description">B77A: Copy Dart Board Over Hand</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="9D42.html">9D42</a>.
+Used by the routine at <a href="9D42.html">PlayTurn</a>.
+</div>
+<div class="paragraph">
+Takes the hand off the screen, by copying the dart board from behind it.
 </div>
 </div>
 </td>
 </tr>
 <tr>
-<td class="asm-label">CopyFloatingHandToDartboard</td>
+<td class="asm-label">CopyDartBoardOverHand</td>
 <td class="address-2"><span id="b77a"></span>B77A</td>
 <td class="instruction">LD DE,($9AC3)</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=*<a href="9AC3.html">FloatingHandCoordinates</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the hand co-ordinates from *<a href="9AC3.html">FloatingHand_Column</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b77e"></span>B77E</td>
 <td class="instruction">LD B,$08</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=08.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 08 rows.</td>
 </tr>
 <tr>
-<td class="asm-label">CopyFloatingHandToDartboard_0</td>
+<td class="asm-label">CopyDartBoardOverHand_Loop</td>
 <td class="address-2"><span id="b780"></span>B780</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="3">Jump to <a href="B77A.html#b79c">CopyFloatingHandToDartboard_1</a> if <span class="register">D</span> is less than 00.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="B77A.html#b79c">CopyDartBoardOverHand_NextRow</a> if this row is above the top of the screen. This never happens, as nothing is lower than 00.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -130,24 +133,24 @@ Used by the routine at <a href="9D42.html">9D42</a>.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b783"></span>B783</td>
-<td class="instruction">JR C,<a href="B77A.html#b79c">CopyFloatingHandToDartboard_1</a></td>
+<td class="instruction">JR C,<a href="B77A.html#b79c">CopyDartBoardOverHand_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b785"></span>B785</td>
 <td class="instruction">CP $18</td>
-<td class="comment-1" rowspan="2">Jump to <a href="B77A.html#b79c">CopyFloatingHandToDartboard_1</a> if <span class="register">D</span> is greater than or equal to 18.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="B77A.html#b79c">CopyDartBoardOverHand_NextRow</a> if this row is below the bottom of the screen.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b787"></span>B787</td>
-<td class="instruction">JR NC,<a href="B77A.html#b79c">CopyFloatingHandToDartboard_1</a></td>
+<td class="instruction">JR NC,<a href="B77A.html#b79c">CopyDartBoardOverHand_NextRow</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b789"></span>B789</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">BC</span>, <span class="register">DE</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the row counter and two copies of the co-ordinates on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -163,13 +166,12 @@ Used by the routine at <a href="9D42.html">9D42</a>.
 <td class="asm-label"></td>
 <td class="address-1"><span id="b78c"></span>B78C</td>
 <td class="instruction">LD A,E</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">E</span>.</td>
+<td class="comment-1" rowspan="2">Keep the column in the shadow <span class="register">AF</span> register.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b78d"></span>B78D</td>
 <td class="instruction">EX AF,AF'</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">AF</span> register with the shadow <span class="register">AF</span> register.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -191,13 +193,13 @@ On return from <a href="A8AE.html">CalculateScreenBuffer</a> <span class="regist
 <td class="asm-label"></td>
 <td class="address-1"><span id="b791"></span>B791</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the co-ordinates from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b792"></span>B792</td>
 <td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the screen buffer pointer on the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -209,19 +211,19 @@ On return from <a href="A8AE.html">CalculateScreenBuffer</a> <span class="regist
 <td class="asm-label"></td>
 <td class="address-1"><span id="b796"></span>B796</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the screen buffer pointer from the stack into <span class="register">DE</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b797"></span>B797</td>
-<td class="instruction">CALL <a href="B7A0.html">$B7A0</a></td>
-<td class="comment-1" rowspan="1">Call <a href="B7A0.html">B7A0</a>.</td>
+<td class="instruction">CALL <a href="B7A0.html">CopyDartBoardRow</a></td>
+<td class="comment-1" rowspan="1">Call <a href="B7A0.html">CopyDartBoardRow</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b79a"></span>B79A</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the co-ordinates and row counter from the stack.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -229,16 +231,16 @@ On return from <a href="A8AE.html">CalculateScreenBuffer</a> <span class="regist
 <td class="instruction">POP BC</td>
 </tr>
 <tr>
-<td class="asm-label">CopyFloatingHandToDartboard_1</td>
+<td class="asm-label">CopyDartBoardOverHand_NextRow</td>
 <td class="address-2"><span id="b79c"></span>B79C</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="b79d"></span>B79D</td>
-<td class="instruction">DJNZ <a href="B77A.html#b780">CopyFloatingHandToDartboard_0</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="B77A.html#b780">CopyFloatingHandToDartboard_0</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="B77A.html#b780">CopyDartBoardOverHand_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="B77A.html#b780">CopyDartBoardOverHand_Loop</a> until the hand has gone.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -259,8 +261,8 @@ Next: <a href="B7A0.html">B7A0</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/46970.html">Switch to decimal</a>.</div>

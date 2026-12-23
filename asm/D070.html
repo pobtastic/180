@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Data at D070</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Data at D070. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Data at D070" />
+<meta property="og:description" content="180: Data at D070. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/D070.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/D070.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Data at D070",
+"name": "180: Data at D070",
+"description": "180: Data at D070. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/D070.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Data at D070"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/D070.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-b">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D016.html">D016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d070">Map</a></td>
+<td class="next">
+Next: <a href="D406.html">D406</a>
+</td>
+</tr>
+</table>
+<div class="description">D070: Music Patterns</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+<div class="paragraph">
+The notes and commands for each pattern. See <a href="CD4A.html">UpdateMusicPattern</a> for how they're read. The music is only heard on a 128K Spectrum, as it needs the AY sound chip.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d070"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel A.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-01.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-01.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">Music_Patterns</td>
+<td class="address-1"><span id="d070"></span>D070</td>
+<td class="instruction">DEFB $BD,$88,$02,$04,$82,$DF,$00,$51</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d078"></span>D078</td>
+<td class="instruction">DEFB $07,$8A,$E1,$18,$DF,$00,$03,$07</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d080"></span>D080</td>
+<td class="instruction">DEFB $8B,$E0,$89,$01,$00,$00,$DF,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d088"></span>D088</td>
+<td class="instruction">DEFB $61,$07,$8A,$E1,$13,$DF,$00,$02</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d090"></span>D090</td>
+<td class="instruction">DEFB $07,$8B,$E0,$89,$01,$00,$00,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d098"></span>D098</td>
+<td class="instruction">DEFB $00,$61,$07,$8A,$E1,$18,$DF,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0a0"></span>D0A0</td>
+<td class="instruction">DEFB $02,$07,$8B,$E0,$89,$01,$00,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0a8"></span>D0A8</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$13,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0b0"></span>D0B0</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0b8"></span>D0B8</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0c0"></span>D0C0</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0c8"></span>D0C8</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0d0"></span>D0D0</td>
+<td class="instruction">DEFB $13,$DF,$00,$02,$07,$8B,$E0,$89</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0d8"></span>D0D8</td>
+<td class="instruction">DEFB $01,$00,$00,$DF,$00,$61,$07,$8A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0e0"></span>D0E0</td>
+<td class="instruction">DEFB $E1,$18,$E0,$18,$24,$17,$23,$16</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0e8"></span>D0E8</td>
+<td class="instruction">DEFB $22,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d0ea"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel A.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-02.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-02.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0ea"></span>D0EA</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$15,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0f2"></span>D0F2</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d0fa"></span>D0FA</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$10</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d102"></span>D102</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d10a"></span>D10A</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d112"></span>D112</td>
+<td class="instruction">DEFB $15,$DF,$00,$02,$07,$8B,$E0,$89</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d11a"></span>D11A</td>
+<td class="instruction">DEFB $01,$00,$00,$DF,$00,$61,$07,$8A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d122"></span>D122</td>
+<td class="instruction">DEFB $E1,$10,$DF,$00,$02,$07,$8B,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d12a"></span>D12A</td>
+<td class="instruction">DEFB $89,$01,$00,$00,$DF,$00,$61,$07</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d132"></span>D132</td>
+<td class="instruction">DEFB $8A,$E1,$15,$DF,$00,$02,$07,$8B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d13a"></span>D13A</td>
+<td class="instruction">DEFB $E0,$89,$01,$00,$00,$DF,$00,$61</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d142"></span>D142</td>
+<td class="instruction">DEFB $07,$8A,$E1,$10,$DF,$00,$02,$07</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d14a"></span>D14A</td>
+<td class="instruction">DEFB $8B,$E0,$89,$01,$00,$00,$DF,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d152"></span>D152</td>
+<td class="instruction">DEFB $61,$07,$8A,$E1,$15,$E0,$15,$21</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d15a"></span>D15A</td>
+<td class="instruction">DEFB $16,$22,$17,$23,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d15f"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel A.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-03.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-03.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d15f"></span>D15F</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$13,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d167"></span>D167</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d16f"></span>D16F</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$0E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d177"></span>D177</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d17f"></span>D17F</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d187"></span>D187</td>
+<td class="instruction">DEFB $13,$E0,$13,$1F,$12,$1E,$10,$1C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d18f"></span>D18F</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$13,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d197"></span>D197</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d19f"></span>D19F</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$0E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1a7"></span>D1A7</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1af"></span>D1AF</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1b7"></span>D1B7</td>
+<td class="instruction">DEFB $13,$E0,$10,$1C,$11,$1D,$12,$1E</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1bf"></span>D1BF</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d1c0"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel A.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-04.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-04.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c0"></span>D1C0</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$11,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1c8"></span>D1C8</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d0"></span>D1D0</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1d8"></span>D1D8</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e0"></span>D1E0</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1e8"></span>D1E8</td>
+<td class="instruction">DEFB $11,$E0,$11,$1D,$10,$1C,$0E,$1A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f0"></span>D1F0</td>
+<td class="instruction">DEFB $DF,$00,$61,$07,$8A,$E1,$11,$DF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d1f8"></span>D1F8</td>
+<td class="instruction">DEFB $00,$02,$07,$8B,$E0,$89,$01,$00</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d200"></span>D200</td>
+<td class="instruction">DEFB $00,$DF,$00,$61,$07,$8A,$E1,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d208"></span>D208</td>
+<td class="instruction">DEFB $DF,$00,$02,$07,$8B,$E0,$89,$01</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d210"></span>D210</td>
+<td class="instruction">DEFB $00,$00,$DF,$00,$61,$07,$8A,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d218"></span>D218</td>
+<td class="instruction">DEFB $11,$E0,$0E,$1A,$0F,$1B,$10,$1C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d220"></span>D220</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d221"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel B.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-05.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-05.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d221"></span>D221</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$11</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d229"></span>D229</td>
+<td class="instruction">DEFB $07,$E1,$24,$E0,$C5,$24,$C5,$24</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d231"></span>D231</td>
+<td class="instruction">DEFB $E1,$C5,$24,$CC,$2B,$E1,$24,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d239"></span>D239</td>
+<td class="instruction">DEFB $C5,$24,$C5,$24,$E1,$C5,$24,$CC</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d241"></span>D241</td>
+<td class="instruction">DEFB $2B,$E1,$24,$E0,$C5,$24,$C5,$24</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d249"></span>D249</td>
+<td class="instruction">DEFB $E1,$C5,$24,$CC,$2B,$DF,$00,$51</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d251"></span>D251</td>
+<td class="instruction">DEFB $07,$E7,$C7,$30,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d256"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel B.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-06.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-06.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d256"></span>D256</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$11</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d25e"></span>D25E</td>
+<td class="instruction">DEFB $07,$E1,$21,$E0,$C5,$21,$C5,$21</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d266"></span>D266</td>
+<td class="instruction">DEFB $E1,$C5,$21,$C1,$2D,$E1,$21,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d26e"></span>D26E</td>
+<td class="instruction">DEFB $C5,$21,$C5,$21,$E1,$C5,$21,$C1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d276"></span>D276</td>
+<td class="instruction">DEFB $2D,$E1,$21,$E0,$C5,$21,$C5,$21</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d27e"></span>D27E</td>
+<td class="instruction">DEFB $E1,$C5,$21,$C1,$2D,$E7,$C7,$2D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d286"></span>D286</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d287"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel B.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-07.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-07.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d287"></span>D287</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$11</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d28f"></span>D28F</td>
+<td class="instruction">DEFB $07,$E1,$1F,$E0,$C5,$1F,$C5,$1F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d297"></span>D297</td>
+<td class="instruction">DEFB $E1,$C5,$1F,$C1,$2B,$E1,$1F,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d29f"></span>D29F</td>
+<td class="instruction">DEFB $C5</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a0"></span>D2A0</td>
+<td class="instruction">DEFB $1F,$C5,$1F,$E1,$C5,$1F,$C1,$2B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2a8"></span>D2A8</td>
+<td class="instruction">DEFB $E1,$1F,$E0,$C5,$1F,$C5,$1F,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b0"></span>D2B0</td>
+<td class="instruction">DEFB $C5,$1F,$C1,$2B,$E7,$C7,$2B,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2b8"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel B.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-08.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-08.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2b8"></span>D2B8</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$11</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c0"></span>D2C0</td>
+<td class="instruction">DEFB $07,$E1,$1D,$E0,$C5,$1D,$C5,$1D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2c8"></span>D2C8</td>
+<td class="instruction">DEFB $E1,$C5,$1D,$C1,$29,$E1,$1D,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d0"></span>D2D0</td>
+<td class="instruction">DEFB $C5,$1D,$C5,$1D,$E1,$C5,$1D,$C1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2d8"></span>D2D8</td>
+<td class="instruction">DEFB $29,$E1,$1D,$E0,$C5,$1D,$C5,$1D</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e0"></span>D2E0</td>
+<td class="instruction">DEFB $E1,$C5,$1D,$C1,$29,$E7,$C7,$29</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e8"></span>D2E8</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d2e9"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel C.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-09.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-09.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2e9"></span>D2E9</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$51</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f1"></span>D2F1</td>
+<td class="instruction">DEFB $07,$E0,$3C,$39,$37,$E1,$3C,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d2f9"></span>D2F9</td>
+<td class="instruction">DEFB $39,$E1,$37,$E0,$3C,$39,$37,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d301"></span>D301</td>
+<td class="instruction">DEFB $3C,$E0,$39,$E1,$37,$E0,$C8,$3C</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d309"></span>D309</td>
+<td class="instruction">DEFB $C8,$39,$C8,$37,$E1,$C8,$3C,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d311"></span>D311</td>
+<td class="instruction">DEFB $C8,$37,$E1,$C8,$34,$E7,$C8,$30</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d319"></span>D319</td>
+<td class="instruction">DEFB $87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d31a"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel C.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-10.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-10.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d31a"></span>D31A</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$51</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d322"></span>D322</td>
+<td class="instruction">DEFB $07,$E0,$31,$2F,$2D,$E1,$31,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d32a"></span>D32A</td>
+<td class="instruction">DEFB $2F,$E1,$2D,$E0,$31,$2F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d330"></span>D330</td>
+<td class="instruction">DEFB $2D,$E1,$31,$E0,$2F,$E1,$2D,$E0</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d338"></span>D338</td>
+<td class="instruction">DEFB $C8,$31,$C8,$2F,$C8,$2D,$E1,$C8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d340"></span>D340</td>
+<td class="instruction">DEFB $31,$E0,$C8,$2F,$E1,$C8,$31,$E7</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d348"></span>D348</td>
+<td class="instruction">DEFB $C8,$2D,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d34b"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel C.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-11.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-11.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d34b"></span>D34B</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$71</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d353"></span>D353</td>
+<td class="instruction">DEFB $05,$E5,$37,$E1,$36,$E5,$37,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d35b"></span>D35B</td>
+<td class="instruction">DEFB $36,$E0,$C8,$37,$C8,$36,$C8,$34</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d363"></span>D363</td>
+<td class="instruction">DEFB $E1,$C8,$37,$E0,$C8,$36,$E1,$C8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d36b"></span>D36B</td>
+<td class="instruction">DEFB $34,$E7,$C8,$32,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d370"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel C.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-12.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-12.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d370"></span>D370</td>
+<td class="instruction">DEFB $8A,$88,$02,$04,$82,$DF,$00,$71</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d378"></span>D378</td>
+<td class="instruction">DEFB $05,$E5,$35,$E1,$34,$E5,$35,$E1</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d380"></span>D380</td>
+<td class="instruction">DEFB $34,$E0,$C8,$35,$C8,$34,$C8,$32</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d388"></span>D388</td>
+<td class="instruction">DEFB $E1,$C8,$35,$E0,$C8,$34,$E1,$C8</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d390"></span>D390</td>
+<td class="instruction">DEFB $32,$E7,$C8,$30,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d395"></span>
+<div class="comments">
+<div class="paragraph">
+Main tune, channel C. This pattern is just a rest, so it's silent.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d395"></span>D395</td>
+<td class="instruction">DEFB $DF,$00,$F1,$01,$EF,$80,$80,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d39d"></span>
+<div class="comments">
+<div class="paragraph">
+Winning tune, channel A.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-14.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-14.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d39d"></span>D39D</td>
+<td class="instruction">DEFB $BD,$88,$02,$04,$82,$DF,$00,$41</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3a5"></span>D3A5</td>
+<td class="instruction">DEFB $05,$8A,$E1,$18,$18,$18,$18,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ad"></span>D3AD</td>
+<td class="instruction">DEFB $18,$18,$18,$1F,$1F,$1F,$1F,$1F</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3b5"></span>D3B5</td>
+<td class="instruction">DEFB $1F,$1F,$1F,$18,$18,$18,$18,$18</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3bd"></span>D3BD</td>
+<td class="instruction">DEFB $18,$18,$18,$DF,$00,$F1,$04,$EF</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c5"></span>D3C5</td>
+<td class="instruction">DEFB $18,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3c7"></span>
+<div class="comments">
+<div class="paragraph">
+Winning tune, channel B.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-15.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-15.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3c7"></span>D3C7</td>
+<td class="instruction">DEFB $88,$02,$04,$82,$DF,$00,$61,$05</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3cf"></span>D3CF</td>
+<td class="instruction">DEFB $8A,$E1,$24,$24,$EB,$24,$E1,$26</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3d7"></span>D3D7</td>
+<td class="instruction">DEFB $26,$EB,$26,$E1,$2B,$2B,$EB,$24</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3df"></span>D3DF</td>
+<td class="instruction">DEFB $DF,$00,$F1,$05,$EF,$24,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="d3e6"></span>
+<div class="comments">
+<div class="paragraph">
+Winning tune, channel C.
+</div>
+<div class="paragraph">
+<audio controls="" src="../audio/pattern-16.wav">
+<p>Your browser doesn't support HTML5 audio. Here is a <a href="../audio/pattern-16.wav">link to the audio</a> instead.</p>
+</audio>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3e6"></span>D3E6</td>
+<td class="instruction">DEFB $88,$02,$04,$82,$DF,$00,$61,$05</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3ee"></span>D3EE</td>
+<td class="instruction">DEFB $8A,$E1,$27,$27,$EB,$29,$E1,$2A</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3f6"></span>D3F6</td>
+<td class="instruction">DEFB $2A,$EB,$2B,$E1,$2F,$2F,$EB,$30</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="d3fe"></span>D3FE</td>
+<td class="instruction">DEFB $DF,$00,$F1,$05,$EF,$C3,$30,$87</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="D016.html">D016</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#d070">Map</a></td>
+<td class="next">
+Next: <a href="D406.html">D406</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/53360.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

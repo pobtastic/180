@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="43106.html">43106</a>
 </td>
 </tr>
 </table>
-<div class="description">43089: Routine at A851</div>
+<div class="description">43089: Initialise Dart</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,37 +101,47 @@ Next: <a href="43106.html">43106</a>
 <div class="paragraph">
 Used by the routine at <a href="40243.html">InitialiseNewGame</a>.
 </div>
+<div class="paragraph">
+The two pointers set here are always replaced before the dart is drawn. They point into the middle of the music data.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">InitialiseDart</td>
 <td class="address-2"><span id="43089"></span>43089</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="2">Write 0 to *<a href="39698.html">39698</a>.</td>
+<td class="comment-1" rowspan="2">Write 0 to *<a href="39698.html">Dart_FineY</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43090"></span>43090</td>
 <td class="instruction">LD (39698),A</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43093"></span>43093</td>
 <td class="instruction">LD HL,53920</td>
-<td class="comment-1" rowspan="2">Write <a href="53920.html">53920</a> to *<a href="39703.html">39703</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53360.html#53920">53920</a> to *<a href="39703.html">Dart_GraphicData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43096"></span>43096</td>
 <td class="instruction">LD (39703),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43099"></span>43099</td>
 <td class="instruction">LD HL,54064</td>
-<td class="comment-1" rowspan="2">Write <a href="54064.html">54064</a> to *<a href="39705.html">39705</a>.</td>
+<td class="comment-1" rowspan="2">Write <a href="53360.html#54064">54064</a> to *<a href="39705.html">Dart_MaskData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43102"></span>43102</td>
 <td class="instruction">LD (39705),HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="43105"></span>43105</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -149,8 +159,8 @@ Next: <a href="43106.html">43106</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A851.html">Switch to hexadecimal</a>.</div>

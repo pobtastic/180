@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -132,19 +132,19 @@ Start with the attribute byte copy to *<a href="63516.html">PrintAttributeBuffer
 <td class="asm-label"></td>
 <td class="address-1"><span id="38871"></span>38871</td>
 <td class="instruction">LD HL,(63516)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="63516.html">PrintAttributeBuffer_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="63516.html">PrintAttributeBuffer_Pointer</a> into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38874"></span>38874</td>
 <td class="instruction">LD A,(63518)</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=*<a href="63518.html">Print_AttributeVariable</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="63518.html">Print_AttributeVariable</a> into <span class="register">A</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38877"></span>38877</td>
 <td class="instruction">LD BC,767</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=767.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 767.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,19 +166,19 @@ Next copy 0 to *<a href="63531.html">PrintScreenBuffer_Pointer</a>, 6143 times.
 <td class="asm-label"></td>
 <td class="address-1"><span id="38883"></span>38883</td>
 <td class="instruction">LD HL,(63531)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="63531.html">PrintScreenBuffer_Pointer</a>.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="63531.html">PrintScreenBuffer_Pointer</a> into <span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38886"></span>38886</td>
 <td class="instruction">XOR A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=0.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">A</span> to 0.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38887"></span>38887</td>
 <td class="instruction">LD BC,6143</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=6143.</td>
+<td class="comment-1" rowspan="1">Set <span class="register">BC</span> to 6143.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -189,8 +189,8 @@ Next copy 0 to *<a href="63531.html">PrintScreenBuffer_Pointer</a>, 6143 times.
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="38893"></span>38893</td>
-<td class="instruction">JP <a href="39259.html#39264">ControlCode_FullReturn_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="39259.html#39264">ControlCode_FullReturn_2</a>.</td>
+<td class="instruction">JP <a href="39259.html#39264">ControlCode_ReturnRestoringDE</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39259.html#39264">ControlCode_ReturnRestoringDE</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -205,8 +205,8 @@ Next: <a href="38896.html">38896</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/97D5.html">Switch to hexadecimal</a>.</div>

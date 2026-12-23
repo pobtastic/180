@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -114,25 +114,19 @@ Used by the routines at <a href="A0D6.html">Handler_Bust</a> and <a href="AA9B.h
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaab"></span>AAAB</td>
 <td class="instruction">DEFB $10,$07</td>
-<td class="comment-1" rowspan="1">INK: 
-
-
-WHITE.</td>
+<td class="comment-1" rowspan="1">INK: WHITE.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaad"></span>AAAD</td>
 <td class="instruction">DEFB $11,$00</td>
-<td class="comment-1" rowspan="1">PAPER: 
-
-
-BLACK.</td>
+<td class="comment-1" rowspan="1">PAPER: BLACK.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaaf"></span>AAAF</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1"><a href="97D5.html">CLEAR SCREEN</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -166,23 +160,25 @@ Flip the current player ID.
 <td class="asm-label"></td>
 <td class="address-1"><span id="aaba"></span>AABA</td>
 <td class="instruction">LD A,($9AB8)</td>
-<td class="comment-1" rowspan="3">Toggle *<a href="9AB8.html">ActivePlayer</a> to switch from 1UP to 2UP/ 2UP to 1UP.</td>
+<td class="comment-1" rowspan="1">Fetch *<a href="9AB8.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aabd"></span>AABD</td>
-<td class="instruction">XOR $01</td>
+<td class="instruction">XOR %00000001</td>
+<td class="comment-1" rowspan="1">Switch from one player to the other.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aabf"></span>AABF</td>
 <td class="instruction">LD ($9AB8),A</td>
+<td class="comment-1" rowspan="1">Write the new player to *<a href="9AB8.html">ActivePlayer</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="aac2"></span>AAC2</td>
-<td class="instruction">JR Z,<a href="AAA8.html#aad0">Print_1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="AAA8.html#aad0">Print_1</a> if the current player is 1UP.</td>
+<td class="instruction">JR Z,<a href="AAA8.html#aad0">Print_PlayerOne_ID</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="AAA8.html#aad0">Print_PlayerOne_ID</a> if the current player is 1UP.</td>
 </tr>
 <tr>
 <td class="routine-comment" colspan="5">
@@ -241,7 +237,7 @@ Print "1" (For Player 1).
 </td>
 </tr>
 <tr>
-<td class="asm-label">Print_1</td>
+<td class="asm-label">Print_PlayerOne_ID</td>
 <td class="address-2"><span id="aad0"></span>AAD0</td>
 <td class="instruction">CALL <a href="964C.html">PrintString_Loop</a></td>
 <td class="comment-1" rowspan="1">Call <a href="964C.html">PrintString_Loop</a>.</td>
@@ -289,8 +285,8 @@ Next: <a href="AADC.html">AADC</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/43688.html">Switch to decimal</a>.</div>

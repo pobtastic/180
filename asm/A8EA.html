@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -99,7 +99,7 @@ Next: <a href="A8F8.html">A8F8</a>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="9D42.html">9D42</a> and <a href="B7E1.html">Animation_ThrowingDart</a>.
+Used by the routines at <a href="9D42.html">PlayTurn</a> and <a href="B7E1.html">Animation_ThrowingDart</a>.
 </div>
 </div>
 </td>
@@ -120,13 +120,13 @@ Used by the routines at <a href="9D42.html">9D42</a> and <a href="B7E1.html">Ani
 <td class="asm-label">Sounds_OpponentDart</td>
 <td class="address-2"><span id="a8ea"></span>A8EA</td>
 <td class="instruction">SUB A</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=00.</td>
+<td class="comment-1" rowspan="1">Set the initial speaker state in <span class="register">A</span> to OFF.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8eb"></span>A8EB</td>
 <td class="instruction">LD C,$96</td>
-<td class="comment-1" rowspan="1"><span class="register">C</span>=96.</td>
+<td class="comment-1" rowspan="1">Set the initial delay in <span class="register">C</span> to 96.</td>
 </tr>
 <tr>
 <td class="asm-label">Sounds_OpponentDart_OuterLoop</td>
@@ -156,13 +156,13 @@ Used by the routines at <a href="9D42.html">9D42</a> and <a href="B7E1.html">Ani
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8f4"></span>A8F4</td>
 <td class="instruction">INC C</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">C</span> by one.</td>
+<td class="comment-1" rowspan="1">Increase the delay by one, which makes the sound lower.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="a8f5"></span>A8F5</td>
 <td class="instruction">JR NZ,<a href="A8EA.html#a8ed">Sounds_OpponentDart_OuterLoop</a></td>
-<td class="comment-1" rowspan="1">Jump back to <a href="A8EA.html#a8ed">Sounds_OpponentDart_OuterLoop</a> until <span class="register">C</span> is zero.</td>
+<td class="comment-1" rowspan="1">Jump back to <a href="A8EA.html#a8ed">Sounds_OpponentDart_OuterLoop</a> until the delay reaches 0100.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -183,8 +183,8 @@ Next: <a href="A8F8.html">A8F8</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/43242.html">Switch to decimal</a>.</div>

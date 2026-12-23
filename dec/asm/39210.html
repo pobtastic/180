@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="39234.html">39234</a>
 </td>
 </tr>
 </table>
-<div class="description">39210: Control Code 7:</div>
+<div class="description">39210: Control Code 7: Tick</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -114,7 +114,7 @@ Next: <a href="39234.html">39234</a>
 </td>
 </tr>
 <tr>
-<td class="asm-label">ControlCode_07</td>
+<td class="asm-label">ControlCode_Tick</td>
 <td class="address-2"><span id="39210"></span>39210</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
@@ -132,13 +132,13 @@ Next: <a href="39234.html">39234</a>
 <td class="comment-1" rowspan="1">Set the repeat loop counter in <span class="register">B</span> to 20.</td>
 </tr>
 <tr>
-<td class="asm-label">ControlCode_07_OuterLoop</td>
+<td class="asm-label">ControlCode_Tick_OuterLoop</td>
 <td class="address-2"><span id="39215"></span>39215</td>
 <td class="instruction">LD HL,20</td>
 <td class="comment-1" rowspan="1">Set the delay loop in <span class="register">HL</span> to 0020.</td>
 </tr>
 <tr>
-<td class="asm-label">ControlCode_07_DelayLoop</td>
+<td class="asm-label">ControlCode_Tick_DelayLoop</td>
 <td class="address-2"><span id="39218"></span>39218</td>
 <td class="instruction">DEC HL</td>
 <td class="comment-1" rowspan="1">Decrease the delay loop by one.</td>
@@ -147,7 +147,7 @@ Next: <a href="39234.html">39234</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="39219"></span>39219</td>
 <td class="instruction">LD A,H</td>
-<td class="comment-1" rowspan="3">Jump back to <a href="39210.html#39218">ControlCode_07_DelayLoop</a> until the delay loop is zero.</td>
+<td class="comment-1" rowspan="3">Jump back to <a href="39210.html#39218">ControlCode_Tick_DelayLoop</a> until the delay loop is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -157,7 +157,7 @@ Next: <a href="39234.html">39234</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="39221"></span>39221</td>
-<td class="instruction">JR NZ,<a href="39210.html#39218">ControlCode_07_DelayLoop</a></td>
+<td class="instruction">JR NZ,<a href="39210.html#39218">ControlCode_Tick_DelayLoop</a></td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -184,14 +184,14 @@ Next: <a href="39234.html">39234</a>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="39229"></span>39229</td>
-<td class="instruction">DJNZ <a href="39210.html#39215">ControlCode_07_OuterLoop</a></td>
-<td class="comment-1" rowspan="1">Decrease the repeat loop counter by one and loop back to <a href="39210.html#39215">ControlCode_07_OuterLoop</a> until the repeat loop counter is zero.</td>
+<td class="instruction">DJNZ <a href="39210.html#39215">ControlCode_Tick_OuterLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the repeat loop counter by one and loop back to <a href="39210.html#39215">ControlCode_Tick_OuterLoop</a> until the repeat loop counter is zero.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="39231"></span>39231</td>
-<td class="instruction">JP <a href="39259.html#39265">ControlCode_Return_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="39259.html#39265">ControlCode_Return_2</a>.</td>
+<td class="instruction">JP <a href="39259.html#39265">ControlCode_ReturnRestoringBC</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="39259.html#39265">ControlCode_ReturnRestoringBC</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -206,8 +206,8 @@ Next: <a href="39234.html">39234</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/992A.html">Switch to hexadecimal</a>.</div>

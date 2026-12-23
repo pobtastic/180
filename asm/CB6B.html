@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Data at CB6B</title>
+<title>180: Game status buffer entry at CB6B</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Data at CB6B. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Data at CB6B" />
-<meta property="og:description" content="180: Data at CB6B. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Game status buffer entry at CB6B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Game status buffer entry at CB6B" />
+<meta property="og:description" content="180: Game status buffer entry at CB6B. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CB6B.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Data at CB6B",
-"name": "180: Data at CB6B",
-"description": "180: Data at CB6B. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Game status buffer entry at CB6B",
+"name": "180: Game status buffer entry at CB6B",
+"description": "180: Game status buffer entry at CB6B. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at CB6B"
+"name": "Game status buffer entry at CB6B"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CB6B.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-b">
+<body class="Asm-g">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Game status buffer</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -93,103 +93,172 @@ Next: <a href="CBC8.html">CBC8</a>
 </td>
 </tr>
 </table>
-<div class="description">CB6B: Data block at CB6B</div>
+<div class="description">CB6B: Music Channel Data</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The state of each of the three music channels.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Music_ChannelA</td>
 <td class="address-1"><span id="cb6b"></span>CB6B</td>
-<td class="instruction">DEFB $00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb6c"></span>CB6C</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the current pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cb6e"></span>CB6E</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pattern list address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cb6f"></span>CB6F</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb70"></span>CB70</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the pattern list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb72"></span>CB72</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pitch slide, arpeggio, note, volume and vibrato state.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cb77"></span>CB77</td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb7a"></span>CB7A</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="cb7f"></span>CB7F</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb82"></span>CB82</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cb87"></span>CB87</td>
-<td class="instruction">DEFB $00,$00,$09</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb89"></span>CB89</td>
+<td class="instruction">DEFB $09</td>
+<td class="comment-1" rowspan="1">Mask for this channel in the mixer.</td>
 </tr>
 <tr>
+<td class="asm-label">Music_ChannelB</td>
 <td class="address-1"><span id="cb8a"></span>CB8A</td>
-<td class="instruction">DEFB $00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8b"></span>CB8B</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the current pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cb8d"></span>CB8D</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pattern list address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cb8e"></span>CB8E</td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb8f"></span>CB8F</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the pattern list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb91"></span>CB91</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pitch slide, arpeggio, note, volume and vibrato state.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cb96"></span>CB96</td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cb99"></span>CB99</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="cb9e"></span>CB9E</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba1"></span>CBA1</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cba6"></span>CBA6</td>
-<td class="instruction">DEFB $00,$00,$12</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cba8"></span>CBA8</td>
+<td class="instruction">DEFB $12</td>
+<td class="comment-1" rowspan="1">Mask for this channel in the mixer.</td>
 </tr>
 <tr>
+<td class="asm-label">Music_ChannelC</td>
 <td class="address-1"><span id="cba9"></span>CBA9</td>
-<td class="instruction">DEFB $00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1">Flags.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbaa"></span>CBAA</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the current pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbac"></span>CBAC</td>
 <td class="instruction">DEFB $00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Pattern list address.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="cbad"></span>CBAD</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB $00</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="cbb5"></span>CBB5</td>
-<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbae"></span>CBAE</td>
+<td class="instruction">DEFW $0000</td>
+<td class="comment-1" rowspan="1">Position in the pattern list.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cbbd"></span>CBBD</td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb0"></span>CBB0</td>
 <td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="3">Pitch slide, arpeggio, note, volume and vibrato state.</td>
 </tr>
 <tr>
-<td class="address-1"><span id="cbc5"></span>CBC5</td>
-<td class="instruction">DEFB $00,$00,$24</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbb8"></span>CBB8</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc0"></span>CBC0</td>
+<td class="instruction">DEFB $00,$00,$00,$00,$00,$00,$00</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cbc7"></span>CBC7</td>
+<td class="instruction">DEFB $24</td>
+<td class="comment-1" rowspan="1">Mask for this channel in the mixer.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -204,8 +273,8 @@ Next: <a href="CBC8.html">CBC8</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/52075.html">Switch to decimal</a>.</div>

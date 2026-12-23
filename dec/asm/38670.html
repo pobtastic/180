@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Text at 38670</title>
+<title>180: Data at 38670</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Text at 38670. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Text at 38670" />
-<meta property="og:description" content="180: Text at 38670. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Data at 38670. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Data at 38670" />
+<meta property="og:description" content="180: Data at 38670. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/38670.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Text at 38670",
-"name": "180: Text at 38670",
-"description": "180: Text at 38670. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Data at 38670",
+"name": "180: Data at 38670",
+"description": "180: Data at 38670. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Text at 38670"
+"name": "Data at 38670"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/38670.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-t">
+<body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Messages</td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
+<td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -93,17 +93,63 @@ Next: <a href="38710.html">38710</a>
 </td>
 </tr>
 </table>
-<div class="description">38670: Message at 970E</div>
+<div class="description">38670: Table: Keyboard Letters</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The ASCII code of each key, in rows of five starting from the outside edge of the keyboard. The shift keys are 0.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Table_KeyboardLetters</td>
 <td class="address-1"><span id="38670"></span>38670</td>
-<td class="instruction">DEFM 0,"ZXCVASDFGQWERT1234509876POIUY",13,"LKJH ",0,"MNB"</td>
+<td class="instruction">DEFB 0,90,88,67,86</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38675"></span>38675</td>
+<td class="instruction">DEFB 65,83,68,70,71</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38680"></span>38680</td>
+<td class="instruction">DEFB 81,87,69,82,84</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38685"></span>38685</td>
+<td class="instruction">DEFB 49,50,51,52,53</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38690"></span>38690</td>
+<td class="instruction">DEFB 48,57,56,55,54</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38695"></span>38695</td>
+<td class="instruction">DEFB 80,79,73,85,89</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38700"></span>38700</td>
+<td class="instruction">DEFB 13,76,75,74,72</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="38705"></span>38705</td>
+<td class="instruction">DEFB 32,0,77,78,66</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -119,8 +165,8 @@ Next: <a href="38710.html">38710</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/970E.html">Switch to hexadecimal</a>.</div>

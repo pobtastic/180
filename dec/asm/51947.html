@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,7 +93,7 @@ Next: <a href="51986.html">51986</a>
 </td>
 </tr>
 </table>
-<div class="description">51947: Routine at CAEB</div>
+<div class="description">51947: Set Opponent Skill</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -101,138 +101,181 @@ Next: <a href="51986.html">51986</a>
 <div class="paragraph">
 Used by the routines at <a href="46522.html">QuarterFinals</a>, <a href="46656.html">SemiFinals</a> and <a href="46786.html">TheFinal</a>.
 </div>
+<div class="paragraph">
+Points <a href="46129.html">SkillData_Trebles</a> at the skill data for this round.
 </div>
+</div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Round: 0 for the quarter finals, 1 for the semi finals or 2 for the final</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">SetOpponentSkill</td>
 <td class="address-2"><span id="51947"></span>51947</td>
 <td class="instruction">LD HL,51875</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="51875.html">51875</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="51875.html">Table_SkillData_QuarterFinals</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51950"></span>51950</td>
 <td class="instruction">LD DE,24</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=0024.</td>
+<td class="comment-1" rowspan="1">Set the length of each round's skill data in <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51953"></span>51953</td>
 <td class="instruction">OR A</td>
-<td class="comment-1" rowspan="1">Set the bits from <span class="register">A</span>.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="51947.html#51960">SetOpponentSkill_WritePointers</a> if this is the quarter finals.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51954"></span>51954</td>
-<td class="instruction">JR Z,<a href="51947.html#51960">51960</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="51947.html#51960">51960</a> if the result is zero.</td>
+<td class="instruction">JR Z,<a href="51947.html#51960">SetOpponentSkill_WritePointers</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51956"></span>51956</td>
 <td class="instruction">LD B,A</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=<span class="register">A</span>.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the number of rounds to skip.</td>
 </tr>
 <tr>
+<td class="asm-label">SetOpponentSkill_FindRound_Loop</td>
 <td class="address-2"><span id="51957"></span>51957</td>
 <td class="instruction">ADD HL,DE</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>+=<span class="register">DE</span>.</td>
+<td class="comment-1" rowspan="1">Move on to the next round's skill data.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51958"></span>51958</td>
-<td class="instruction">DJNZ <a href="51947.html#51957">51957</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="51947.html#51957">51957</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="51947.html#51957">SetOpponentSkill_FindRound_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the round counter by one and loop back to <a href="51947.html#51957">SetOpponentSkill_FindRound_Loop</a> until the right one has been found.</td>
 </tr>
 <tr>
+<td class="asm-label">SetOpponentSkill_WritePointers</td>
 <td class="address-2"><span id="51960"></span>51960</td>
 <td class="instruction">LD DE,46129</td>
-<td class="comment-1" rowspan="1"><span class="register">DE</span>=<a href="46129.html">46129</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">DE</span> at <a href="46129.html">SkillData_Trebles</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51963"></span>51963</td>
 <td class="instruction">LD B,4</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=4.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the first four pointers.</td>
 </tr>
 <tr>
+<td class="asm-label">SetOpponentSkill_WritePointers_Loop</td>
 <td class="address-2"><span id="51965"></span>51965</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
+<td class="comment-1" rowspan="1">Stash the pointer counter on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51966"></span>51966</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the skill data and pointer addresses.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51967"></span>51967</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="4">Write the skill data address and move on to the next pointer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51968"></span>51968</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51969"></span>51969</td>
 <td class="instruction">LD (HL),D</td>
-<td class="comment-1" rowspan="1">Write <span class="register">D</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51970"></span>51970</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51971"></span>51971</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the skill data and pointer addresses back again.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51972"></span>51972</td>
 <td class="instruction">LD BC,6</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0006.</td>
+<td class="comment-1" rowspan="2">Move on to the next six skill values.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51975"></span>51975</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51976"></span>51976</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the pointer counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51977"></span>51977</td>
-<td class="instruction">DJNZ <a href="51947.html#51965">51965</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="51947.html#51965">51965</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="51947.html#51965">SetOpponentSkill_WritePointers_Loop</a></td>
+<td class="comment-1" rowspan="1">Decrease the pointer counter by one and loop back to <a href="51947.html#51965">SetOpponentSkill_WritePointers_Loop</a> until four pointers have been written.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="51979"></span>
+<div class="comments">
+<div class="paragraph">
+The fourth set only has four values, so the last pointer needs to go back by two.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51979"></span>51979</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Swap the skill data and pointer addresses.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51980"></span>51980</td>
 <td class="instruction">DEC DE</td>
-<td class="comment-1" rowspan="2">Decrease <span class="register">DE</span> by two.</td>
+<td class="comment-1" rowspan="2">Move the skill data address back by two.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51981"></span>51981</td>
 <td class="instruction">DEC DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51982"></span>51982</td>
 <td class="instruction">LD (HL),E</td>
-<td class="comment-1" rowspan="1">Write <span class="register">E</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="3">Write the skill data address to the last pointer.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51983"></span>51983</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51984"></span>51984</td>
 <td class="instruction">LD (HL),D</td>
-<td class="comment-1" rowspan="1">Write <span class="register">D</span> to *<span class="register">HL</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="51985"></span>51985</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -250,8 +293,8 @@ Next: <a href="51986.html">51986</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/CAEB.html">Switch to hexadecimal</a>.</div>

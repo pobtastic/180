@@ -73,164 +73,328 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-b">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Data</td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="36213.html">36213</a>
+Prev: <a href="36693.html">36693</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#36709">Map</a></td>
 <td class="next">
-Next: <a href="36774.html">36774</a>
+Next: <a href="37251.html">37251</a>
 </td>
 </tr>
 </table>
-<div class="description">36709: Data block at 8F65</div>
+<div class="description">36709: Chalk Strokes</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+How to write each digit on the scoreboard. The first byte is the number of dots, and it's followed by the X and Y position of each one.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">ChalkStrokes_Zero</td>
 <td class="address-1"><span id="36709"></span>36709</td>
 <td class="instruction">DEFB 32</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="comment-1" rowspan="1">The number of dots in a "0".</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="36710"></span>36710</td>
-<td class="instruction">DEFB 7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 7,1,6,2,5,2,4,3,3,4,3,5,2,6,2,7</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36711"></span>36711</td>
-<td class="instruction">DEFB 1,6,2</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="36714"></span>36714</td>
-<td class="instruction">DEFB 5,2,4</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="36717"></span>36717</td>
-<td class="instruction">DEFB 3,3,4</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="36720"></span>36720</td>
-<td class="instruction">DEFB 3,5,2</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
-<td class="address-1"><span id="36723"></span>36723</td>
-<td class="instruction">DEFB 6,2,7</td>
-<td class="comment-0" rowspan="1"></td>
-</tr>
-<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="36726"></span>36726</td>
-<td class="instruction">DEFB 2,8,2</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="instruction">DEFB 2,8,2,9,2,10,3,12,3,13,4,14,5,14,6,15</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36729"></span>36729</td>
-<td class="instruction">DEFB 9,2,10</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36742"></span>36742</td>
+<td class="instruction">DEFB 7,15,8,14,9,14,10,13,11,12,11,11,12,10,12,9</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36732"></span>36732</td>
-<td class="instruction">DEFB 3,12,3</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36758"></span>36758</td>
+<td class="instruction">DEFB 12,8,12,7,12,6,12,5,11,4,11,3,10,2,9,1</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36735"></span>36735</td>
-<td class="instruction">DEFB 13,4,14</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label">ChalkStrokes_One</td>
+<td class="address-1"><span id="36774"></span>36774</td>
+<td class="instruction">DEFB 15</td>
+<td class="comment-1" rowspan="1">The number of dots in a "1".</td>
 </tr>
 <tr>
-<td class="address-1"><span id="36738"></span>36738</td>
-<td class="instruction">DEFB 5,14,6</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36775"></span>36775</td>
+<td class="instruction">DEFB 7,2,8,1,8,2,8,3,8,4,8,5,7,6,7,7</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36741"></span>36741</td>
-<td class="instruction">DEFB 15,7,15</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36791"></span>36791</td>
+<td class="instruction">DEFB 7,8,7,9,7,10,6,11,6,12,6,13,6,14</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36744"></span>36744</td>
-<td class="instruction">DEFB 8,14,9</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label">ChalkStrokes_Two</td>
+<td class="address-1"><span id="36805"></span>36805</td>
+<td class="instruction">DEFB 29</td>
+<td class="comment-1" rowspan="1">The number of dots in a "2".</td>
 </tr>
 <tr>
-<td class="address-1"><span id="36747"></span>36747</td>
-<td class="instruction">DEFB 14,10,13</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36806"></span>36806</td>
+<td class="instruction">DEFB 2,4,2,3,3,2,4,1,5,1,6,1,7,1,8,1</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36750"></span>36750</td>
-<td class="instruction">DEFB 11,12,11</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36822"></span>36822</td>
+<td class="instruction">DEFB 10,2,11,3,11,4,11,5,10,6,9,7,8,8,7,9</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36753"></span>36753</td>
-<td class="instruction">DEFB 11,12,10</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36838"></span>36838</td>
+<td class="instruction">DEFB 6,10,5,11,4,12,3,13,3,14,4,14,5,14,6,14</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36756"></span>36756</td>
-<td class="instruction">DEFB 12,9,12</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36854"></span>36854</td>
+<td class="instruction">DEFB 7,14,9,13,10,13,11,13,12,13</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36759"></span>36759</td>
-<td class="instruction">DEFB 8,12,7</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label">ChalkStrokes_Three</td>
+<td class="address-1"><span id="36864"></span>36864</td>
+<td class="instruction">DEFB 29</td>
+<td class="comment-1" rowspan="1">The number of dots in a "3".</td>
 </tr>
 <tr>
-<td class="address-1"><span id="36762"></span>36762</td>
-<td class="instruction">DEFB 12,6,12</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36865"></span>36865</td>
+<td class="instruction">DEFB 2,4,2,3,3,2,4,1,5,1,6,1,7,1,8,1</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36765"></span>36765</td>
-<td class="instruction">DEFB 5,11,4</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36881"></span>36881</td>
+<td class="instruction">DEFB 10,2,11,3,11,4,11,5,10,6,9,7,11,8,12,9</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36768"></span>36768</td>
-<td class="instruction">DEFB 11,3,10</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36897"></span>36897</td>
+<td class="instruction">DEFB 12,10,12,11,12,12,11,13,10,14,9,14,8,14,7,14</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="36771"></span>36771</td>
-<td class="instruction">DEFB 2,9,1</td>
-<td class="comment-0" rowspan="1"></td>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36913"></span>36913</td>
+<td class="instruction">DEFB 6,14,5,14,4,14,3,13,2,12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Four</td>
+<td class="address-1"><span id="36923"></span>36923</td>
+<td class="instruction">DEFB 23</td>
+<td class="comment-1" rowspan="1">The number of dots in a "4".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36924"></span>36924</td>
+<td class="instruction">DEFB 8,1,7,3,6,5,5,7,4,9,3,11,3,11,4,11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36940"></span>36940</td>
+<td class="instruction">DEFB 5,11,6,11,7,11,8,11,9,10,10,10,11,10,12,10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36956"></span>36956</td>
+<td class="instruction">DEFB 13,10,10,7,9,9,9,10,8,11,8,12,7,14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Five</td>
+<td class="address-1"><span id="36970"></span>36970</td>
+<td class="instruction">DEFB 30</td>
+<td class="comment-1" rowspan="1">The number of dots in a "5".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36971"></span>36971</td>
+<td class="instruction">DEFB 11,1,10,1,9,1,8,1,7,1,6,1,5,1,4,2</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="36987"></span>36987</td>
+<td class="instruction">DEFB 3,3,2,4,2,5,3,5,4,5,6,5,7,5,8,5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37003"></span>37003</td>
+<td class="instruction">DEFB 9,5,11,6,12,8,12,9,12,10,12,11,11,13,9,14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37019"></span>37019</td>
+<td class="instruction">DEFB 8,14,7,14,6,14,5,14,3,13,2,12</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Six</td>
+<td class="address-1"><span id="37031"></span>37031</td>
+<td class="instruction">DEFB 24</td>
+<td class="comment-1" rowspan="1">The number of dots in a "6".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37032"></span>37032</td>
+<td class="instruction">DEFB 8,1,7,1,6,1,4,2,3,4,2,6,2,7,2,9</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37048"></span>37048</td>
+<td class="instruction">DEFB 2,10,3,12,4,13,5,14,6,14,7,14,8,14,9,13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37064"></span>37064</td>
+<td class="instruction">DEFB 10,12,11,10,10,8,9,7,7,6,6,6,4,7,3,8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Seven</td>
+<td class="address-1"><span id="37080"></span>37080</td>
+<td class="instruction">DEFB 20</td>
+<td class="comment-1" rowspan="1">The number of dots in a "7".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37081"></span>37081</td>
+<td class="instruction">DEFB 3,1,4,1,6,2,7,2,8,2,10,1,11,1,12,1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37097"></span>37097</td>
+<td class="instruction">DEFB 11,3,11,4,10,5,10,6,9,7,9,8,8,9,8,10</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37113"></span>37113</td>
+<td class="instruction">DEFB 7,11,7,12,6,13,6,14</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Eight</td>
+<td class="address-1"><span id="37121"></span>37121</td>
+<td class="instruction">DEFB 36</td>
+<td class="comment-1" rowspan="1">The number of dots in a "8".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37122"></span>37122</td>
+<td class="instruction">DEFB 8,1,7,1,6,1,5,1,4,2,3,3,3,4,4,5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37138"></span>37138</td>
+<td class="instruction">DEFB 5,6,6,7,7,7,8,7,9,8,10,8,11,9,12,11</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37154"></span>37154</td>
+<td class="instruction">DEFB 12,12,11,13,9,14,8,14,7,14,6,14,5,14,3,13</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37170"></span>37170</td>
+<td class="instruction">DEFB 2,12,2,11,3,9,4,9,6,7,7,7,8,7,10,5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37186"></span>37186</td>
+<td class="instruction">DEFB 11,4,11,3,10,2,9,1</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label">ChalkStrokes_Nine</td>
+<td class="address-1"><span id="37194"></span>37194</td>
+<td class="instruction">DEFB 28</td>
+<td class="comment-1" rowspan="1">The number of dots in a "9".</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37195"></span>37195</td>
+<td class="instruction">DEFB 9,2,7,1,6,1,5,1,4,2,3,3,3,4,3,5</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37211"></span>37211</td>
+<td class="instruction">DEFB 4,6,5,7,6,7,7,7,8,7,9,6,10,5,10,4</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37227"></span>37227</td>
+<td class="instruction">DEFB 11,2,11,1,11,1,11,2,10,4,10,5,9,7,9,8</td>
+<td class="comment-1" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="37243"></span>37243</td>
+<td class="instruction">DEFB 8,10,8,11,7,13,7,14</td>
+<td class="comment-1" rowspan="1"></td>
 </tr>
 </table>
 <table class="asm-navigation">
 <tr>
 <td class="prev">
-Prev: <a href="36213.html">36213</a>
+Prev: <a href="36693.html">36693</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#36709">Map</a></td>
 <td class="next">
-Next: <a href="36774.html">36774</a>
+Next: <a href="37251.html">37251</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/8F65.html">Switch to hexadecimal</a>.</div>

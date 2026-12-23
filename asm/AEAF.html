@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,77 +93,96 @@ Next: <a href="AEC3.html">AEC3</a>
 </td>
 </tr>
 </table>
-<div class="description">AEAF: Routine at AEAF</div>
+<div class="description">AEAF: Move Chalk Dot Right</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="AE6E.html">AE6E</a>.
+Used by the routine at <a href="AE6E.html">Draw_ChalkDigit</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">A</td>
+<td class="register-desc">Number of pixels to move the dot by</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight</td>
 <td class="address-2"><span id="aeaf"></span>AEAF</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="2">Return if <span class="register">A</span> is zero.</td>
+<td class="comment-1" rowspan="2">Return if the dot doesn't need to be moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aeb0"></span>AEB0</td>
 <td class="instruction">RET Z</td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight_PixelLoop</td>
 <td class="address-2"><span id="aeb1"></span>AEB1</td>
 <td class="instruction">LD HL,$8F5D</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="8D75.html#8f5d">8F5D</a>.</td>
+<td class="comment-1" rowspan="1">Point <span class="register">HL</span> at <a href="8F55.html#8f5d">ChalkDot_Moved</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aeb4"></span>AEB4</td>
 <td class="instruction">LD B,$04</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=04.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the four pixel lines.</td>
 </tr>
 <tr>
+<td class="asm-label">MoveChalkDotRight_LineLoop</td>
 <td class="address-2"><span id="aeb6"></span>AEB6</td>
 <td class="instruction">AND A</td>
-<td class="comment-1" rowspan="1">Set flags.</td>
+<td class="comment-1" rowspan="1">Reset the carry flag, so that a blank pixel is moved in at the left.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aeb7"></span>AEB7</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
+<td class="comment-1" rowspan="4">Rotate both bytes of this line right by one pixel.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aeb9"></span>AEB9</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aeba"></span>AEBA</td>
 <td class="instruction">RR (HL)</td>
-<td class="comment-1" rowspan="1">Rotate *<span class="register">HL</span> right.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aebc"></span>AEBC</td>
 <td class="instruction">INC HL</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">HL</span> by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aebd"></span>AEBD</td>
-<td class="instruction">DJNZ <a href="AEAF.html#aeb6">$AEB6</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="AEAF.html#aeb6">AEB6</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="AEAF.html#aeb6">MoveChalkDotRight_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="AEAF.html#aeb6">MoveChalkDotRight_LineLoop</a> until every line has been moved.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aebf"></span>AEBF</td>
 <td class="instruction">DEC A</td>
-<td class="comment-1" rowspan="1">Decrease <span class="register">A</span> by one.</td>
+<td class="comment-1" rowspan="1">Decrease the pixel counter by one.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aec0"></span>AEC0</td>
-<td class="instruction">JR NZ,<a href="AEAF.html#aeb1">$AEB1</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="AEAF.html#aeb1">AEB1</a> until <span class="register">A</span> is zero.</td>
+<td class="instruction">JR NZ,<a href="AEAF.html#aeb1">MoveChalkDotRight_PixelLoop</a></td>
+<td class="comment-1" rowspan="1">Jump back to <a href="AEAF.html#aeb1">MoveChalkDotRight_PixelLoop</a> until the dot has been moved all of the way.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="aec2"></span>AEC2</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -181,8 +200,8 @@ Next: <a href="AEC3.html">AEC3</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/44719.html">Switch to decimal</a>.</div>

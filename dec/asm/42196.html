@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Routines</td>
 </tr>
 </table>
@@ -93,166 +93,236 @@ Next: <a href="42245.html">42245</a>
 </td>
 </tr>
 </table>
-<div class="description">42196: Routine at A4D4</div>
+<div class="description">42196: Restore Board</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routines at <a href="42036.html">42036</a> and <a href="43000.html">43000</a>.
+Used by the routines at <a href="42036.html">RemoveDart</a> and <a href="43000.html">RemoveAllDarts</a>.
+</div>
+<div class="paragraph">
+Copies a backup buffer back over the dart board to take a dart out of it. This is the opposite of <a href="42155.html">BackupBoard</a>.
 </div>
 </div>
+<table class="input">
+<tr class="asm-input-header">
+<th colspan="2">Input</th>
+</tr>
+<tr>
+<td class="register">D</td>
+<td class="register-desc">Y position</td>
+</tr>
+<tr>
+<td class="register">E</td>
+<td class="register-desc">X position</td>
+</tr>
+<tr>
+<td class="register">HL</td>
+<td class="register-desc">Pointer to the backup buffer</td>
+</tr>
+</table>
 </td>
 </tr>
 <tr>
+<td class="asm-label">RestoreBoard</td>
 <td class="address-2"><span id="42196"></span>42196</td>
 <td class="instruction">LD B,3</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=3.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the three rows.</td>
 </tr>
 <tr>
+<td class="asm-label">RestoreBoard_RowLoop</td>
 <td class="address-2"><span id="42198"></span>42198</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="3">Stash <span class="register">BC</span>, <span class="register">HL</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="3">Stash the row counter, buffer pointer and co-ordinates on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42199"></span>42199</td>
 <td class="instruction">PUSH HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42200"></span>42200</td>
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42201"></span>42201</td>
 <td class="instruction">LD A,D</td>
-<td class="comment-1" rowspan="1"><span class="register">A</span>=<span class="register">D</span>.</td>
+<td class="comment-1" rowspan="3">Jump to <a href="42196.html#42213">RestoreBoard_NextRow</a> if this row is above the top of the screen. This never happens, as nothing is lower than 0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42202"></span>42202</td>
 <td class="instruction">CP 0</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42196.html#42213">42213</a> if <span class="register">A</span> is less than 0.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42204"></span>42204</td>
-<td class="instruction">JR C,<a href="42196.html#42213">42213</a></td>
+<td class="instruction">JR C,<a href="42196.html#42213">RestoreBoard_NextRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42206"></span>42206</td>
 <td class="instruction">CP 24</td>
-<td class="comment-1" rowspan="2">Jump to <a href="42196.html#42213">42213</a> if <span class="register">A</span> is greater than or equal to 24.</td>
+<td class="comment-1" rowspan="2">Jump to <a href="42196.html#42213">RestoreBoard_NextRow</a> if this row is below the bottom of the screen.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42208"></span>42208</td>
-<td class="instruction">JR NC,<a href="42196.html#42213">42213</a></td>
+<td class="instruction">JR NC,<a href="42196.html#42213">RestoreBoard_NextRow</a></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42210"></span>42210</td>
-<td class="instruction">CALL <a href="42196.html#42224">42224</a></td>
-<td class="comment-1" rowspan="1">Call <a href="42196.html#42224">42224</a>.</td>
+<td class="instruction">CALL <a href="42196.html#42224">RestoreBoard_Row</a></td>
+<td class="comment-1" rowspan="1">Call <a href="42196.html#42224">RestoreBoard_Row</a>.</td>
 </tr>
 <tr>
+<td class="asm-label">RestoreBoard_NextRow</td>
 <td class="address-2"><span id="42213"></span>42213</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="2">Restore <span class="register">DE</span> and <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="2">Restore the co-ordinates and buffer pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42214"></span>42214</td>
 <td class="instruction">POP HL</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42215"></span>42215</td>
 <td class="instruction">LD BC,24</td>
-<td class="comment-1" rowspan="2"><span class="register">HL</span>+=0024.</td>
+<td class="comment-1" rowspan="2">Move the buffer pointer on by one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42218"></span>42218</td>
 <td class="instruction">ADD HL,BC</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42219"></span>42219</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one row.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42220"></span>42220</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the row counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42221"></span>42221</td>
-<td class="instruction">DJNZ <a href="42196.html#42198">42198</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="42196.html#42198">42198</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="42196.html#42198">RestoreBoard_RowLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the row counter by one and loop back to <a href="42196.html#42198">RestoreBoard_RowLoop</a> until the whole block has been copied.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42223"></span>42223</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
 </tr>
 <tr>
-<td class="address-2"><span id="42224"></span>42224</td>
-<td class="instruction">PUSH HL</td>
-<td class="comment-1" rowspan="1">Stash <span class="register">HL</span> on the stack.</td>
+<td class="routine-comment" colspan="5">
+<span id="42224"></span>
+<div class="comments">
+<div class="paragraph">
+Copy a single row of the block.
+</div>
+</div>
+</td>
 </tr>
 <tr>
+<td class="asm-label">RestoreBoard_Row</td>
+<td class="address-2"><span id="42224"></span>42224</td>
+<td class="instruction">PUSH HL</td>
+<td class="comment-1" rowspan="1">Stash the buffer pointer on the stack.</td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="42225"></span>
+<div class="comments">
+<div class="paragraph">
+Self-modifying code. <a href="42036.html">RemoveDart</a> changes this to <a href="43182.html">CalculateScreenBuffer</a> to draw straight to the screen.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42225"></span>42225</td>
 <td class="instruction">CALL <a href="43197.html">CalculateDartBoardAddress</a></td>
 <td class="comment-1" rowspan="1">Call <a href="43197.html">CalculateDartBoardAddress</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42228"></span>42228</td>
 <td class="instruction">EX DE,HL</td>
-<td class="comment-1" rowspan="1">Exchange the <span class="register">DE</span> and <span class="register">HL</span> registers.</td>
+<td class="comment-1" rowspan="1">Move the destination to <span class="register">DE</span>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42229"></span>42229</td>
 <td class="instruction">POP HL</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">HL</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the buffer pointer from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42230"></span>42230</td>
 <td class="instruction">LD B,8</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=8.</td>
+<td class="comment-1" rowspan="1">Set a counter in <span class="register">B</span> for the 8 pixel lines.</td>
 </tr>
 <tr>
+<td class="asm-label">RestoreBoard_LineLoop</td>
 <td class="address-2"><span id="42232"></span>42232</td>
 <td class="instruction">PUSH BC</td>
-<td class="comment-1" rowspan="2">Stash <span class="register">BC</span> and <span class="register">DE</span> on the stack.</td>
+<td class="comment-1" rowspan="2">Stash the line counter and destination on the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42233"></span>42233</td>
 <td class="instruction">PUSH DE</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42234"></span>42234</td>
 <td class="instruction">LD BC,3</td>
-<td class="comment-1" rowspan="1"><span class="register">BC</span>=0003.</td>
+<td class="comment-1" rowspan="2">Copy three bytes from the buffer to the destination.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42237"></span>42237</td>
 <td class="instruction">LDIR</td>
-<td class="comment-1" rowspan="1">LDIR.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42239"></span>42239</td>
 <td class="instruction">POP DE</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">DE</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the destination from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42240"></span>42240</td>
 <td class="instruction">INC D</td>
-<td class="comment-1" rowspan="1">Increment <span class="register">D</span> by one.</td>
+<td class="comment-1" rowspan="1">Move down one pixel line.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42241"></span>42241</td>
 <td class="instruction">POP BC</td>
-<td class="comment-1" rowspan="1">Restore <span class="register">BC</span> from the stack.</td>
+<td class="comment-1" rowspan="1">Restore the line counter from the stack.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42242"></span>42242</td>
-<td class="instruction">DJNZ <a href="42196.html#42232">42232</a></td>
-<td class="comment-1" rowspan="1">Decrease counter by one and loop back to <a href="42196.html#42232">42232</a> until counter is zero.</td>
+<td class="instruction">DJNZ <a href="42196.html#42232">RestoreBoard_LineLoop</a></td>
+<td class="comment-1" rowspan="1">Decrease the line counter by one and loop back to <a href="42196.html#42232">RestoreBoard_LineLoop</a> until the row has been copied.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="42244"></span>42244</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -270,8 +340,8 @@ Next: <a href="42245.html">42245</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/A4D4.html">Switch to hexadecimal</a>.</div>

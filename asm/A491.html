@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,63 +93,106 @@ Next: <a href="A4AB.html">A4AB</a>
 </td>
 </tr>
 </table>
-<div class="description">A491: Routine at A491</div>
+<div class="description">A491: Handler: Dart In Flight</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
 <div class="paragraph">
-Used by the routine at <a href="9D42.html">9D42</a>.
+Used by the routine at <a href="9D42.html">PlayTurn</a>.
+</div>
+<div class="paragraph">
+Draws the dart at its current position, in the same way as <a href="A461.html">Handler_FloatingHand</a>.
 </div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Handler_DartInFlight</td>
 <td class="address-2"><span id="a491"></span>A491</td>
-<td class="instruction">CALL <a href="A532.html">$A532</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A532.html">A532</a>.</td>
+<td class="instruction">CALL <a href="A532.html">CopyBoardBehindDart</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A532.html">CopyBoardBehindDart</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a494"></span>
+<div class="comments">
+<div class="paragraph">
+Cut the shape of the dart out of the background using its mask.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a494"></span>A494</td>
 <td class="instruction">LD HL,($9B19)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B19.html">9B19</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the mask pointer from *<a href="9B19.html">Dart_MaskData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a497"></span>A497</td>
-<td class="instruction">CALL <a href="A5B2.html">$A5B2</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A5B2.html">A5B2</a>.</td>
+<td class="instruction">CALL <a href="A5B2.html">CopyDartToBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5B2.html">CopyDartToBuffer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a49a"></span>A49A</td>
-<td class="instruction">CALL <a href="A682.html">$A682</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A682.html">A682</a>.</td>
+<td class="instruction">CALL <a href="A682.html">ApplyDartMask</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A682.html">ApplyDartMask</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a49d"></span>
+<div class="comments">
+<div class="paragraph">
+Now draw the dart into the space which has been left.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a49d"></span>A49D</td>
 <td class="instruction">LD HL,($9B17)</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=*<a href="9B17.html">9B17</a>.</td>
+<td class="comment-1" rowspan="1">Fetch the graphic pointer from *<a href="9B17.html">Dart_GraphicData</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a4a0"></span>A4A0</td>
-<td class="instruction">CALL <a href="A5B2.html">$A5B2</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A5B2.html">A5B2</a>.</td>
+<td class="instruction">CALL <a href="A5B2.html">CopyDartToBuffer</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A5B2.html">CopyDartToBuffer</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a4a3"></span>A4A3</td>
-<td class="instruction">CALL <a href="A6CC.html">$A6CC</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A6CC.html">A6CC</a>.</td>
+<td class="instruction">CALL <a href="A6CC.html">MergeDartGraphic</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A6CC.html">MergeDartGraphic</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="a4a6"></span>
+<div class="comments">
+<div class="paragraph">
+Copy the finished dart to the screen just after the interrupt.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a4a6"></span>A4A6</td>
 <td class="instruction">HALT</td>
 <td class="comment-1" rowspan="1">Halt operation (suspend CPU until the next interrupt).</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a4a7"></span>A4A7</td>
-<td class="instruction">CALL <a href="A73A.html">$A73A</a></td>
-<td class="comment-1" rowspan="1">Call <a href="A73A.html">A73A</a>.</td>
+<td class="instruction">CALL <a href="A73A.html">CopyDartToScreen</a></td>
+<td class="comment-1" rowspan="1">Call <a href="A73A.html">CopyDartToScreen</a>.</td>
 </tr>
 <tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="a4aa"></span>A4AA</td>
 <td class="instruction">RET</td>
 <td class="comment-1" rowspan="1">Return.</td>
@@ -167,8 +210,8 @@ Next: <a href="A4AB.html">A4AB</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/42129.html">Switch to decimal</a>.</div>

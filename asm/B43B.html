@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>180: Data at B43B</title>
+<title>180: Unused RAM at B43B</title>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="180: Data at B43B. Complete ZX Spectrum RAM disassembly." />
-<meta property="og:title" content="180: Data at B43B" />
-<meta property="og:description" content="180: Data at B43B. Complete ZX Spectrum RAM disassembly." />
+<meta name="description" content="180: Unused RAM at B43B. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Unused RAM at B43B" />
+<meta property="og:description" content="180: Unused RAM at B43B. Complete ZX Spectrum RAM disassembly." />
 <meta property="og:site_name" content="ArcadeGeek" />
 <meta property="og:type" content="article" />
 <link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/B43B.html" />
@@ -25,9 +25,9 @@
 },
 {
 "@type": "TechArticle",
-"headline": "180: Data at B43B",
-"name": "180: Data at B43B",
-"description": "180: Data at B43B. Complete ZX Spectrum RAM disassembly.",
+"headline": "180: Unused RAM at B43B",
+"name": "180: Unused RAM at B43B",
+"description": "180: Unused RAM at B43B. Complete ZX Spectrum RAM disassembly.",
 "inLanguage": "en",
 "isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
 "author": {
@@ -61,7 +61,7 @@
 ,{
 "@type": "ListItem",
 "position": 3,
-"name": "Data at B43B"
+"name": "Unused RAM at B43B"
 ,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/B43B.html"
 }
 ]
@@ -73,13 +73,13 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
-<body class="Asm-w">
+<body class="Asm-u">
 <table class="header">
 <tr>
 <td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
-<td class="page-header">Data</td>
+<td class="page-header">Unused</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -89,31 +89,79 @@ Prev: <a href="B431.html">B431</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b43b">Map</a></td>
 <td class="next">
-Next: <a href="B441.html">B441</a>
+Next: <a href="B46F.html">B46F</a>
 </td>
 </tr>
 </table>
-<div class="description">B43B: Data block at B43B</div>
+<div class="description">B43B: Unused Skill Data</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+Two more sets of skill data, in the same layout as <a href="CAA3.html">Table_SkillData_QuarterFinals</a>. The pointers at <a href="B431.html">SkillData_Trebles</a> start off pointing to the first set, but are always changed before they're used.
+</div>
 </div>
 </td>
 </tr>
 <tr>
 <td class="address-1"><span id="b43b"></span>B43B</td>
-<td class="instruction">DEFW $7A3D</td>
+<td class="instruction">DEFB $3D,$7A,$8A,$9A,$AA,$BA</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="b43d"></span>B43D</td>
-<td class="instruction">DEFW <a href="9A86.html#9a8a">$9A8A</a></td>
+<td class="address-1"><span id="b441"></span>B441</td>
+<td class="instruction">DEFB $14,$B4,$B8,$BC,$C0,$C4</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
-<td class="address-1"><span id="b43f"></span>B43F</td>
-<td class="instruction">DEFW <a href="B984.html#baaa">$BAAA</a></td>
+<td class="address-1"><span id="b447"></span>B447</td>
+<td class="instruction">DEFB $64,$96,$A0,$AA,$B4,$BE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b44d"></span>B44D</td>
+<td class="instruction">DEFB $96,$AF,$64,$96</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b451"></span>B451</td>
+<td class="instruction">DEFB $64,$96</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b453"></span>B453</td>
+<td class="instruction">DEFB $6E,$82,$96,$A0,$B4,$BE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b459"></span>B459</td>
+<td class="instruction">DEFB $78,$8C,$A0,$AA,$BE,$C7</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b45f"></span>B45F</td>
+<td class="instruction">DEFB $46,$78,$82,$96,$A0,$BE</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b465"></span>B465</td>
+<td class="instruction">DEFB $64,$96,$64,$96</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b469"></span>B469</td>
+<td class="instruction">DEFB $28,$4B</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b46b"></span>B46B</td>
+<td class="instruction">DEFW <a href="B43B.html#b43b">$B43B</a></td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="address-1"><span id="b46d"></span>B46D</td>
+<td class="instruction">DEFW <a href="B43B.html#b453">$B453</a></td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -124,13 +172,13 @@ Prev: <a href="B431.html">B431</a>
 </td>
 <td class="up">Up: <a href="../maps/all.html#b43b">Map</a></td>
 <td class="next">
-Next: <a href="B441.html">B441</a>
+Next: <a href="B46F.html">B46F</a>
 </td>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/46139.html">Switch to decimal</a>.</div>

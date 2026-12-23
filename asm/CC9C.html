@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>180: Routine at CC9C</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="180: Routine at CC9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:title" content="180: Routine at CC9C" />
+<meta property="og:description" content="180: Routine at CC9C. Complete ZX Spectrum RAM disassembly." />
+<meta property="og:site_name" content="ArcadeGeek" />
+<meta property="og:type" content="article" />
+<link rel="canonical" href="https://skoolkit.arcadegeek.co.uk/180/asm/CC9C.html" />
+<meta property="og:url" content="https://skoolkit.arcadegeek.co.uk/180/asm/CC9C.html" />
+<meta property="og:image" content="https://skoolkit.arcadegeek.co.uk/180/images/logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{
+"@context": "https://schema.org",
+"@graph": [
+{
+"@type": "WebSite",
+"@id": "https://skoolkit.arcadegeek.co.uk/#website",
+"name": "ArcadeGeek",
+"url": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "TechArticle",
+"headline": "180: Routine at CC9C",
+"name": "180: Routine at CC9C",
+"description": "180: Routine at CC9C. Complete ZX Spectrum RAM disassembly.",
+"inLanguage": "en",
+"isPartOf": {"@id": "https://skoolkit.arcadegeek.co.uk/#website"},
+"author": {
+"@type": "Organization",
+"name": "ArcadeGeek",
+"url": "https://www.arcadegeek.co.uk/"
+},
+"about": {
+"@type": "VideoGame",
+"name": "180",
+"gamePlatform": "ZX Spectrum"
+}
+,"url": "https://skoolkit.arcadegeek.co.uk/180/asm/CC9C.html"
+,"image": "https://skoolkit.arcadegeek.co.uk/180/images/logo.png"
+},
+{
+"@type": "BreadcrumbList",
+"itemListElement": [
+{
+"@type": "ListItem",
+"position": 1,
+"name": "ArcadeGeek",
+"item": "https://skoolkit.arcadegeek.co.uk/"
+},
+{
+"@type": "ListItem",
+"position": 2,
+"name": "180"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/"
+}
+,{
+"@type": "ListItem",
+"position": 3,
+"name": "Routine at CC9C"
+,"item": "https://skoolkit.arcadegeek.co.uk/180/asm/CC9C.html"
+}
+]
+}
+]
+}
+</script>
+<link rel="stylesheet" type="text/css" href="../skoolkit.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
+<link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
+<!-- Google Analytics, loaded only after cookie consent -->
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+</head>
+<body class="Asm-c">
+<table class="header">
+<tr>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="page-header">Routines</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CC94.html">CC94</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cc9c">Map</a></td>
+<td class="next">
+Next: <a href="CCC9.html">CCC9</a>
+</td>
+</tr>
+</table>
+<div class="description">CC9C: Music Command 87: Next Pattern</div>
+<table class="disassembly">
+<tr>
+<td class="routine-comment" colspan="5">
+<div class="details">
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label">MusicCommand_NextPattern</td>
+<td class="address-2"><span id="cc9c"></span>CC9C</td>
+<td class="instruction">LD C,(IX+$05)</td>
+<td class="comment-1" rowspan="2">Fetch the position in the pattern list from *<span class="register">IX</span>+05 and *<span class="register">IX</span>+06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cc9f"></span>CC9F</td>
+<td class="instruction">LD B,(IX+$06)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca2"></span>CCA2</td>
+<td class="instruction">LD L,(IX+$03)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the pattern list from *<span class="register">IX</span>+03 and *<span class="register">IX</span>+04.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca5"></span>CCA5</td>
+<td class="instruction">LD H,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca8"></span>CCA8</td>
+<td class="instruction">ADD HL,BC</td>
+<td class="comment-1" rowspan="1">Add the position to the address.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="cca9"></span>CCA9</td>
+<td class="instruction">INC BC</td>
+<td class="comment-1" rowspan="2">Move the position on to the next pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccaa"></span>CCAA</td>
+<td class="instruction">INC BC</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccab"></span>CCAB</td>
+<td class="instruction">LD A,(HL)</td>
+<td class="comment-1" rowspan="4">Fetch the address of the pattern into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccac"></span>CCAC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccad"></span>CCAD</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccae"></span>CCAE</td>
+<td class="instruction">LD E,A</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccaf"></span>CCAF</td>
+<td class="instruction">OR D</td>
+<td class="comment-1" rowspan="2">Jump to <a href="CC9C.html#ccbe">NextPattern_Store</a> if this isn't the end of the list.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb0"></span>CCB0</td>
+<td class="instruction">JR NZ,<a href="CC9C.html#ccbe">NextPattern_Store</a></td>
+</tr>
+<tr>
+<td class="routine-comment" colspan="5">
+<span id="ccb2"></span>
+<div class="comments">
+<div class="paragraph">
+This is the end of the list, so go back to the beginning.
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb2"></span>CCB2</td>
+<td class="instruction">LD L,(IX+$03)</td>
+<td class="comment-1" rowspan="2">Fetch the address of the pattern list again.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb5"></span>CCB5</td>
+<td class="instruction">LD H,(IX+$04)</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccb8"></span>CCB8</td>
+<td class="instruction">LD BC,$0002</td>
+<td class="comment-1" rowspan="1">Set the position to the second pattern.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbb"></span>CCBB</td>
+<td class="instruction">LD E,(HL)</td>
+<td class="comment-1" rowspan="3">Fetch the address of the first pattern into <span class="register">DE</span>.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbc"></span>CCBC</td>
+<td class="instruction">INC HL</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccbd"></span>CCBD</td>
+<td class="instruction">LD D,(HL)</td>
+</tr>
+<tr>
+<td class="asm-label">NextPattern_Store</td>
+<td class="address-2"><span id="ccbe"></span>CCBE</td>
+<td class="instruction">LD (IX+$05),C</td>
+<td class="comment-1" rowspan="2">Write the position to *<span class="register">IX</span>+05 and *<span class="register">IX</span>+06.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc1"></span>CCC1</td>
+<td class="instruction">LD (IX+$06),B</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc4"></span>CCC4</td>
+<td class="instruction">LD B,$00</td>
+<td class="comment-1" rowspan="1">Set <span class="register">B</span> back to 00.</td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="ccc6"></span>CCC6</td>
+<td class="instruction">JP <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="CD4A.html#cd58">UpdateMusicPattern_ReadNext</a>.</td>
+</tr>
+</table>
+<table class="asm-navigation">
+<tr>
+<td class="prev">
+Prev: <a href="CC94.html">CC94</a>
+</td>
+<td class="up">Up: <a href="../maps/all.html#cc9c">Map</a></td>
+<td class="next">
+Next: <a href="CCC9.html">CCC9</a>
+</td>
+</tr>
+</table>
+<footer>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
+<div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
+<div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
+<div><a href="../dec/asm/52380.html">Switch to decimal</a>.</div>
+</footer>
+</body>
+</html>

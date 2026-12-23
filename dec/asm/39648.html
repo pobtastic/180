@@ -73,12 +73,12 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-g">
 <table class="header">
 <tr>
-<td class="logo"><a href="../index.html"><img alt="logo" src="../images/logo.png" /></a></td>
+<td class="logo"><a href="../index.html"><img alt="logo" src="../../images/logo.png" /></a></td>
 <td class="page-header">Game status buffer</td>
 </tr>
 </table>
@@ -93,22 +93,51 @@ Next: <a href="39660.html">39660</a>
 </td>
 </tr>
 </table>
-<div class="description">39648: Game status buffer entry at 9AE0</div>
+<div class="description">39648: Table: Board Angles</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
 <div class="details">
+<div class="paragraph">
+The slope (height divided by width, multiplied by 256) at the edge of each number in a quarter of the dart board, from the steepest to the shallowest.
+</div>
 </div>
 </td>
 </tr>
 <tr>
+<td class="asm-label">Table_BoardAngles</td>
 <td class="address-1"><span id="39648"></span>39648</td>
-<td class="instruction">DEFB 70,6,248,1,0,1,128,0</td>
+<td class="instruction">DEFW 1606</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 <tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39650"></span>39650</td>
+<td class="instruction">DEFW 504</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39652"></span>39652</td>
+<td class="instruction">DEFW 256</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39654"></span>39654</td>
+<td class="instruction">DEFW 128</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
 <td class="address-1"><span id="39656"></span>39656</td>
-<td class="instruction">DEFB 41,0,0,0</td>
+<td class="instruction">DEFW 41</td>
+<td class="comment-0" rowspan="1"></td>
+</tr>
+<tr>
+<td class="asm-label"></td>
+<td class="address-1"><span id="39658"></span>39658</td>
+<td class="instruction">DEFW 0</td>
 <td class="comment-0" rowspan="1"></td>
 </tr>
 </table>
@@ -124,8 +153,8 @@ Next: <a href="39660.html">39660</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../../asm/9AE0.html">Switch to hexadecimal</a>.</div>

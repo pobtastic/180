@@ -73,7 +73,7 @@
 <link rel="stylesheet" type="text/css" href="../skoolkit-dark.css" />
 <link rel="stylesheet" type="text/css" href="../skoolkit-wide.css" />
 <!-- Google Analytics, loaded only after cookie consent -->
-<script async src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
+<script async="async" src="https://skoolkit.arcadegeek.co.uk/assets/analytics.js"></script>
 </head>
 <body class="Asm-c">
 <table class="header">
@@ -93,7 +93,7 @@ Next: <a href="98C3.html">98C3</a>
 </td>
 </tr>
 </table>
-<div class="description">98B1: Control Code 0C:</div>
+<div class="description">98B1: Control Code 0C: Delete Character</div>
 <table class="disassembly">
 <tr>
 <td class="routine-comment" colspan="5">
@@ -102,7 +102,7 @@ Next: <a href="98C3.html">98C3</a>
 </td>
 </tr>
 <tr>
-<td class="asm-label">ControlCode_12</td>
+<td class="asm-label">ControlCode_DeleteCharacter</td>
 <td class="address-2"><span id="98b1"></span>98B1</td>
 <td class="instruction">PUSH BC</td>
 <td class="comment-1" rowspan="1">Stash <span class="register">BC</span> on the stack.</td>
@@ -111,19 +111,18 @@ Next: <a href="98C3.html">98C3</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98b2"></span>98B2</td>
 <td class="instruction">LD HL,$F816</td>
-<td class="comment-1" rowspan="1"><span class="register">HL</span>=<a href="F816.html">F816</a>.</td>
+<td class="comment-1" rowspan="2">Keep a copy of *<a href="F816.html">Print_Flag</a> in <span class="register">B</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98b5"></span>98B5</td>
 <td class="instruction">LD B,(HL)</td>
-<td class="comment-1" rowspan="1"><span class="register">B</span>=*<span class="register">HL</span>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98b6"></span>98B6</td>
 <td class="instruction">LD (HL),$00</td>
-<td class="comment-1" rowspan="1">Write 00 to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Write 00 to *<a href="F816.html">Print_Flag</a> while the character is being deleted.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -132,22 +131,32 @@ Next: <a href="98C3.html">98C3</a>
 <td class="comment-1" rowspan="1">Call <a href="964C.html">PrintString_Loop</a>.</td>
 </tr>
 <tr>
+<td class="routine-comment" colspan="5">
+<span id="98bb"></span>
+<div class="comments">
+<div class="paragraph">
+Move back over the last character, print a blank one over it, then move back again.
+</div>
+</div>
+</td>
+</tr>
+<tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98bb"></span>98BB</td>
 <td class="instruction">DEFB $08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Cursor left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98bc"></span>98BC</td>
 <td class="instruction">DEFM "."</td>
-<td class="comment-1" rowspan="1">".".</td>
+<td class="comment-1" rowspan="1">This character is blank in the game's font.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98bd"></span>98BD</td>
 <td class="instruction">DEFB $08</td>
-<td class="comment-1" rowspan="1"></td>
+<td class="comment-1" rowspan="1">Cursor left.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
@@ -159,13 +168,13 @@ Next: <a href="98C3.html">98C3</a>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98bf"></span>98BF</td>
 <td class="instruction">LD (HL),B</td>
-<td class="comment-1" rowspan="1">Write <span class="register">B</span> to *<span class="register">HL</span>.</td>
+<td class="comment-1" rowspan="1">Restore the original value of *<a href="F816.html">Print_Flag</a>.</td>
 </tr>
 <tr>
 <td class="asm-label"></td>
 <td class="address-1"><span id="98c0"></span>98C0</td>
-<td class="instruction">JP <a href="995B.html#9961">ControlCode_Return_2</a></td>
-<td class="comment-1" rowspan="1">Jump to <a href="995B.html#9961">ControlCode_Return_2</a>.</td>
+<td class="instruction">JP <a href="995B.html#9961">ControlCode_ReturnRestoringBC</a></td>
+<td class="comment-1" rowspan="1">Jump to <a href="995B.html#9961">ControlCode_ReturnRestoringBC</a>.</td>
 </tr>
 </table>
 <table class="asm-navigation">
@@ -180,8 +189,8 @@ Next: <a href="98C3.html">98C3</a>
 </tr>
 </table>
 <footer>
-<div class="release"></div>
-<div class="copyright">&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.</div>
+<div class="release">The complete 180 RAM disassembly 20261222</div>
+<div class="copyright">&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.</div>
 <div class="created">Created using <a href="https://skoolkit.ca">SkoolKit</a> 10.2.</div>
 <div class="repository">Link to <a rel="noopener nofollow" href="https://github.com/pobtastic/180/">Source code</a>.</div>
 <div><a href="../dec/asm/39089.html">Switch to decimal</a>.</div>
