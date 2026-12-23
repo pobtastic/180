@@ -48,7 +48,7 @@ SectionPrefix=Opponent
 SectionPrefix=Audio
 
 [PageHeaders]
-GameIndex=The complete<>RAM disassembly (work in progress)
+GameIndex=The complete<>RAM disassembly
 
 [Index:DataTables:Data Tables And Buffers]
 GameStatusBuffer
