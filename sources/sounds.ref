@@ -1,6 +1,6 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
-[Audio:"180"]
+[Audio:speech:"180"]
 
 #AUDIO0(speech.wav)(#INCLUDE(Speech))
 

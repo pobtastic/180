@@ -6744,7 +6744,7 @@ c$A9E5 CALL $964C       ; Call #R$964C.
  $A9EA DEFB $11,$00     ; PAPER: #INK(#PEEK(#PC+$01)).
  $A9EC DEFB $12,$01     ; BRIGHT: #MAP(#PEEK(#PC+$01))(?,0:OFF,1:ON).
  $A9EE DEFB $16,$0B,$03 ; PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
- $A9F1 DEFM "UP["       ; #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$03)))(up)
+ $A9F1 DEFM "UP["       ; #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$03)))(up!)
  $A9F4 DEFB $16,$0D,$02 ; PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
  $A9F7 DEFM "HARD"      ; #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$04)))(hard)
  $A9FB DEFB $16,$0E,$02 ; PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).

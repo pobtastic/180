@@ -3726,7 +3726,7 @@ B $A9E8,$02 INK: #INK(#PEEK(#PC+$01)).
 B $A9EA,$02 PAPER: #INK(#PEEK(#PC+$01)).
 B $A9EC,$02 BRIGHT: #MAP(#PEEK(#PC+$01))(?,0:OFF,1:ON).
 B $A9EE,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
-T $A9F1,$03 #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$03)))(up)
+T $A9F1,$03 #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$03)))(up!)
 B $A9F4,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
 T $A9F7,$04 #FONT#($8D75,attr=$47,chars=0(#STR(#PC,$00,$04)))(hard)
 B $A9FB,$03 PRINT AT: #N(#PEEK(#PC+$01)), #N(#PEEK(#PC+$02)).
