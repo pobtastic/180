@@ -1,0 +1,40 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Fact:tacticalTel:Tactical Tel]
+There's an opponent who never turns up. Tactical Tel has a name, a portrait and
+a picture for the pub scene, just like everyone else in the table at #R$B46F.
+
+#UDGTABLE(default,centre,centre)
+{ #UDGARRAY$06,$47,$04,$06($C2B4-$C3FE-$01-$30)(tactical-tel)
+| #UDGARRAY$03,$47,$04,$03($C5FC-$C641-$01-$18)(pub-tactical-tel) }
+UDGTABLE#
+
+The opponents for the quarter finals and the semi finals are picked at random by
+#R$B517. There are seven to choose from, as Jammy Jim is saved for the final,
+but the game only asks for a random number from #N$00 to #N$05. Tactical Tel is
+the last one in the table, so is always missed.
+
+[Fact:sameSkill:Equally Good Opponents]
+It makes no difference who you're drawn against. How good an opponent is depends
+only on the round, using the table at #R$CAA3, so Sure Shot Sidney is no better
+a shot than Limp Wrist Larry in the same round.
+
+There are two more sets of skill values at #R$B43B, but they're never used.
+
+[Fact:petr:PETR]
+The random number seed at #R$A871 starts off as the text "PETR". It's replaced
+as soon as the first random number is picked.
+
+[Fact:pubVisitors:The Dog And The Bar Maid]
+Each time it's the opponent's turn, there's a one in ten chance that a dog is in
+the pub (see #R$AB2E). Once the opponent has finished throwing, the dog walks
+over to the bar and #R$B871(does what dogs do).
+
+There's also a one in four chance, before each dart, that the bar maid serves a
+drink (see #R$B7E1).
+
+[Fact:backToBasic:No Way Out]
+The game has two routines for leaving it, but neither of them can be reached.
+The one at #R$94F0 waits for a second and then resets the Spectrum. The one at
+#R$95BE carefully puts everything back as it was and returns to BASIC, but the
+only thing which jumps to it is an unused instruction at #R$9958.

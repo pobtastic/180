@@ -5,18 +5,19 @@
 ;
 ; To build the HTML disassembly, run these commands:
 ;   tap2sna.py @180.t2s
-;   sna2skool.py -H -c sources/180.ctl 180.z80 > sources/180.skool
+;   sna2skool.py -H --ini ListRefs=2 -c sources/180.ctl 180.z80 > sources/180.skool
 ;   skool2html.py -H sources/180.skool -T dark -T wide -toOa
 
 [Config]
 Expand=#INCLUDE(Expand)
-RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;opponents.ref;pokes.ref;sound.ref
+RefFiles=bases.ref;analytics.ref;changelog.ref;data.ref;facts.ref;graphics.ref;opponents.ref;pokes.ref;sounds.ref
 GameDir=180
 
 [Game]
 Game=180
-Logo=#SCR$02,$0B,$02,$0A,$03,$4000,$5800(/images/logo)
-Copyright=&copy; 1986 Mastertronic<br />&copy; 2026 ArcadeGeek LTD.
+Logo=#LOGO0,0(logo)
+Release=The complete 180 RAM disassembly 20261222
+Copyright=&#169; 1986 Mastertronic<br />&#169; 2026 ArcadeGeek LTD.
 Repository=https://github.com/pobtastic/180/
 Canonical=https://skoolkit.arcadegeek.co.uk/180/
 GameIndexUrl=https://skoolkit.arcadegeek.co.uk/180/
@@ -27,14 +28,23 @@ AddressAnchor={address#IF({base}==16)(:04x)}
 [Titles]
 GameStatusBuffer=Game Status Buffer
 
-[Paths]
+[Paths+]
+Graphics=graphics/graphics.html
 Opponents=graphics/opponents.html
-Sound=sound/sounds.html
+Sounds=sound/sounds.html
+
+[Links+]
+Graphics=[Graphics]
+Opponents=[Opponents]
+Sounds=[Sounds]
+
+[Page:Graphics]
+SectionPrefix=Graphics
 
 [Page:Opponents]
 SectionPrefix=Opponent
 
-[Page:Sound]
+[Page:Sounds]
 SectionPrefix=Audio
 
 [PageHeaders]
@@ -44,47 +54,12 @@ GameIndex=The complete<>RAM disassembly (work in progress)
 GameStatusBuffer
 
 [Index:Graphics:Graphics And Sounds]
+Graphics
 Opponents
-Sound
+Sounds
 
 [Expand]
-#DEF(#COLOUR(id)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(INK:
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE)),
-  #LET(paper=$id>>$03&$07)#IF({paper}>=$00)(PAPER:
-    #MAP({paper})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))
-  #LET(bright=$id&$40)#IF({bright}>$00)((BRIGHT))
-  #LET(flash=$id&$80)#IF({flash}>$00)(FLASH: ON))
-
-#DEF(#INK(id)
-  #LET(bright=$id&$40)
-  #LET(flash=$id&$80)
-  #LET(ink=$id&$07)#IF({ink}>=$00)(
-    #MAP({ink})(
-      UNKNOWN,
-      0:BLACK,
-      1:BLUE,
-      2:RED,
-      3:MAGENTA,
-      4:GREEN,
-      5:CYAN,
-      6:YELLOW,
-      7:WHITE))#IF({bright}>$00)( (BRIGHT))#IF({flash}>$00)( (FLASH: ON)))
+; Header logo. publish.ref calls #LOGO1,1(logo-hex) and #LOGO0,1(logo-dec).
+#DEF(#LOGO(dark,trans)(fname)
+  #SCR$02,$0B,$02,$0A,$03,$4000,$5800({ImagePath}/$fname)
+)

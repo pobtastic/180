@@ -1,0 +1,29 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Audio:"180"]
+
+#AUDIO0(speech.wav)(#INCLUDE(Speech))
+
+[Audio:opponent-dart:Opponent Dart]
+
+#AUDIO0(opponent-dart.wav)(#INCLUDE(OpponentDart))
+
+[Audio:tick:Tick]
+
+#AUDIO0(tick.wav)(#INCLUDE(Tick))
+
+[Audio:menu:Menu]
+
+#AUDIO0(menu.wav)(#INCLUDE(Menu))
+
+[Audio:main-tune:Main Tune]
+
+This needs the AY sound chip, so it's only heard on a 128K Spectrum.
+
+#AUDIO0(main-tune.wav)
+
+[Audio:winning-tune:Winning Tune]
+
+This needs the AY sound chip, so it's only heard on a 128K Spectrum.
+
+#AUDIO0(winning-tune.wav)

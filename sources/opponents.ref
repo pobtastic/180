@@ -5,11 +5,11 @@
 <table>
   <tr><th>#R$B984</th></tr>
   <tr>
-    <td><img src="../images/udgs/jammy-jim.png"/></td>
+    <td>#IMG(udgs/jammy-jim,jammy-jim)</td>
   </tr>
   <tr><th>#R$C404</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-jammy-jim.png"/></td>
+    <td>#IMG(udgs/pub-jammy-jim,pub-jammy-jim)</td>
   </tr>
 </table>
 )
@@ -19,11 +19,11 @@
 <table>
   <tr><th>#R$BAD4</th></tr>
   <tr>
-    <td><img src="../images/udgs/beer-belly-bill.png"/></td>
+    <td>#IMG(udgs/beer-belly-bill,beer-belly-bill)</td>
   </tr>
   <tr><th>#R$C44C</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-beer-belly-bill.png"/></td>
+    <td>#IMG(udgs/pub-beer-belly-bill,pub-beer-belly-bill)</td>
   </tr>
 </table>
 )
@@ -33,11 +33,11 @@
 <table>
   <tr><th>#R$BC24</th></tr>
   <tr>
-    <td><img src="../images/udgs/del-boy-desmond.png"/></td>
+    <td>#IMG(udgs/del-boy-desmond,del-boy-desmond)</td>
   </tr>
   <tr><th>#R$C494</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-del-boy-desmond.png"/></td>
+    <td>#IMG(udgs/pub-del-boy-desmond,pub-del-boy-desmond)</td>
   </tr>
 </table>
 )
@@ -47,11 +47,11 @@
 <table>
   <tr><th>#R$BD74</th></tr>
   <tr>
-    <td><img src="../images/udgs/mega-mick.png"/></td>
+    <td>#IMG(udgs/mega-mick,mega-mick)</td>
   </tr>
   <tr><th>#R$C4DC</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-mega-mick.png"/></td>
+    <td>#IMG(udgs/pub-mega-mick,pub-mega-mick)</td>
   </tr>
 </table>
 )
@@ -61,11 +61,11 @@
 <table>
   <tr><th>#R$BEC4</th></tr>
   <tr>
-    <td><img src="../images/udgs/devious-dave.png"/></td>
+    <td>#IMG(udgs/devious-dave,devious-dave)</td>
   </tr>
   <tr><th>#R$C524</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-devious-dave.png"/></td>
+    <td>#IMG(udgs/pub-devious-dave,pub-devious-dave)</td>
   </tr>
 </table>
 )
@@ -75,11 +75,11 @@
 <table>
   <tr><th>#R$C014</th></tr>
   <tr>
-    <td><img src="../images/udgs/sure-shot-sidney.png"/></td>
+    <td>#IMG(udgs/sure-shot-sidney,sure-shot-sidney)</td>
   </tr>
   <tr><th>#R$C56C</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-sure-shot-sidney.png"/></td>
+    <td>#IMG(udgs/pub-sure-shot-sidney,pub-sure-shot-sidney)</td>
   </tr>
 </table>
 )
@@ -89,11 +89,11 @@
 <table>
   <tr><th>#R$C164</th></tr>
   <tr>
-    <td><img src="../images/udgs/limp-wrist-larry.png"/></td>
+    <td>#IMG(udgs/limp-wrist-larry,limp-wrist-larry)</td>
   </tr>
   <tr><th>#R$C5B4</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-limp-wrist-larry.png"/></td>
+    <td>#IMG(udgs/pub-limp-wrist-larry,pub-limp-wrist-larry)</td>
   </tr>
 </table>
 )
@@ -103,11 +103,11 @@
 <table>
   <tr><th>#R$C2B4</th></tr>
   <tr>
-    <td><img src="../images/udgs/tactical-tel.png"/></td>
+    <td>#IMG(udgs/tactical-tel,tactical-tel)</td>
   </tr>
   <tr><th>#R$C5FC</th></tr>
   <tr>
-    <td><img src="../images/udgs/pub-tactical-tel.png"/></td>
+    <td>#IMG(udgs/pub-tactical-tel,pub-tactical-tel)</td>
   </tr>
 </table>
 )

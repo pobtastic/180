@@ -1,0 +1,119 @@
+; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
+
+[Graphics:dart-board:Dart Board]
+The play area at #R$6000, with the scoreboard on the left.
+
+#PUSHS
+#UDGTABLE
+{ #SIM(start=$A7A5,stop=$A7D0)#SCR$02(dart-board) }
+UDGTABLE#
+#POPS
+
+[Graphics:pub-scene:Pub Scene]
+The pub at #R$DD00, which is shown while the opponent is throwing. See
+#LINK(Opponents)(opponents) for the pictures of each player.
+
+#UDGTABLE
+{ #SCR$02,$00,$00,$20,$18,$DD00,$F500(pub-scene) }
+UDGTABLE#
+
+[Graphics:hand:Hand]
+The four frames at #R$7D00, and the animation played by #R$9D42 while the player
+is aiming. The second row shows the masks at #R$8320.
+
+#UDGTABLE(default,centre,centre,centre,centre,centre)
+{ #UDGARRAY7,$70,$02,$07($7D00-$7E56-$01-$38)(hand-frame-1*)
+| #UDGARRAY7,$70,$02,$07($7E88-$7FDE-$01-$38)(hand-frame-2*)
+| #UDGARRAY7,$70,$02,$07($8010-$8166-$01-$38)(hand-frame-3*)
+| #UDGARRAY7,$70,$02,$07($8198-$82EE-$01-$38)(hand-frame-4*)
+| #FRAMES(hand-frame-1,$0C;hand-frame-2;hand-frame-3;hand-frame-4;hand-frame-3;hand-frame-2)(hand-animated) }
+{ #UDGARRAY7,$70,$02,$07($8320-$8476-$01-$38)(hand-frame-mask-1)
+| #UDGARRAY7,$70,$02,$07($84A8-$85FE-$01-$38)(hand-frame-mask-2)
+| #UDGARRAY7,$70,$02,$07($8630-$8786-$01-$38)(hand-frame-mask-3)
+| #UDGARRAY7,$70,$02,$07($87B8-$890E-$01-$38)(hand-frame-mask-4) }
+UDGTABLE#
+
+[Graphics:hand-no-dart:Hand (No Dart)]
+The hand at #R$8940 after it has let go of the dart, and its mask.
+
+#UDGTABLE(default,centre,centre)
+{ #UDGARRAY7,$70,$02,$07($8940-$8A96-$01-$38)(hand-empty)
+| #UDGARRAY7,$70,$02,$07($8AC8-$8C1E-$01-$38)(hand-empty-mask) }
+UDGTABLE#
+
+[Graphics:thrown-dart:Thrown Dart]
+The three frames at #R$8C50, which #R$9D42 shows as the player's dart flies
+towards the board. The second row shows the masks.
+
+#UDGTABLE(default,centre,centre,centre)
+{ #UDGARRAY3,$70,$04,$03($8C50-$8C6A-$01-$18)(thrown-dart-1)
+| #UDGARRAY3,$70,$04,$03($8C80-$8C9A-$01-$18)(thrown-dart-2)
+| #UDGARRAY3,$70,$04,$03($8CB0-$8CCA-$01-$18)(thrown-dart-3) }
+{ #UDGARRAY3,$70,$04,$03($8CE0-$8CFA-$01-$18)(mask-thrown-dart-1)
+| #UDGARRAY3,$70,$04,$03($8D10-$8D2A-$01-$18)(mask-thrown-dart-2)
+| #UDGARRAY3,$70,$04,$03($8D40-$8D5A-$01-$18)(mask-thrown-dart-3) }
+UDGTABLE#
+
+[Graphics:dart-pointer:Dart Pointer]
+The dart at #R$AF73, which points at the current choice on the main menu.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY6,$47,$04,$06($AF73-$AFAF-$01-$30){0,0,$C0,$2C}(dart-pointer) }
+UDGTABLE#
+
+[Graphics:throwing:Throwing]
+The three frames at #R$C644, and the animation played by #R$B7E1 while the
+opponent is aiming.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY3,$47,$04,$03($C644-$C676-$01-$18)(throwing-1*)
+| #UDGARRAY3,$47,$04,$03($C68C-$C6BE-$01-$18)(throwing-2*)
+| #UDGARRAY3,$47,$04,$03($C6D4-$C706-$01-$18)(throwing-3*)
+| #FRAMES(throwing-1,$10;throwing-2;throwing-3;throwing-2)(throwing) }
+UDGTABLE#
+
+[Graphics:dart:Dart]
+The dart at #R$C71C, which #R$B92F moves across the pub.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY4,$47,$04,$04($C71C-$C720-$01-$20){$00,$00,$80,$08}(dart) }
+UDGTABLE#
+
+[Graphics:bar-maid:Bar Maid]
+The three frames at #R$C724, and the animation played by #R$B83D when she serves
+a drink.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY3,$47,$04,$03($C724-$C76E-$01-$18)(bar-maid-1*)
+| #UDGARRAY3,$47,$04,$03($C784-$C7CE-$01-$18)(bar-maid-2*)
+| #UDGARRAY3,$47,$04,$03($C7E4-$C82E-$01-$18)(bar-maid-3*)
+| #FRAMES(bar-maid-1,$08;bar-maid-2;bar-maid-3;bar-maid-3;bar-maid-2;bar-maid-1)(bar-maid-serving) }
+UDGTABLE#
+
+[Graphics:pint:Pint]
+The pint at #R$CA54, which slides along the bar to the opponent.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY1,$47,$04,$01($CA54-$CA5C-$01-$08)(pint) }
+UDGTABLE#
+
+[Graphics:dog:Dog]
+The five frames at #R$C844, and the animations played by #R$B871. The dog walks
+to the bar in the first row, and cocks its leg against it in the second.
+
+#UDGTABLE(default,centre,centre,centre,centre)
+{ #UDGARRAY5,$47,$04,$05($C844-$C898-$01-$28)(dog-1*)
+| #UDGARRAY5,$47,$04,$05($C8BC-$C910-$01-$28)(dog-2*)
+| #FRAMES(dog-2,$0C;dog-1)(dog-walking) }
+{ #UDGARRAY4,$47,$04,$04($C934-$C977-$01-$20)(dog-3*)
+| #UDGARRAY4,$47,$04,$04($C994-$C9D7-$01-$20)(dog-4*)
+| #UDGARRAY4,$47,$04,$04($C9F4-$CA37-$01-$20)(dog-5*)
+| #FRAMES(dog-3,$08;dog-4;dog-5;dog-5;dog-4;dog-3)(dog-cocking-leg) }
+UDGTABLE#
+
+[Graphics:font:Font]
+The digits, letters and symbols from the font at #R$8D75.
+
+#UDGTABLE(default,centre)
+{ #UDGARRAY11,$47,$04($8DF5-$8F4D-$08)(font) }
+UDGTABLE#

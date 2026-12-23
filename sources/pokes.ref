@@ -1,8 +1,31 @@
 ; Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 
-[Poke:1UP Target Only 401]
-In a single player game you start at 401, the computer still starts at 501.
+[Poke:1up_target_only_401:1UP Target Only 401]
+<code>
+  <div>POKE #R$AAE6(#N$AAE7),#N$91</div>
+</code>
 
-<div>
-  <code>POKE #R$AAE6(#N$AAE7),#N$91</code>
-</div>
+#R$AADC sets every total to #N$01F5 (501) at the start of a leg. This starts the
+player from #N$0191 (401) instead. The computer opponent still starts from 501,
+as #R$AB25(#N$AB25) sets *#R$B40A again afterwards. In a two player game, both
+players start from 401.
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AAE6(#N$AAE6)</td>
+      <td class="instruction">LD #REGhl,#N$01F5</td>
+    </tr>
+  </tbody>
+</table>
+
+To:
+
+<table>
+  <tbody>
+    <tr>
+      <td class="address-1">#R$AAE6(#N$AAE6)</td>
+      <td class="instruction">LD #REGhl,#N$0191</td>
+    </tr>
+  </tbody>
+</table>

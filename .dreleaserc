@@ -1,5 +1,7 @@
 # Copyright 2026 Paul Maddern (paul@arcadegeek.co.uk)
 GAME=180
-SRCFILES=$(echo 180.skool {180,analytics,bases,changelog,data,opponents,pokes,sound}.ref {dark,wide}.css)
-SKOOL2BINOPTS="-i 36210"
-WAVCONVERT="menu.wav opponent-dart.wav speech.wav tick.wav"
+SRCFILES=$(echo 180.skool {180,analytics,bases,changelog,data,facts,graphics,opponents,pokes,sounds}.ref COPYING)
+DECCONFIG="-D -a --ini ListRefs=2 -T dark -T wide"
+HEXCONFIG="-H -a --ini ListRefs=2 -T dark -T wide"
+SKOOL2BINOPTS="-i -S 24576"
+WAVCONVERT="main-tune.wav menu.wav opponent-dart.wav pattern-01.wav pattern-02.wav pattern-03.wav pattern-04.wav pattern-05.wav pattern-06.wav pattern-07.wav pattern-08.wav pattern-09.wav pattern-10.wav pattern-11.wav pattern-12.wav pattern-14.wav pattern-15.wav pattern-16.wav speech.wav tick.wav winning-tune.wav"
